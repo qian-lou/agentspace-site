@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="assets/styles/layout.css">
   <link rel="stylesheet" href="assets/styles/components.css">
 </head>
-<body>
+<body data-page-title-key="page.title">
   <a class="skip-link" href="#main-content" data-i18n="skip.main">跳至正文内容</a>
 
   <!-- 顶部毛玻璃导航栏 / Sticky frosted glass navigation bar -->
@@ -71,7 +71,7 @@
           <span class="sr-only theme-label-light" data-i18n="theme.to_light">切换到浅色模式</span>
         </button>
 
-        <button class="btn btn-primary btn-sm" type="button" command="show-modal" commandfor="download-dialog" data-i18n="nav.cta">获取 AgentSpace</button>
+        <button class="btn btn-primary btn-sm nav-cta-btn" type="button" command="show-modal" commandfor="download-dialog" data-i18n="nav.cta">获取 AgentSpace</button>
 
         <button class="btn-icon mobile-menu-btn" type="button" command="show-modal" commandfor="mobile-nav-dialog" aria-label="Menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -142,8 +142,8 @@
             <div class="mac-toolbar-tabs" role="tablist" aria-label="Guest Views">
               <button class="sim-tab" type="button" role="tab" data-sim-tab="claude" aria-selected="true">Claude Code</button>
               <button class="sim-tab" type="button" role="tab" data-sim-tab="chrome" aria-selected="false">Chrome ARM64</button>
-              <button class="sim-tab" type="button" role="tab" data-sim-tab="terminal" aria-selected="false">SwiftTerm</button>
-              <button class="sim-tab" type="button" role="tab" data-sim-tab="privacy" aria-selected="false">Health &amp; Privacy</button>
+              <button class="sim-tab" type="button" role="tab" data-sim-tab="terminal" aria-selected="false" data-i18n="sim.tab.terminal">原生终端</button>
+              <button class="sim-tab" type="button" role="tab" data-sim-tab="privacy" aria-selected="false" data-i18n="sim.tab.privacy">健康与隐私</button>
             </div>
           </div>
 
@@ -155,21 +155,21 @@
                   <button class="space-row" type="button" data-space-id="java" aria-pressed="true">
                     <span class="space-badge" style="background:#4F7CAC">JV</span>
                     <span class="space-meta">
-                      <span class="space-name">Java 后端服务</span>
+                      <span class="space-name" data-i18n="sim.space.java">Java 后端服务</span>
                       <span class="space-sub">Standard · 4 vCPU · 6 GB</span>
                     </span>
                   </button>
                   <button class="space-row" type="button" data-space-id="web" aria-pressed="false">
                     <span class="space-badge" style="background:#2F6F4E">WB</span>
                     <span class="space-meta">
-                      <span class="space-name">Web 前端与测试</span>
+                      <span class="space-name" data-i18n="sim.space.web">Web 前端与测试</span>
                       <span class="space-sub">Performance · 6 vCPU · 8 GB</span>
                     </span>
                   </button>
                   <button class="space-row" type="button" data-space-id="audit" aria-pressed="false">
                     <span class="space-badge" style="background:#6B5B95">AU</span>
                     <span class="space-meta">
-                      <span class="space-name">私密代码审计</span>
+                      <span class="space-name" data-i18n="sim.space.audit">私密代码审计</span>
                       <span class="space-sub">Lite · 2 vCPU · 4 GB</span>
                     </span>
                   </button>
@@ -191,14 +191,14 @@
 
               <div class="boundary-dock">
                 <div class="boundary-group" role="group" aria-label="Workspace Mount Policy">
-                  <span class="boundary-label">Workspace:</span>
+                  <span class="boundary-label" data-i18n="sim.ws_label">工作区:</span>
                   <button class="chip-toggle" type="button" data-ws-mode="isolated" aria-pressed="false">Isolated</button>
                   <button class="chip-toggle" type="button" data-ws-mode="readonly" aria-pressed="true">Read-Only</button>
                   <button class="chip-toggle" type="button" data-ws-mode="live" aria-pressed="false">Live</button>
                 </div>
 
                 <div class="boundary-group" role="group" aria-label="Network and Peripheral Policy">
-                  <span class="boundary-label">Network &amp; I/O:</span>
+                  <span class="boundary-label" data-i18n="sim.net_label">网络与外设:</span>
                   <button class="chip-toggle" type="button" data-net-mode="proxy" aria-pressed="true">Proxy (Fail-Closed)</button>
                   <button class="chip-toggle" type="button" data-net-mode="direct" aria-pressed="false">Direct</button>
                   <button class="chip-toggle" type="button" data-net-mode="offline" aria-pressed="false">Offline</button>
@@ -680,6 +680,7 @@ shasum -a 256 AgentSpace-arm64.dmg</pre>
       <li><a href="#faq" data-i18n="nav.faq">常见问题</a></li>
       <li><a href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a></li>
     </ul>
+    <button class="btn btn-primary btn-sm" type="button" command="show-modal" commandfor="download-dialog" data-i18n="nav.cta">获取 AgentSpace</button>
   </dialog>
 
   <script src="scripts/theme.js" defer></script>

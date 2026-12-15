@@ -73,8 +73,8 @@
     });
 
     if (dialog.classList.contains('nav-drawer')) {
-      dialog.querySelectorAll('a[href^="#"]').forEach((link) => {
-        link.addEventListener('click', () => {
+      dialog.querySelectorAll('a[href^="#"], button[command="show-modal"]').forEach((el) => {
+        el.addEventListener('click', () => {
           if (dialog.open) {
             dialog.close();
           }

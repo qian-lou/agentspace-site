@@ -12,6 +12,8 @@
   /** @type {Record<'zh-Hans' | 'en', Record<string, string>>} */
   const DICT = {
     'zh-Hans': {
+      'page.title': 'AgentSpace — 为 Mac 上的 AI Agent 打造的轻量独立电脑',
+      'page.privacy_title': 'AgentSpace — 隐私与安全边界声明',
       'skip.main': '跳至正文内容',
       'nav.features': '核心特性',
       'nav.architecture': '隔离架构',
@@ -151,6 +153,13 @@
       'dlg.sec_title': '发布前 12 项核心安全验证矩阵 (SEC-01 ~ SEC-12)',
       'dlg.sec_intro': '以下每一项边界均对应 Host 侧 Swift 代码与 Guest 侧 C11 守护进程的强制约束：',
       'dlg.sec_close': '关闭',
+      'sim.tab.terminal': '原生终端',
+      'sim.tab.privacy': '健康与隐私',
+      'sim.space.java': 'Java 后端服务',
+      'sim.space.web': 'Web 前端与测试',
+      'sim.space.audit': '私密代码审计',
+      'sim.ws_label': '工作区:',
+      'sim.net_label': '网络与外设:',
 
       /* 隐私专题页专有文案 / Privacy page specific keys */
       'priv.eyebrow': 'Trust Boundary & Data Policy',
@@ -167,6 +176,8 @@
     },
 
     en: {
+      'page.title': 'AgentSpace — A lightweight, isolated computer for AI agents on Mac',
+      'page.privacy_title': 'AgentSpace — Privacy & Trust Boundary',
       'skip.main': 'Skip to main content',
       'nav.features': 'Features',
       'nav.architecture': 'Isolation',
@@ -306,6 +317,13 @@
       'dlg.sec_title': 'Pre-Release Security Verification Matrix (SEC-01 ~ SEC-12)',
       'dlg.sec_intro': 'Every control below is enforced across the Swift host boundary and the C11 Guest service:',
       'dlg.sec_close': 'Close',
+      'sim.tab.terminal': 'SwiftTerm',
+      'sim.tab.privacy': 'Health & Privacy',
+      'sim.space.java': 'Java Backend Space',
+      'sim.space.web': 'Web & Playwright',
+      'sim.space.audit': 'Private Code Audit',
+      'sim.ws_label': 'Workspace:',
+      'sim.net_label': 'Network & I/O:',
 
       'priv.eyebrow': 'Trust Boundary & Data Policy',
       'priv.title': 'AgentSpace Privacy & Security Boundaries',
@@ -353,6 +371,11 @@
     currentLang = lang;
     const bundle = DICT[lang] || DICT['zh-Hans'];
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hans';
+
+    const titleKey = document.body && document.body.getAttribute('data-page-title-key');
+    if (titleKey && bundle[titleKey]) {
+      document.title = bundle[titleKey];
+    }
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');

@@ -92,11 +92,23 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 479px) {
+  .brand-version {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .nav-actions .nav-cta-btn {
+    display: none;
+  }
+}
+
 @media (min-width: 960px) {
   .nav-links {
     display: flex;
   }
-  .mobile-menu-btn {
+  .nav-actions .mobile-menu-btn {
     display: none;
   }
 }
