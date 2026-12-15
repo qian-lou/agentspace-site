@@ -1,0 +1,48 @@
+# 将纯静态官网自动部署到 GitHub Pages（严禁包含任何主仓库源码或敏感文档）
+# Deploy static website to GitHub Pages (strictly isolated from private source code)
+name: Deploy AgentSpace Website to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated site repo
+        uses: actions/checkout@v4
+
+      - name: Assemble clean public _site bundle
+        run: |
+          mkdir -p _site/scripts
+          cp index.html privacy.html .nojekyll _site/
+          cp -R assets _site/assets
+          cp scripts/theme.js scripts/i18n.js scripts/interactive-demo.js scripts/dialogs.js _site/scripts/
+          if [ -f CNAME ]; then cp CNAME _site/CNAME; fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
