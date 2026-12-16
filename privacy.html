@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgentSpace — 隐私与安全边界声明 / Privacy &amp; Trust Boundary</title>
+  <title>AgentSpace — 隐私与安全边界声明</title>
   <meta name="description" content="AgentSpace 宿主与 Debian Guest 双层隔离信任边界、Secure Enclave 设备授权与白名单空间云备份隐私声明。">
 
   <meta name="color-scheme" content="light dark">
@@ -15,6 +15,7 @@
       }
     } catch (_) {}
   </script>
+  <meta name="theme-color" content="#060708">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles/tokens.css">
@@ -25,86 +26,63 @@
 <body data-page-title-key="page.privacy_title">
   <a class="skip-link" href="#main-content" data-i18n="skip.main">跳至正文内容</a>
 
-  <header class="site-header">
+  <header class="site-header band-dark">
     <div class="container nav-inner">
       <a class="brand-link" href="index.html">
-        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="56" height="56" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-          <rect x="14" y="14" width="36" height="36" rx="9" fill="#17253B" stroke="#4F7CAC" stroke-width="2.5"/>
-          <rect x="23" y="23" width="18" height="18" rx="4.5" fill="#2F6F4E"/>
-        </svg>
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="22" height="22">
         <span>AgentSpace</span>
-        <span class="brand-version">v4.0</span>
+        <span class="brand-version">4.0</span>
       </a>
-
       <div class="nav-actions">
         <button id="lang-toggle-btn" class="btn-icon" type="button" data-i18n-aria="lang.switch_aria" aria-label="Switch language to English">
           <span data-i18n="lang.switch_label">EN</span>
         </button>
-
         <button id="theme-toggle-btn" class="btn-icon theme-toggle" type="button">
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <span class="sr-only theme-label-dark" data-i18n="theme.to_dark">切换到深色模式</span>
           <span class="sr-only theme-label-light" data-i18n="theme.to_light">切换到浅色模式</span>
         </button>
-
-        <a class="btn btn-secondary btn-sm" href="index.html" data-i18n="nav.home">返回官网首页</a>
+        <a class="btn btn-primary btn-sm" href="index.html" data-i18n="nav.home">返回首页</a>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="container doc-shell">
-    <div class="eyebrow-pill">
-      <span class="dot-live" aria-hidden="true"></span>
-      <span data-i18n="priv.eyebrow">Trust Boundary &amp; Data Policy</span>
-    </div>
+  <main id="main-content">
+    <section class="doc-hero band-dark">
+      <div class="container-narrow">
+        <p class="eyebrow" data-i18n="priv.eyebrow">信任边界与数据政策</p>
+        <h1 class="display-l" data-i18n="priv.title">隐私与安全边界声明</h1>
+        <p class="lead" style="margin-top:1.25rem;max-width:640px;" data-i18n="priv.subtitle">明确划分 macOS 受信任宿主、Debian 不可信 Guest 与可选云备份之间的数据边界。</p>
+      </div>
+    </section>
 
-    <h1 class="hero-title" style="font-size: clamp(1.9rem, 1.35rem + 2vw, 3rem);" data-i18n="priv.title">
-      AgentSpace 隐私与安全边界声明
-    </h1>
-    <p class="hero-subtitle" style="margin-bottom: 2.25rem;" data-i18n="priv.subtitle">
-      明确划分 macOS 受信任宿主、Debian 不可信 Guest 与可选云备份之间的数据边界。
-    </p>
-
-    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-      <article class="card">
-        <h2 class="card-title" data-i18n="priv.s1_title">1. 双层隔离与默认零共享铁律</h2>
-        <p class="card-desc" data-i18n="priv.s1_body"></p>
-      </article>
-
-      <article class="card">
-        <h2 class="card-title" data-i18n="priv.s2_title">2. 账户身份与 Secure Enclave 设备授权</h2>
-        <p class="card-desc" data-i18n="priv.s2_body"></p>
-      </article>
-
-      <article class="card">
-        <h2 class="card-title" data-i18n="priv.s3_title">3. 空间云备份的白名单机制</h2>
-        <p class="card-desc" data-i18n="priv.s3_body"></p>
-      </article>
-
-      <article class="card">
-        <h2 class="card-title" data-i18n="priv.s4_title">4. 摄像头、麦克风与诚实安全边界</h2>
-        <p class="card-desc" data-i18n="priv.s4_body"></p>
-      </article>
-    </div>
+    <section class="doc-body">
+      <div class="container-narrow">
+        <article class="doc-section">
+          <h2 data-i18n="priv.s1_title">双层隔离与默认零共享</h2>
+          <p data-i18n="priv.s1_body">AgentSpace 视整个 Debian Guest（包括 Guest 内的 root 与任意下载工具）为不可信计算域。默认情况下，系统不挂载宿主 Home 目录、不开放 ~/.ssh / ~/.aws / ~/.gnupg / ~/.kube 等凭证路径、不共享宿主剪贴板、不桥接物理局域网，且绝不提供 host.exec 任意宿主命令执行接口。</p>
+        </article>
+        <article class="doc-section">
+          <h2 data-i18n="priv.s2_title">账户身份与设备授权</h2>
+          <p data-i18n="priv.s2_body">Google 登录仅发生在 macOS 宿主浏览器内（基于 PKCE 与 Firebase Authentication）。Guest 内的 Claude 与 Chrome 使用各自独立的登录状态与钥匙串，宿主不会向虚拟机传递 Google 令牌。本机设备授权依托 Secure Enclave 生成的 P-256 私钥与服务端 Ed25519 签名证书校验，支持离线保护窗口且到期绝不删除用户本地磁盘数据。</p>
+        </article>
+        <article class="doc-section">
+          <h2 data-i18n="priv.s3_title">空间云备份的白名单机制</h2>
+          <p data-i18n="priv.s3_body">云端配置备份默认关闭。只有当你主动为指定空间开启云备份时，客户端才会构造独立的 SpaceConfigurationSnapshot 白名单快照（仅含空间序号、图标、颜色、资源规格、语言时区与工具链 ID）。任何源代码、项目文件路径、代理口令、API 密钥、Cookie 与终端日志均在本地与服务端双重拦截，绝不上传。</p>
+        </article>
+        <article class="doc-section">
+          <h2 data-i18n="priv.s4_title">外设与诚实的安全边界</h2>
+          <p data-i18n="priv.s4_body">Mac 摄像头与麦克风共享默认关闭，需用户在宿主 macOS 权限与对应空间工具栏双重授权后才开启；开启期间，该空间内的应用可读取对应媒体流，关闭仅阻断后续帧传入。请知悉：虚拟机边界旨在防止非预期的宿主数据外泄，但无法阻止 Agent 在你主动授权读写的工作目录与已授权网络上处理其可读内容；在宿主 IDE 打开 Guest 生成的项目时，请始终优先使用「不信任项目模式」完成代码审查。</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand-link">
-        <span>AgentSpace</span>
-        <span class="brand-version">v4.0</span>
-      </div>
-      <div class="footer-links">
-        <a href="index.html" data-i18n="nav.home">返回官网首页</a>
-      </div>
-      <div class="card-desc" style="font-size: 0.82rem;">© 2026 AgentSpace</div>
+    <div class="container footer-bottom" style="padding-top:0;">
+      <span>© 2026 AgentSpace</span>
+      <a href="index.html" data-i18n="nav.home">返回首页</a>
     </div>
   </footer>
 

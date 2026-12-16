@@ -1,10 +1,16 @@
 /*
- * AgentSpace 官网设计令牌（遵循 Apple HIG 与 modern-web-guidance dark-mode 规范）
- * AgentSpace Design Tokens (Aligned with Apple HIG & modern-web-guidance dark-mode specs)
+ * AgentSpace 设计令牌 v2 —— Apple Pro 产品页 × Linear 级克制设计语言
+ * AgentSpace Design Tokens v2 — Apple Pro product page × Linear-grade restraint
+ *
+ * 规则 / Rules:
+ *   1. 单一品牌强调色（源自原生应用 #4F7CAC 深海蓝的明暗校准版本）。
+ *      Single accent derived from the native app's #4F7CAC Deep Sea Blue.
+ *   2. 主按钮使用高对比墨色/纸色，而非彩色。Primary CTA uses ink/paper, not color.
+ *   3. `.band-dark` 区块强制深色（Hero / 架构 / 收尾 CTA），形成明暗节奏。
+ *      `.band-dark` forces dark bands for cinematic rhythm.
  */
 
 :root {
-  /* 声明同时支持浅色与深色方案，默认跟随系统 / Declare light & dark support, default to OS preference */
   color-scheme: light dark;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -15,196 +21,184 @@
     color-scheme: light;
   }
 
-  /* 字体家族：macOS 原生 SF Pro + 苹方 + SF Mono / Font stacks: Native macOS SF Pro + PingFang + SF Mono */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", system-ui, sans-serif;
-  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  /* 字体 / Type families */
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", system-ui, sans-serif;
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", system-ui, sans-serif;
+  --font-serif: ui-serif, "New York", "Iowan Old Style", "Songti SC", Georgia, serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
 
-  /* 原始浅色与深色表面色板 / Raw light & dark surface palettes */
-  --bg-page-light: #F7F8FA;
-  --bg-page-dark: #0A0D12;
+  /* 原始色板：浅色 / Raw palette: light */
+  --bg-l: #FFFFFF;
+  --bg-alt-l: #F5F5F7;
+  --surface-l: #FFFFFF;
+  --surface-2-l: #F5F5F7;
+  --line-l: rgba(0, 0, 0, 0.08);
+  --line-strong-l: rgba(0, 0, 0, 0.14);
+  --text-l: #1D1D1F;
+  --text-2-l: #424245;
+  --text-3-l: #6E6E73;
+  --accent-l: #2E6AB0;
+  --accent-soft-l: rgba(46, 106, 176, 0.08);
+  --ok-l: #1F7A4D;
+  --ok-soft-l: rgba(31, 122, 77, 0.09);
+  --danger-l: #B4452E;
+  --danger-soft-l: rgba(180, 69, 46, 0.09);
+  --warn-l: #9A6400;
+  --btn-bg-l: #1D1D1F;
+  --btn-fg-l: #FFFFFF;
+  --shadow-lg-l: 0 30px 80px -24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-sm-l: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
+  --scroll-thumb-l: #AEAEB2;
+  --scroll-track-l: #F5F5F7;
 
-  --bg-elevated-light: #FFFFFF;
-  --bg-elevated-dark: #11161F;
+  /* 原始色板：深色 / Raw palette: dark */
+  --bg-d: #060708;
+  --bg-alt-d: #0C0D10;
+  --surface-d: #111317;
+  --surface-2-d: #17191E;
+  --line-d: rgba(255, 255, 255, 0.08);
+  --line-strong-d: rgba(255, 255, 255, 0.14);
+  --text-d: #F5F5F7;
+  --text-2-d: #A1A1A6;
+  --text-3-d: #86868B;
+  --accent-d: #7FB2EA;
+  --accent-soft-d: rgba(127, 178, 234, 0.12);
+  --ok-d: #5BD69A;
+  --ok-soft-d: rgba(91, 214, 154, 0.12);
+  --danger-d: #FF7A66;
+  --danger-soft-d: rgba(255, 122, 102, 0.12);
+  --warn-d: #F2B86B;
+  --btn-bg-d: #F5F5F7;
+  --btn-fg-d: #000000;
+  --shadow-lg-d: 0 40px 120px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-sm-d: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --scroll-thumb-d: #48484A;
+  --scroll-track-d: #0C0D10;
 
-  --bg-subtle-light: #EFF2F6;
-  --bg-subtle-dark: #171D28;
-
-  --bg-glass-light: rgba(255, 255, 255, 0.78);
-  --bg-glass-dark: rgba(14, 19, 28, 0.78);
-
-  --bg-simulator-light: #F2F4F8;
-  --bg-simulator-dark: #0F141D;
-
-  --bg-sidebar-light: rgba(236, 240, 246, 0.85);
-  --bg-sidebar-dark: rgba(20, 26, 36, 0.92);
-
-  /* 文字层级 / Typography ink hierarchy */
-  --text-primary-light: #0F172A;
-  --text-primary-dark: #F1F5F9;
-
-  --text-secondary-light: #475569;
-  --text-secondary-dark: #94A3B8;
-
-  --text-muted-light: #64748B;
-  --text-muted-dark: #6E7E94;
-
-  /* 细边框与顶光高光 / Hairline borders & top-lit highlights */
-  --border-subtle-light: rgba(15, 23, 42, 0.09);
-  --border-subtle-dark: rgba(255, 255, 255, 0.10);
-
-  --border-strong-light: rgba(15, 23, 42, 0.16);
-  --border-strong-dark: rgba(255, 255, 255, 0.18);
-
-  --border-specular-light: rgba(255, 255, 255, 0.9);
-  --border-specular-dark: rgba(255, 255, 255, 0.16);
-
-  /* AgentSpace 原生应用语义色（源自 AppDesignTokens.swift / Localizable.strings） */
-  /* AgentSpace native app semantic colors */
-  --brand-blue-light: #4F7CAC;
-  --brand-blue-dark: #6FA3D8;
-
-  --brand-blue-hover-light: #3F6894;
-  --brand-blue-hover-dark: #86B4E3;
-
-  --brand-blue-soft-light: rgba(79, 124, 172, 0.11);
-  --brand-blue-soft-dark: rgba(111, 163, 216, 0.16);
-
-  --status-green-light: #2F6F4E;
-  --status-green-dark: #4ADE80;
-  --status-green-soft-light: rgba(47, 111, 78, 0.11);
-  --status-green-soft-dark: rgba(74, 222, 128, 0.14);
-
-  --status-red-light: #8C4A3A;
-  --status-red-dark: #F87171;
-  --status-red-soft-light: rgba(140, 74, 58, 0.11);
-  --status-red-soft-dark: rgba(248, 113, 113, 0.15);
-
-  --status-purple-light: #6B5B95;
-  --status-purple-dark: #A78BFA;
-  --status-purple-soft-light: rgba(107, 91, 149, 0.11);
-  --status-purple-soft-dark: rgba(167, 139, 250, 0.15);
-
-  --status-slate-light: #3D5A80;
-  --status-slate-dark: #7DA2CE;
-
-  --shadow-card-light: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -12px rgba(15, 23, 42, 0.08);
-  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px -16px rgba(0, 0, 0, 0.65);
-
-  --shadow-window-light: 0 24px 64px -16px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.08);
-  --shadow-window-dark: 0 32px 80px -16px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
-
-  --scrollbar-track-light: #E2E8F0;
-  --scrollbar-track-dark: #161B22;
-  --scrollbar-thumb-light: #94A3B8;
-  --scrollbar-thumb-dark: #475569;
-
-  /* 基础浅色默认映射（兼容不支持 light-dark() 的浏览器） / Base light defaults */
-  --bg-page: var(--bg-page-light);
-  --bg-elevated: var(--bg-elevated-light);
-  --bg-subtle: var(--bg-subtle-light);
-  --bg-glass: var(--bg-glass-light);
-  --bg-simulator: var(--bg-simulator-light);
-  --bg-sidebar: var(--bg-sidebar-light);
-  --text-primary: var(--text-primary-light);
-  --text-secondary: var(--text-secondary-light);
-  --text-muted: var(--text-muted-light);
-  --border-subtle: var(--border-subtle-light);
-  --border-strong: var(--border-strong-light);
-  --border-specular: var(--border-specular-light);
-  --brand-blue: var(--brand-blue-light);
-  --brand-blue-hover: var(--brand-blue-hover-light);
-  --brand-blue-soft: var(--brand-blue-soft-light);
-  --status-green: var(--status-green-light);
-  --status-green-soft: var(--status-green-soft-light);
-  --status-red: var(--status-red-light);
-  --status-red-soft: var(--status-red-soft-light);
-  --status-purple: var(--status-purple-light);
-  --status-purple-soft: var(--status-purple-soft-light);
-  --status-slate: var(--status-slate-light);
-  --shadow-card: var(--shadow-card-light);
-  --shadow-window: var(--shadow-window-light);
-  --scrollbar-track: var(--scrollbar-track-light);
-  --scrollbar-thumb: var(--scrollbar-thumb-light);
+  /* 浅色默认（兼容无 light-dark() 的浏览器） / Light defaults */
+  --bg: var(--bg-l);
+  --bg-alt: var(--bg-alt-l);
+  --surface: var(--surface-l);
+  --surface-2: var(--surface-2-l);
+  --line: var(--line-l);
+  --line-strong: var(--line-strong-l);
+  --text: var(--text-l);
+  --text-2: var(--text-2-l);
+  --text-3: var(--text-3-l);
+  --accent: var(--accent-l);
+  --accent-soft: var(--accent-soft-l);
+  --ok: var(--ok-l);
+  --ok-soft: var(--ok-soft-l);
+  --danger: var(--danger-l);
+  --danger-soft: var(--danger-soft-l);
+  --warn: var(--warn-l);
+  --btn-bg: var(--btn-bg-l);
+  --btn-fg: var(--btn-fg-l);
+  --shadow-lg: var(--shadow-lg-l);
+  --shadow-sm: var(--shadow-sm-l);
+  --scroll-thumb: var(--scroll-thumb-l);
+  --scroll-track: var(--scroll-track-l);
 
   @media (prefers-color-scheme: dark) {
-    --bg-page: var(--bg-page-dark);
-    --bg-elevated: var(--bg-elevated-dark);
-    --bg-subtle: var(--bg-subtle-dark);
-    --bg-glass: var(--bg-glass-dark);
-    --bg-simulator: var(--bg-simulator-dark);
-    --bg-sidebar: var(--bg-sidebar-dark);
-    --text-primary: var(--text-primary-dark);
-    --text-secondary: var(--text-secondary-dark);
-    --text-muted: var(--text-muted-dark);
-    --border-subtle: var(--border-subtle-dark);
-    --border-strong: var(--border-strong-dark);
-    --border-specular: var(--border-specular-dark);
-    --brand-blue: var(--brand-blue-dark);
-    --brand-blue-hover: var(--brand-blue-hover-dark);
-    --brand-blue-soft: var(--brand-blue-soft-dark);
-    --status-green: var(--status-green-dark);
-    --status-green-soft: var(--status-green-soft-dark);
-    --status-red: var(--status-red-dark);
-    --status-red-soft: var(--status-red-soft-dark);
-    --status-purple: var(--status-purple-dark);
-    --status-purple-soft: var(--status-purple-soft-dark);
-    --status-slate: var(--status-slate-dark);
-    --shadow-card: var(--shadow-card-dark);
-    --shadow-window: var(--shadow-window-dark);
-    --scrollbar-track: var(--scrollbar-track-dark);
-    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --bg: var(--bg-d);
+    --bg-alt: var(--bg-alt-d);
+    --surface: var(--surface-d);
+    --surface-2: var(--surface-2-d);
+    --line: var(--line-d);
+    --line-strong: var(--line-strong-d);
+    --text: var(--text-d);
+    --text-2: var(--text-2-d);
+    --text-3: var(--text-3-d);
+    --accent: var(--accent-d);
+    --accent-soft: var(--accent-soft-d);
+    --ok: var(--ok-d);
+    --ok-soft: var(--ok-soft-d);
+    --danger: var(--danger-d);
+    --danger-soft: var(--danger-soft-d);
+    --warn: var(--warn-d);
+    --btn-bg: var(--btn-bg-d);
+    --btn-fg: var(--btn-fg-d);
+    --shadow-lg: var(--shadow-lg-d);
+    --shadow-sm: var(--shadow-sm-d);
+    --scroll-thumb: var(--scroll-thumb-d);
+    --scroll-track: var(--scroll-track-d);
   }
 
-  /* 现代浏览器使用原生 light-dark() 自动跟随计算后的 color-scheme */
+  /* 现代浏览器：light-dark() 跟随计算后的 color-scheme（含手动覆盖） */
+  /* Modern browsers: light-dark() follows computed color-scheme incl. manual override */
   @supports (color: light-dark(white, black)) {
-    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
-    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
-    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
-    --bg-glass: light-dark(var(--bg-glass-light), var(--bg-glass-dark));
-    --bg-simulator: light-dark(var(--bg-simulator-light), var(--bg-simulator-dark));
-    --bg-sidebar: light-dark(var(--bg-sidebar-light), var(--bg-sidebar-dark));
-    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
-    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
-    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
-    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
-    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
-    --border-specular: light-dark(var(--border-specular-light), var(--border-specular-dark));
-    --brand-blue: light-dark(var(--brand-blue-light), var(--brand-blue-dark));
-    --brand-blue-hover: light-dark(var(--brand-blue-hover-light), var(--brand-blue-hover-dark));
-    --brand-blue-soft: light-dark(var(--brand-blue-soft-light), var(--brand-blue-soft-dark));
-    --status-green: light-dark(var(--status-green-light), var(--status-green-dark));
-    --status-green-soft: light-dark(var(--status-green-soft-light), var(--status-green-soft-dark));
-    --status-red: light-dark(var(--status-red-light), var(--status-red-dark));
-    --status-red-soft: light-dark(var(--status-red-soft-light), var(--status-red-soft-dark));
-    --status-purple: light-dark(var(--status-purple-light), var(--status-purple-dark));
-    --status-purple-soft: light-dark(var(--status-purple-soft-light), var(--status-purple-soft-dark));
-    --status-slate: light-dark(var(--status-slate-light), var(--status-slate-dark));
-    --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
-    --shadow-window: light-dark(var(--shadow-window-light), var(--shadow-window-dark));
-    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
-    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+    --bg: light-dark(var(--bg-l), var(--bg-d));
+    --bg-alt: light-dark(var(--bg-alt-l), var(--bg-alt-d));
+    --surface: light-dark(var(--surface-l), var(--surface-d));
+    --surface-2: light-dark(var(--surface-2-l), var(--surface-2-d));
+    --line: light-dark(var(--line-l), var(--line-d));
+    --line-strong: light-dark(var(--line-strong-l), var(--line-strong-d));
+    --text: light-dark(var(--text-l), var(--text-d));
+    --text-2: light-dark(var(--text-2-l), var(--text-2-d));
+    --text-3: light-dark(var(--text-3-l), var(--text-3-d));
+    --accent: light-dark(var(--accent-l), var(--accent-d));
+    --accent-soft: light-dark(var(--accent-soft-l), var(--accent-soft-d));
+    --ok: light-dark(var(--ok-l), var(--ok-d));
+    --ok-soft: light-dark(var(--ok-soft-l), var(--ok-soft-d));
+    --danger: light-dark(var(--danger-l), var(--danger-d));
+    --danger-soft: light-dark(var(--danger-soft-l), var(--danger-soft-d));
+    --warn: light-dark(var(--warn-l), var(--warn-d));
+    --btn-bg: light-dark(var(--btn-bg-l), var(--btn-bg-d));
+    --btn-fg: light-dark(var(--btn-fg-l), var(--btn-fg-d));
+    --shadow-lg: light-dark(var(--shadow-lg-l), var(--shadow-lg-d));
+    --shadow-sm: light-dark(var(--shadow-sm-l), var(--shadow-sm-d));
+    --scroll-thumb: light-dark(var(--scroll-thumb-l), var(--scroll-thumb-d));
+    --scroll-track: light-dark(var(--scroll-track-l), var(--scroll-track-d));
   }
 
-  /* 滚动条与原生强调色 / Scrollbars & native accent color */
-  accent-color: var(--brand-blue);
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 
-  /* 间距与圆角令牌 / Spacing & radius scale */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
-  --radius-pill: 999px;
-
-  --container-max: 1180px;
-  --nav-height: 64px;
+  /* 尺寸 / Metrics */
+  --container: 1200px;
+  --container-narrow: 980px;
+  --container-wide: 1320px;
+  --nav-h: 52px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 旧版 WebKit 滚动条回退（不与 scrollbar-color 混用） / Legacy WebKit scrollbar fallback */
+/* 强制深色区块（不依赖 light-dark() 也能正确渲染） / Forced dark band */
+.band-dark {
+  color-scheme: dark;
+  --bg: var(--bg-d);
+  --bg-alt: var(--bg-alt-d);
+  --surface: var(--surface-d);
+  --surface-2: var(--surface-2-d);
+  --line: var(--line-d);
+  --line-strong: var(--line-strong-d);
+  --text: var(--text-d);
+  --text-2: var(--text-2-d);
+  --text-3: var(--text-3-d);
+  --accent: var(--accent-d);
+  --accent-soft: var(--accent-soft-d);
+  --ok: var(--ok-d);
+  --ok-soft: var(--ok-soft-d);
+  --danger: var(--danger-d);
+  --danger-soft: var(--danger-soft-d);
+  --warn: var(--warn-d);
+  --btn-bg: var(--btn-bg-d);
+  --btn-fg: var(--btn-fg-d);
+  --shadow-lg: var(--shadow-lg-d);
+  --shadow-sm: var(--shadow-sm-d);
+  accent-color: var(--accent);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* 旧版 WebKit 滚动条回退 / Legacy WebKit scrollbar fallback */
 @supports not (scrollbar-color: auto) {
   :root,
   .table-scroll,
-  .terminal-body {
+  .guest-screen {
     scrollbar-width: auto;
   }
 
@@ -214,11 +208,11 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--scrollbar-track);
+    background: var(--scroll-track);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
+    background: var(--scroll-thumb);
     border-radius: 5px;
   }
 }

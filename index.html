@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AgentSpace — 为 Mac 上的 AI Agent 打造的轻量独立电脑</title>
-  <meta name="description" content="AgentSpace 是专为 Apple Silicon Mac 打造的轻量级硬件隔离计算空间。在受控 Debian 13 ARM64 虚拟机中运行官方 Claude Code 与 Chrome，默认零共享宿主敏感目录与钥匙串。">
+  <meta name="description" content="AgentSpace 在硬件隔离的 Debian 13 ARM64 虚拟机中运行官方 Claude Code 与 Chrome。Agent 尽情执行，你的 SSH 密钥、钥匙串与个人文件始终不在它的视野里。">
 
-  <!-- 声明明暗配色支持并立即执行无闪烁 FOUC 预防脚本 / Color scheme declaration + FOUC prevention -->
+  <!-- 配色声明 + 无闪烁覆盖（仅用于 FOUC 预防） / Color scheme + FOUC prevention -->
   <meta name="color-scheme" content="light dark">
   <script>
     try {
@@ -16,10 +16,11 @@
       }
     } catch (_) {}
   </script>
+  <meta name="theme-color" content="#060708">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="AgentSpace — A lightweight, isolated computer for AI agents on Mac">
-  <meta property="og:description" content="Run official Claude Code & Chrome ARM64 inside a hardware-isolated Debian 13 VM on Apple Silicon Mac with fail-closed networking and zero-share defaults.">
+  <meta property="og:title" content="AgentSpace — A separate computer for your AI agents">
+  <meta property="og:description" content="Official Claude Code & Chrome inside a hardware-isolated Debian 13 VM on Apple Silicon. Fail-closed networking. Zero-share defaults.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-cover.svg">
 
@@ -31,20 +32,16 @@
 <body data-page-title-key="page.title">
   <a class="skip-link" href="#main-content" data-i18n="skip.main">跳至正文内容</a>
 
-  <!-- 顶部毛玻璃导航栏 / Sticky frosted glass navigation bar -->
-  <header class="site-header">
+  <!-- 导航：始终深色毛玻璃 / Navigation: always dark glass -->
+  <header class="site-header band-dark">
     <div class="container nav-inner">
-      <a class="brand-link" href="#top" aria-label="AgentSpace Home">
-        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="56" height="56" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-          <rect x="14" y="14" width="36" height="36" rx="9" fill="#17253B" stroke="#4F7CAC" stroke-width="2.5"/>
-          <rect x="23" y="23" width="18" height="18" rx="4.5" fill="#2F6F4E"/>
-        </svg>
+      <a class="brand-link" href="#top" aria-label="AgentSpace">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="22" height="22">
         <span>AgentSpace</span>
-        <span class="brand-version">v4.0</span>
+        <span class="brand-version">4.0</span>
       </a>
 
-      <nav aria-label="Primary Navigation">
+      <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="#features" data-i18n="nav.features">核心特性</a></li>
           <li><a href="#architecture" data-i18n="nav.architecture">隔离架构</a></li>
@@ -58,152 +55,126 @@
         <button id="lang-toggle-btn" class="btn-icon" type="button" data-i18n-aria="lang.switch_aria" aria-label="Switch language to English">
           <span data-i18n="lang.switch_label">EN</span>
         </button>
-
         <button id="theme-toggle-btn" class="btn-icon theme-toggle" type="button">
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <span class="sr-only theme-label-dark" data-i18n="theme.to_dark">切换到深色模式</span>
           <span class="sr-only theme-label-light" data-i18n="theme.to_light">切换到浅色模式</span>
         </button>
-
-        <button class="btn btn-primary btn-sm nav-cta-btn" type="button" command="show-modal" commandfor="download-dialog" data-i18n="nav.cta">获取 AgentSpace</button>
-
-        <button class="btn-icon mobile-menu-btn" type="button" command="show-modal" commandfor="mobile-nav-dialog" aria-label="Menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
+        <button class="btn btn-primary btn-sm nav-cta-btn" type="button" command="show-modal" commandfor="download-dialog" data-i18n="nav.cta">下载</button>
+        <button class="btn-icon mobile-menu-btn" type="button" command="show-modal" commandfor="mobile-nav-dialog" data-i18n-aria="nav.menu" aria-label="菜单">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- 首屏与交互式 macOS 桌面模拟器 / Hero & Interactive macOS Window Simulator -->
-    <section id="top" class="hero">
-      <div class="container">
-        <div class="hero-copy">
-          <div class="eyebrow-pill">
-            <span class="dot-live" aria-hidden="true"></span>
-            <span data-i18n="hero.eyebrow">Apple Silicon 原生 · macOS 15+ · Debian 13 ARM64</span>
-          </div>
+    <!-- ================= Hero ================= -->
+    <section id="top" class="hero band-dark">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
 
-          <h1 class="hero-title" data-i18n="hero.title">为 Mac 上的 AI Agent 打造的轻量独立电脑</h1>
+      <div class="container hero-inner">
+        <a class="announce" href="#licensing">
+          <span class="announce-tag">v4.0</span>
+          <span data-i18n="hero.announce">首版全功能免费 · 7 天免登录体验</span>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+        </a>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">
-            Agent 在硬件隔离的轻量 Debian 13 ARM64 虚拟机中运行官方 Claude Code 与 Chrome；你在真实 Mac 上安全查看结果、审查代码，零额外宿主污染。
-          </p>
+        <h1 class="display-xl hero-title">
+          <span class="line-1" data-i18n="hero.title_l1">给 AI Agent 一台独立电脑。</span>
+          <span class="line-2" data-i18n="hero.title_l2">你的 Mac，依然只属于你。</span>
+        </h1>
 
-          <div class="hero-actions">
-            <button class="btn btn-primary" type="button" command="show-modal" commandfor="download-dialog" data-i18n="hero.cta_primary">
-              获取 macOS 版 · 首版免费
-            </button>
-            <button class="btn btn-secondary" type="button" command="show-modal" commandfor="security-dialog" data-i18n="hero.cta_secondary">
-              查看 12 项安全边界
-            </button>
-          </div>
+        <p class="lead hero-lead" data-i18n="hero.subtitle">AgentSpace 在硬件隔离的 Debian 13 虚拟机中运行官方 Claude Code 与 Chrome。Agent 尽情执行，你的 SSH 密钥、钥匙串与个人文件始终不在它的视野里。</p>
 
-          <div class="trust-strip">
-            <span class="trust-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span data-i18n="hero.trust_1">Apple Virtualization Framework 原生驱动</span>
-            </span>
-            <span class="trust-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-i18n="hero.trust_2">零 Docker / 零 Parallels 依赖</span>
-            </span>
-            <span class="trust-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span data-i18n="hero.trust_3">默认零共享（无目录 / 无剪贴板 / 无钥匙串）</span>
-            </span>
-            <span class="trust-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-              <span data-i18n="hero.trust_4">首版全功能免费 · 7 天免登录体验</span>
-            </span>
-          </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" command="show-modal" commandfor="download-dialog">
+            <span data-i18n="hero.cta_primary">下载 macOS 版</span>
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg>
+          </button>
+          <button class="btn btn-ghost" type="button" command="show-modal" commandfor="security-dialog" data-i18n="hero.cta_secondary">查看安全边界</button>
         </div>
 
-        <!-- 交互式 AgentSpace macOS 应用窗口模拟器 / Interactive macOS Desktop Window Simulator -->
-        <div class="mac-window" aria-label="AgentSpace Interactive Workspace Simulator">
-          <div class="mac-titlebar">
-            <div class="mac-titlebar-left">
-              <div class="traffic-lights" aria-hidden="true">
-                <span class="tl-close"></span>
-                <span class="tl-min"></span>
-                <span class="tl-zoom"></span>
-              </div>
-              <span class="mac-window-title">AgentSpace — VZVirtualMachineView</span>
-            </div>
+        <p class="hero-meta" data-i18n="hero.meta">需要 Apple Silicon（M1 或更新）· macOS 15 或更高版本</p>
+      </div>
 
-            <div class="mac-toolbar-tabs" role="tablist" aria-label="Guest Views">
+      <!-- 交互式产品窗口 / Interactive product window -->
+      <div class="container-wide hero-stage">
+        <div class="mac-window" role="region" aria-label="AgentSpace interactive preview">
+          <div class="mac-titlebar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl-close"></span><span class="tl-min"></span><span class="tl-zoom"></span>
+            </div>
+            <span class="mac-window-title">AgentSpace</span>
+            <div class="mac-toolbar-tabs" role="tablist" aria-label="Guest views">
               <button class="sim-tab" type="button" role="tab" data-sim-tab="claude" aria-selected="true">Claude Code</button>
-              <button class="sim-tab" type="button" role="tab" data-sim-tab="chrome" aria-selected="false">Chrome ARM64</button>
-              <button class="sim-tab" type="button" role="tab" data-sim-tab="terminal" aria-selected="false" data-i18n="sim.tab.terminal">原生终端</button>
+              <button class="sim-tab" type="button" role="tab" data-sim-tab="chrome" aria-selected="false">Chrome</button>
+              <button class="sim-tab" type="button" role="tab" data-sim-tab="terminal" aria-selected="false" data-i18n="sim.tab.terminal">终端</button>
               <button class="sim-tab" type="button" role="tab" data-sim-tab="privacy" aria-selected="false" data-i18n="sim.tab.privacy">健康与隐私</button>
             </div>
           </div>
 
           <div class="mac-body">
-            <aside class="mac-sidebar" aria-label="Spaces Sidebar">
-              <div>
-                <div class="sidebar-label">Spaces · Debian 13 ARM64</div>
-                <div class="space-list">
-                  <button class="space-row" type="button" data-space-id="java" aria-pressed="true">
-                    <span class="space-badge" style="background:#4F7CAC">JV</span>
-                    <span class="space-meta">
-                      <span class="space-name" data-i18n="sim.space.java">Java 后端服务</span>
-                      <span class="space-sub">Standard · 4 vCPU · 6 GB</span>
-                    </span>
-                  </button>
-                  <button class="space-row" type="button" data-space-id="web" aria-pressed="false">
-                    <span class="space-badge" style="background:#2F6F4E">WB</span>
-                    <span class="space-meta">
-                      <span class="space-name" data-i18n="sim.space.web">Web 前端与测试</span>
-                      <span class="space-sub">Performance · 6 vCPU · 8 GB</span>
-                    </span>
-                  </button>
-                  <button class="space-row" type="button" data-space-id="audit" aria-pressed="false">
-                    <span class="space-badge" style="background:#6B5B95">AU</span>
-                    <span class="space-meta">
-                      <span class="space-name" data-i18n="sim.space.audit">私密代码审计</span>
-                      <span class="space-sub">Lite · 2 vCPU · 4 GB</span>
-                    </span>
-                  </button>
-                </div>
+            <aside class="mac-sidebar" aria-label="Spaces">
+              <div class="sidebar-label" data-i18n="sim.sidebar">空间</div>
+              <div class="space-list">
+                <button class="space-row" type="button" data-space-id="java" aria-pressed="true">
+                  <span class="space-badge" style="background-color:#4F7CAC">JV</span>
+                  <span class="space-meta">
+                    <span class="space-name" data-i18n="sim.space.java">Java 后端服务</span>
+                    <span class="space-sub">Standard · 4 vCPU · 6 GB</span>
+                  </span>
+                </button>
+                <button class="space-row" type="button" data-space-id="web" aria-pressed="false">
+                  <span class="space-badge" style="background-color:#2F6F4E">WB</span>
+                  <span class="space-meta">
+                    <span class="space-name" data-i18n="sim.space.web">Web 前端与测试</span>
+                    <span class="space-sub">Performance · 6 vCPU · 8 GB</span>
+                  </span>
+                </button>
+                <button class="space-row" type="button" data-space-id="audit" aria-pressed="false">
+                  <span class="space-badge" style="background-color:#6B5B95">AU</span>
+                  <span class="space-meta">
+                    <span class="space-name" data-i18n="sim.space.audit">私密代码审计</span>
+                    <span class="space-sub">Lite · 2 vCPU · 4 GB</span>
+                  </span>
+                </button>
               </div>
-
               <div class="sidebar-footer">
-                <span>Secure Enclave OK</span>
-                <span class="mono">AF_VSOCK:51234</span>
+                <strong>Secure Enclave</strong>
+                <span class="mono">vsock 51234 · allowlist</span>
               </div>
             </aside>
 
             <div class="mac-canvas">
-              <div class="telemetry-bar">
-                <div id="sim-telemetry" class="telemetry-pills"></div>
-              </div>
-
+              <div id="sim-telemetry" class="telemetry-pills"></div>
               <div id="sim-screen" class="guest-screen" aria-live="polite"></div>
 
               <div class="boundary-dock">
-                <div class="boundary-group" role="group" aria-label="Workspace Mount Policy">
-                  <span class="boundary-label" data-i18n="sim.ws_label">工作区:</span>
-                  <button class="chip-toggle" type="button" data-ws-mode="isolated" aria-pressed="false">Isolated</button>
-                  <button class="chip-toggle" type="button" data-ws-mode="readonly" aria-pressed="true">Read-Only</button>
-                  <button class="chip-toggle" type="button" data-ws-mode="live" aria-pressed="false">Live</button>
+                <div class="boundary-group">
+                  <span class="boundary-label" data-i18n="sim.ws_label">工作区</span>
+                  <div class="seg" role="group" aria-label="Workspace">
+                    <button class="chip-toggle" type="button" data-ws-mode="isolated" aria-pressed="false">Isolated</button>
+                    <button class="chip-toggle" type="button" data-ws-mode="readonly" aria-pressed="true">Read-only</button>
+                    <button class="chip-toggle" type="button" data-ws-mode="live" aria-pressed="false">Live</button>
+                  </div>
                 </div>
-
-                <div class="boundary-group" role="group" aria-label="Network and Peripheral Policy">
-                  <span class="boundary-label" data-i18n="sim.net_label">网络与外设:</span>
-                  <button class="chip-toggle" type="button" data-net-mode="proxy" aria-pressed="true">Proxy (Fail-Closed)</button>
-                  <button class="chip-toggle" type="button" data-net-mode="direct" aria-pressed="false">Direct</button>
-                  <button class="chip-toggle" type="button" data-net-mode="offline" aria-pressed="false">Offline</button>
-                  <button id="sim-cam-toggle" class="chip-toggle" type="button" aria-pressed="false">摄像头: 关闭</button>
-                  <button id="sim-mic-toggle" class="chip-toggle" type="button" aria-pressed="false">麦克风: 关闭</button>
+                <div class="boundary-group">
+                  <span class="boundary-label" data-i18n="sim.net_label">网络</span>
+                  <div class="seg" role="group" aria-label="Network">
+                    <button class="chip-toggle" type="button" data-net-mode="proxy" aria-pressed="true">Proxy</button>
+                    <button class="chip-toggle" type="button" data-net-mode="direct" aria-pressed="false">Direct</button>
+                    <button class="chip-toggle" type="button" data-net-mode="offline" aria-pressed="false">Offline</button>
+                  </div>
+                </div>
+                <div class="boundary-group">
+                  <span class="boundary-label" data-i18n="sim.io_label">外设</span>
+                  <div class="seg seg--toggles" role="group" aria-label="Peripherals">
+                    <button id="sim-cam-toggle" class="chip-toggle" type="button" aria-pressed="false">摄像头: 关闭</button>
+                    <button id="sim-mic-toggle" class="chip-toggle" type="button" aria-pressed="false">麦克风: 关闭</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -212,183 +183,232 @@
       </div>
     </section>
 
-    <!-- 六大核心特性 Bento 网格 / Core Capabilities Bento Grid -->
-    <section id="features" class="section">
+    <!-- ================= 事实条 / Facts strip ================= -->
+    <section aria-label="Key facts">
+      <div class="container stats-grid">
+        <div class="stat">
+          <span class="stat-value">8<small>GB</small></span>
+          <span class="stat-label" data-i18n="stats.1">M1 起步即可运行 Lite 档位</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">0</span>
+          <span class="stat-label" data-i18n="stats.2">默认共享的宿主目录、剪贴板与钥匙串</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">256<small>KiB</small></span>
+          <span class="stat-label" data-i18n="stats.3">Host ↔ Guest RPC 单帧上限，拒绝 host.exec</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">12</span>
+          <span class="stat-label" data-i18n="stats.4">发布前强制完成的实机安全验收项</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 原则 / Principle ================= -->
+    <section class="section" id="principle">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="features.title">为 AI Coding 时代重新设计的执行环境</h2>
-          <p class="section-subtitle" data-i18n="features.subtitle">
-            不自研简陋客户端，也不让 Agent 直接裸奔在你存满 SSH 密钥与个人文件的 Mac 上。
-          </p>
+        <p class="eyebrow" data-i18n="principle.eyebrow">执行与审查分离</p>
+        <h2 class="display-l statement reveal">
+          <span data-i18n="principle.title_a">Agent 在隔离的 Linux 中执行。</span>
+          <span class="dim" data-i18n="principle.title_b">你在真实的 Mac 上审查。跨越边界的每一步，都由你授权。</span>
+        </h2>
+
+        <div class="principle-grid">
+          <article class="principle reveal">
+            <span class="principle-num">01</span>
+            <h3 data-i18n="principle.1_t">在 Guest 中执行</h3>
+            <p data-i18n="principle.1_d">构建、测试、安装依赖、驱动浏览器，全部发生在拥有独立内核与独立磁盘的 Debian 13 ARM64 里，并以非 root 用户运行。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">02</span>
+            <h3 data-i18n="principle.2_t">在 Host 上审查</h3>
+            <p data-i18n="principle.2_d">成果经显式授权的目录回到 Mac。用你熟悉的 IntelliJ IDEA、VS Code 或 Finder 查看 Diff，并以不信任项目模式打开。</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-num">03</span>
+            <h3 data-i18n="principle.3_t">默认零共享</h3>
+            <p data-i18n="principle.3_d">目录、剪贴板、摄像头、麦克风与局域网默认全部关闭。只有你在宿主界面上亲手开启的通道才会存在。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 能力 Bento / Capabilities ================= -->
+    <section id="features" class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="features.eyebrow">能力</p>
+          <h2 class="display-l" data-i18n="features.title">为 AI Coding 重新设计的执行环境。</h2>
+          <p class="lead" data-i18n="features.subtitle">不自研简陋客户端，也不让 Agent 裸奔在存满密钥与个人文件的 Mac 上。</p>
         </div>
 
-        <div class="bento-grid">
-          <article class="card bento-card reveal-card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
-            </div>
-            <h3 class="card-title" data-i18n="feat.1.title">Apple Silicon 硬件级轻量虚拟化</h3>
-            <p class="card-desc" data-i18n="feat.1.desc">
-              基于 Swift 6 与 Apple Virtualization Framework 构建，运行极简定制的 Debian 13 ARM64。支持 Virtio-GPU 3D 硬件加速，提供 Lite（8GB Mac 可用）/ Standard / Performance 资源档位。
-            </p>
-            <div class="card-tags">
-              <span class="tag">Swift 6</span>
-              <span class="tag">Virtio-GPU 3D</span>
-              <span class="tag">M1 8GB Ready</span>
-            </div>
-          </article>
-
-          <article class="card bento-card reveal-card">
-            <div class="card-icon card-icon--green">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            </div>
-            <h3 class="card-title" data-i18n="feat.2.title">官方 Claude Code + Chrome + 原生终端</h3>
-            <p class="card-desc" data-i18n="feat.2.desc">
-              在同一 Guest 内同时承载官方 Claude Desktop (Code)、Google Chrome ARM64 与 macOS 原生 SwiftTerm 终端，内置 fcitx5 中文输入法与 gnome-keyring 安全会话。
-            </p>
-            <div class="card-tags">
-              <span class="tag">Claude Desktop</span>
-              <span class="tag">Chrome ARM64</span>
-              <span class="tag">SwiftTerm CJK</span>
+        <div class="bento">
+          <!-- A -->
+          <article class="tile span-4 reveal">
+            <h3 data-i18n="feat.1.title">官方 Claude Code 与 Chrome，同处一台独立电脑。</h3>
+            <p data-i18n="feat.1.desc">不移植、不魔改。官方 Claude Desktop（Code）、Chrome ARM64 与原生 SwiftTerm 终端运行在同一个 Guest，内置 fcitx5 中文输入与 gnome-keyring。</p>
+            <div class="viz viz-apps" aria-hidden="true">
+              <div class="mini-win mini-win--back">
+                <div class="mini-bar"><i></i><i></i><i></i><span>Chrome — 127.0.0.1:3000</span></div>
+                <div class="mini-page">
+                  <span class="w-40"></span><span class="w-80"></span><span class="w-60"></span>
+                  <span class="mini-cards"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <div class="mini-win mini-win--front">
+                <div class="mini-bar"><i></i><i></i><i></i><span>Claude Code</span></div>
+                <div class="mini-body mono">
+                  <div><b>›</b> npm test</div>
+                  <div class="ok">✓ 42 passed · 0 failed</div>
+                  <div class="faint">/mnt/agentspace/web · read-only</div>
+                  <div class="faint">user: claude · sandbox on</div>
+                </div>
+              </div>
             </div>
           </article>
 
-          <article class="card bento-card reveal-card">
-            <div class="card-icon card-icon--red">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3 class="card-title" data-i18n="feat.3.title">Fail-Closed 用户态网络网关</h3>
-            <p class="card-desc" data-i18n="feat.3.desc">
-              自研 PacketGateway 接管虚拟网卡，支持离线、直连、HTTP CONNECT 与 SOCKS5。默认拦截私网与宿主回环；代理失效立即阻断流量，绝不静默降级直连。
-            </p>
-            <div class="card-tags">
-              <span class="tag">Fail-Closed</span>
-              <span class="tag">HTTP/SOCKS5</span>
-              <span class="tag">No NAT</span>
+          <!-- B -->
+          <article class="tile span-2 reveal">
+            <h3 data-i18n="feat.2.title">M1 8GB 即可起步。</h3>
+            <p data-i18n="feat.2.desc">纯 Swift 6 宿主、极简 Debian rootfs 与 C11 守护进程。按需选择资源档位。</p>
+            <div class="viz viz-tiers" aria-hidden="true">
+              <div class="big-number">8<small>GB</small></div>
+              <div class="tier"><span>Lite</span><span class="tier-bar"><i style="--w:34%"></i></span><span class="mono">2 vCPU · 4 GB</span></div>
+              <div class="tier"><span>Standard</span><span class="tier-bar"><i style="--w:58%"></i></span><span class="mono">4 vCPU · 6 GB</span></div>
+              <div class="tier"><span>Performance</span><span class="tier-bar"><i style="--w:84%"></i></span><span class="mono">6 vCPU · 8 GB</span></div>
             </div>
           </article>
 
-          <article class="card bento-card reveal-card">
-            <div class="card-icon card-icon--purple">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <h3 class="card-title" data-i18n="feat.4.title">默认零共享与 PathGuard 路径守卫</h3>
-            <p class="card-desc" data-i18n="feat.4.desc">
-              新建空间默认为 Isolated 零挂载模式。仅显式授权的工作目录可通过 VirtioFS 只读或读写挂载；PathGuard 硬拦截 ~/.ssh、~/.aws、~/.gnupg、~/.kube 与钥匙串。
-            </p>
-            <div class="card-tags">
-              <span class="tag">PathGuard</span>
-              <span class="tag">VirtioFS</span>
-              <span class="tag">Untrusted IDE Prompt</span>
+          <!-- C -->
+          <article class="tile span-2 reveal">
+            <h3 data-i18n="feat.3.title">敏感路径，永远拒绝。</h3>
+            <p data-i18n="feat.3.desc">新空间默认零挂载。显式授权的目录经 VirtioFS 只读或读写挂载，PathGuard 硬拦截其余一切。</p>
+            <ul class="viz viz-paths" aria-hidden="true">
+              <li class="is-blocked"><code>~/.ssh</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
+              <li class="is-blocked"><code>~/.aws</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
+              <li class="is-blocked"><code>~/Library/Keychains</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
+              <li><code>~/code/web</code><span class="tag-allowed" data-i18n="viz.readonly">只读</span></li>
+            </ul>
+          </article>
+
+          <!-- D -->
+          <article class="tile span-4 reveal">
+            <h3 data-i18n="feat.4.title">网络失败时，选择关闭，而不是放行。</h3>
+            <p data-i18n="feat.4.desc">Host 侧 PacketGateway 统一裁决离线、直连、HTTP CONNECT 与 SOCKS5。默认拦截私网与宿主回环；代理一旦失效立即阻断，绝不静默回退直连。</p>
+            <div class="viz viz-flow" aria-hidden="true">
+              <div class="flow-row">
+                <span class="flow-node">Guest NIC</span>
+                <span class="flow-line"></span>
+                <span class="flow-node flow-node--accent">PacketGateway</span>
+                <span class="flow-line flow-line--cut"></span>
+                <span class="flow-node flow-node--off">Proxy</span>
+              </div>
+              <div class="flow-status">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>
+                <span data-i18n="viz.flow_status">代理不可达 → PolicyBlocked，不回退直连</span>
+              </div>
+              <div class="flow-modes"><span>Offline</span><span>Direct</span><span>HTTP CONNECT</span><span>SOCKS5</span><span>RFC1918 blocked</span></div>
             </div>
           </article>
 
-          <article class="card bento-card reveal-card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            </div>
-            <h3 class="card-title" data-i18n="feat.5.title">按空间独立授权的摄像头与下载同步</h3>
-            <p class="card-desc" data-i18n="feat.5.desc">
-              Mac 摄像头、麦克风、音频输出与剪贴板默认关闭，支持按空间独立按需开启与随时切断；Guest 内下载文件可自动安全同步到你为该空间指定的 Mac 目录。
-            </p>
-            <div class="card-tags">
-              <span class="tag">Per-Space Cam/Mic</span>
-              <span class="tag">Download Sync</span>
-            </div>
+          <!-- E -->
+          <article class="tile span-3 reveal">
+            <h3 data-i18n="feat.5.title">外设按空间独立授权。</h3>
+            <p data-i18n="feat.5.desc">摄像头、麦克风与剪贴板默认关闭，每个空间单独开启、随时切断。Guest 下载可同步到你指定的 Mac 文件夹。</p>
+            <ul class="viz viz-toggles" aria-hidden="true">
+              <li><span data-i18n="viz.cam">Mac 摄像头</span><span class="switch"></span></li>
+              <li><span data-i18n="viz.mic">Mac 麦克风</span><span class="switch"></span></li>
+              <li><span data-i18n="viz.clip">剪贴板自动同步</span><span class="switch"></span></li>
+              <li><span data-i18n="viz.dl">下载同步到 ~/Downloads/Web</span><span class="switch is-on"></span></li>
+            </ul>
           </article>
 
-          <article class="card bento-card reveal-card">
-            <div class="card-icon card-icon--green">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3 class="card-title" data-i18n="feat.6.title">独立工具链与多空间并行隔离</h3>
-            <p class="card-desc" data-i18n="feat.6.desc">
-              每个空间拥有独立的虚拟磁盘、语言时区、主机名与网络策略。Git、JDK/Maven/Gradle、Python、Node.js、Playwright 与 MCP Server 全部在 Guest 内按需安装运行。
-            </p>
-            <div class="card-tags">
-              <span class="tag">JDK / Python / Node</span>
-              <span class="tag">Playwright</span>
-              <span class="tag">Guest MCP</span>
+          <!-- F -->
+          <article class="tile span-3 reveal">
+            <h3 data-i18n="feat.6.title">工具链留在 Guest。</h3>
+            <p data-i18n="feat.6.desc">每个空间拥有独立磁盘、语言时区、主机名与网络策略。开发工具按需安装在空间内，不污染宿主环境。</p>
+            <div class="viz" aria-hidden="true">
+              <div class="viz-chips">
+                <span>git</span><span>openjdk-21</span><span>maven</span><span>gradle</span><span>python3</span><span>node 22</span><span>pnpm</span><span>playwright</span><span>mcp-server</span>
+              </div>
+              <p class="viz-caption">apt · /home/claude · Debian 13 ARM64</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 交互式双层隔离架构图 / Interactive Dual-Layer Isolation Architecture -->
-    <section id="architecture" class="section">
+    <!-- ================= 架构 / Architecture ================= -->
+    <section id="architecture" class="section band-dark">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="arch.title">双层信任边界：受信任宿主 × 不可信 Guest</h2>
-          <p class="section-subtitle" data-i18n="arch.subtitle">
-            即使 Guest 内的脚本或模型被提示词注入诱导，也无法越过 Apple 虚拟化边界与 Host 侧白名单校验器。点击下方任意通道查看协议细则。
-          </p>
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="arch.eyebrow">架构</p>
+          <h2 class="display-l" data-i18n="arch.title">两层信任边界，四条受控通道。</h2>
+          <p class="lead" data-i18n="arch.subtitle">即使 Guest 内的脚本被提示词注入诱导，也无法越过 Apple 虚拟化边界与 Host 侧的白名单校验。选择一条通道查看它的约束。</p>
         </div>
 
         <div class="arch-shell">
           <div class="arch-diagram">
             <div class="arch-zone arch-zone--host">
               <div class="arch-zone-head">
-                <span class="arch-zone-title" data-i18n="arch.host_title">受信任计算基 (TCB) · macOS Host (Swift 6)</span>
-                <span class="arch-zone-badge" data-i18n="arch.host_badge">持有密钥 / 图形显示 / 网关裁决</span>
+                <span class="arch-zone-title" data-i18n="arch.host_title">macOS 宿主 · 受信任计算基</span>
+                <span class="arch-zone-badge" data-i18n="arch.host_badge">持有密钥 · 图形显示 · 网关裁决</span>
               </div>
-              <p class="card-desc">Ed25519 ImageVerifier · PathGuard · PacketGateway · GuestRPCValidator · Secure Enclave</p>
+              <p>Swift 6 · ImageSignatureVerifier (Ed25519) · PathGuard · PacketGateway · GuestRPCValidator · Secure Enclave</p>
             </div>
 
-            <div class="arch-channels" role="group" aria-label="Host-Guest Boundary Channels">
+            <div class="arch-channels" role="group" aria-label="Boundary channels">
               <button class="arch-channel-btn" type="button" data-arch-channel="view" aria-pressed="true">
                 <span class="arch-channel-name">VZVirtualMachineView</span>
-                <span class="arch-channel-role">X11 / Openbox / Virtio-GPU 3D</span>
+                <span class="arch-channel-role">Display · Virtio-GPU 3D</span>
               </button>
               <button class="arch-channel-btn" type="button" data-arch-channel="vsock" aria-pressed="false">
-                <span class="arch-channel-name">AF_VSOCK:51234</span>
-                <span class="arch-channel-role">Allowlisted C11 RPC (256 KiB)</span>
+                <span class="arch-channel-name">AF_VSOCK 51234</span>
+                <span class="arch-channel-role">Allowlisted RPC · 256 KiB</span>
               </button>
               <button class="arch-channel-btn" type="button" data-arch-channel="virtiofs" aria-pressed="false">
-                <span class="arch-channel-name">VirtioFS Grants</span>
-                <span class="arch-channel-role">PathGuard &amp; Read-Only / Live</span>
+                <span class="arch-channel-name">VirtioFS</span>
+                <span class="arch-channel-role">Explicit grants · PathGuard</span>
               </button>
               <button class="arch-channel-btn" type="button" data-arch-channel="gateway" aria-pressed="false">
                 <span class="arch-channel-name">PacketGateway</span>
-                <span class="arch-channel-role">Fail-Closed User-Space Net</span>
+                <span class="arch-channel-role">Fail-closed network</span>
               </button>
             </div>
 
             <div class="arch-zone arch-zone--guest">
               <div class="arch-zone-head">
-                <span class="arch-zone-title" data-i18n="arch.guest_title">不可信执行域 · Debian 13 Minimal ARM64</span>
-                <span class="arch-zone-badge" data-i18n="arch.guest_badge">非 root 用户 · 沙箱开启 · 独立磁盘</span>
+                <span class="arch-zone-title" data-i18n="arch.guest_title">Debian 13 ARM64 · 不可信执行域</span>
+                <span class="arch-zone-badge" data-i18n="arch.guest_badge">非 root · 沙箱开启 · 独立磁盘</span>
               </div>
-              <p class="card-desc">Claude Desktop (Code) · Google Chrome ARM64 · agentspace-guestd (C11) · Git / JDK / Node / Python</p>
+              <p>Claude Desktop (Code) · Chrome ARM64 · agentspace-guestd (C11) · Xorg + Openbox · fcitx5 · gnome-keyring</p>
             </div>
           </div>
 
           <aside class="arch-inspector" aria-live="polite">
             <div>
-              <span id="arch-ins-badge" class="eyebrow-pill">Virtio-GPU 3D · Openbox</span>
-              <h3 id="arch-ins-title" class="card-title">VZVirtualMachineView 图形合成通道</h3>
-              <p id="arch-ins-desc" class="card-desc" style="margin-top:0.65rem;"></p>
+              <span id="arch-ins-badge" class="inspector-badge">Virtio-GPU 3D · Openbox</span>
+              <h3 id="arch-ins-title">VZVirtualMachineView</h3>
+              <p id="arch-ins-desc"></p>
             </div>
             <ul id="arch-ins-list" class="arch-inspector-list"></ul>
-            <button class="btn btn-secondary btn-sm" type="button" command="show-modal" commandfor="security-dialog" data-i18n="hero.cta_secondary">
-              查看 12 项安全边界
-            </button>
+            <button class="btn btn-ghost btn-sm" type="button" command="show-modal" commandfor="security-dialog" data-i18n="arch.cta">查看 12 项安全验收</button>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- 方案对比矩阵 / Engineering Comparison Matrix -->
+    <!-- ================= 对比 / Comparison ================= -->
     <section id="comparison" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="compare.title">为什么需要 AgentSpace？</h2>
-          <p class="section-subtitle" data-i18n="compare.subtitle">
-            在隔离强度、真实浏览器联动与 M1 8GB 资源占用之间取得工程平衡。
-          </p>
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="compare.eyebrow">对比</p>
+          <h2 class="display-l" data-i18n="compare.title">为什么需要 AgentSpace？</h2>
+          <p class="lead" data-i18n="compare.subtitle">在隔离强度、真实浏览器联动与 8GB Mac 资源占用之间，取得工程上的平衡。</p>
         </div>
 
-        <div class="table-scroll" tabindex="0" aria-label="Comparison Table">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison">
           <table class="compare-table">
             <thead>
               <tr>
@@ -441,40 +461,33 @@
       </div>
     </section>
 
-    <!-- 免费授权与隐私优先云备份 / Licensing & Privacy-First Cloud Sync -->
-    <section id="licensing" class="section">
+    <!-- ================= 授权与隐私 / Licensing ================= -->
+    <section id="licensing" class="section section--alt">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="lic.title">首版全功能免费，隐私优先的云端架构</h2>
-          <p class="section-subtitle" data-i18n="lic.subtitle">
-            不设商业配额，不上传源码或密码。使用 Secure Enclave 与白名单快照守护你的开发资产。
-          </p>
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="lic.eyebrow">隐私与授权</p>
+          <h2 class="display-l" data-i18n="lic.title">首版全功能免费。隐私，不是一个选项。</h2>
+          <p class="lead" data-i18n="lic.subtitle">不设商业配额，不上传源码或密码。Secure Enclave 与白名单快照守护你的开发资产。</p>
         </div>
 
-        <div class="tri-grid">
-          <article class="card">
-            <h3 class="card-title" data-i18n="lic.c1_title">首版全功能免费</h3>
-            <p class="card-desc" data-i18n="lic.c1_desc">
-              不接入支付，不设人为功能阉割。首次下载即享默认 7 天免登录体验；体验期满后使用 Google 登录即可继续免费使用全部本地功能。
-            </p>
-          </article>
-          <article class="card">
-            <h3 class="card-title" data-i18n="lic.c2_title">Secure Enclave 硬件绑定</h3>
-            <p class="card-desc" data-i18n="lic.c2_desc">
-              由 Apple Secure Enclave 生成 P-256 设备密钥并配合服务端 Ed25519 签发本地授权证书；支持最长 24 小时离线窗口，到期保护全部本地空间数据不丢失。
-            </p>
-          </article>
-          <article class="card">
-            <h3 class="card-title" data-i18n="lic.c3_title">可选空间配置云备份</h3>
-            <p class="card-desc" data-i18n="lic.c3_desc">
-              默认关闭。主动开启后，仅同步空间图标、资源规格、语言时区与工具链清单等结构化元数据，换一台 Mac 登录即可一键重建环境框架。
-            </p>
-          </article>
+        <div class="lic-grid">
+          <div class="lic-item reveal">
+            <h3 data-i18n="lic.c1_title">首版全功能免费</h3>
+            <p data-i18n="lic.c1_desc">不接入支付，不设人为功能阉割。首次下载即享默认 7 天免登录体验；期满后使用 Google 登录即可继续免费使用全部本地功能。</p>
+          </div>
+          <div class="lic-item reveal">
+            <h3 data-i18n="lic.c2_title">Secure Enclave 硬件绑定</h3>
+            <p data-i18n="lic.c2_desc">Secure Enclave 生成 P-256 设备密钥，服务端以 Ed25519 签发授权证书；支持 24 小时离线窗口，到期绝不删除本地数据。</p>
+          </div>
+          <div class="lic-item reveal">
+            <h3 data-i18n="lic.c3_title">可选的配置云备份</h3>
+            <p data-i18n="lic.c3_desc">默认关闭。开启后只同步结构化元数据，换一台 Mac 登录即可重建空间框架。</p>
+          </div>
         </div>
 
         <div class="split-grid">
-          <article class="card">
-            <h3 class="card-title" data-i18n="lic.allow_title">允许进入云备份的白名单字段</h3>
+          <article class="panel">
+            <h3 data-i18n="lic.allow_title">允许进入云备份的白名单字段</h3>
             <ul class="list-check">
               <li data-i18n="lic.allow_1">随机云端空间 ID、自动编号、预设图标与颜色顺序</li>
               <li data-i18n="lic.allow_2">资源档位、vCPU / 内存 / 磁盘容量、缩放与固定分辨率</li>
@@ -483,9 +496,8 @@
               <li data-i18n="lic.allow_5">受管工具链 ID 列表（如 JDK / Python / Node.js 版本）</li>
             </ul>
           </article>
-
-          <article class="card">
-            <h3 class="card-title" data-i18n="lic.deny_title">严禁上传至云端的敏感内容</h3>
+          <article class="panel">
+            <h3 data-i18n="lic.deny_title">永远不会离开你的 Mac</h3>
             <ul class="list-cross">
               <li data-i18n="lic.deny_1">任何源代码、授权文件夹内容、文件书签或虚拟机磁盘镜像</li>
               <li data-i18n="lic.deny_2">代理服务器地址、端口、用户名、密码与 macOS 钥匙串条目</li>
@@ -493,79 +505,66 @@
               <li data-i18n="lic.deny_4">自由文本名称/描述、主机名、硬件序列号或实时监控日志</li>
               <li data-i18n="lic.deny_5">摄像头、麦克风授权状态及任何业务侧原始请求正文</li>
             </ul>
-            <div style="margin-top:0.5rem;">
-              <a class="btn btn-secondary btn-sm" href="privacy.html" data-i18n="lic.privacy_link">阅读完整隐私与安全边界说明 →</a>
-            </div>
           </article>
         </div>
+
+        <p style="margin-top:2rem;">
+          <a class="link-arrow" href="privacy.html"><span data-i18n="lic.privacy_link">阅读完整隐私与安全边界说明</span> <span aria-hidden="true">→</span></a>
+        </p>
       </div>
     </section>
 
-    <!-- 常见问题（原生 <details> 手风琴） / FAQ Section -->
+    <!-- ================= FAQ ================= -->
     <section id="faq" class="section">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <h2 class="section-title" data-i18n="faq.title">常见问题</h2>
+      <div class="container faq-layout">
+        <div class="faq-aside">
+          <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
+          <h2 class="display-m" data-i18n="faq.title">常见问题</h2>
+          <p class="lead" style="margin-top:1rem;font-size:1rem;" data-i18n="faq.subtitle">关于硬件要求、隐私与源码状态，这里是最常被问到的几个。</p>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
             <summary data-i18n="faq.q1">M1 8GB 的 Mac 能否运行 AgentSpace？</summary>
-            <div class="faq-answer" data-i18n="faq.a1">
-              可以。AgentSpace 在 PRD 与架构设计阶段就将 M1 8GB 设为最低兼容性目标：宿主采用纯 Swift 6 原生界面，Guest 抛弃完整 GNOME/KDE 桌面改用极简 Debian 13 + Openbox + C11 单二进制守护进程 agentspace-guestd，并提供 Lite 资源档位与按需启动 Chrome 策略。16GB 及以上 Apple Silicon Mac 可获得标准及高性能多空间体验。
-            </div>
+            <div class="faq-answer" data-i18n="faq.a1">可以。AgentSpace 在架构设计之初就将 M1 8GB 设为最低兼容性目标：宿主采用纯 Swift 6 原生界面，Guest 摒弃完整 GNOME/KDE 桌面改用极简 Debian 13 + Openbox + C11 单二进制守护进程 agentspace-guestd，并提供 Lite 档位与按需启动 Chrome 策略。</div>
           </details>
-
           <details class="faq-item">
             <summary data-i18n="faq.q2">为什么不直接使用 Docker 或完整的 macOS 虚拟机？</summary>
-            <div class="faq-answer" data-i18n="faq.a2">
-              Docker 难以开箱即用地承载需要真实图形界面与本地浏览器联动的官方 Claude Desktop + Chrome 工作流；而完整 macOS Guest 虚拟机占用极高内存与数十 GB 磁盘。AgentSpace 选用硬件虚拟化下的轻量 Linux ARM64，同时兼顾强隔离、完整 GUI 与低资源开销。
-            </div>
+            <div class="faq-answer" data-i18n="faq.a2">Docker 难以开箱即用地承载需要真实图形界面与本地浏览器联动的官方 Claude Desktop + Chrome 工作流；而完整 macOS Guest 虚拟机占用极高内存与数十 GB 磁盘。硬件虚拟化下的轻量 Linux ARM64 同时兼顾强隔离、完整 GUI 与低开销。</div>
           </details>
-
           <details class="faq-item">
             <summary data-i18n="faq.q3">AgentSpace 会上传我的代码、提示词或代理密码吗？</summary>
-            <div class="faq-answer" data-i18n="faq.a3">
-              绝对不会。代码与磁盘始终保存在你的本地 Mac；代理密码仅保存在本地 macOS Keychain；云备份功能默认关闭，即使开启也严格执行独立 SpaceConfigurationSnapshot 白名单校验，绝不包含源码、磁盘、口令、Cookie 或日志正文。
-            </div>
+            <div class="faq-answer" data-i18n="faq.a3">绝对不会。代码与磁盘始终保存在你的本地 Mac；代理密码仅保存在本地 macOS Keychain；云备份功能默认关闭，即使开启也严格执行独立 SpaceConfigurationSnapshot 白名单校验，绝不包含源码、磁盘、口令、Cookie 或日志正文。</div>
           </details>
-
           <details class="faq-item">
             <summary data-i18n="faq.q4">为什么目前只发布官网，项目源码暂未公开？</summary>
-            <div class="faq-answer" data-i18n="faq.a4">
-              AgentSpace 客户端核心代码与云端管理后台仍在封闭打磨与发布前实机安全验收阶段。本官网放置在独立的公共静态仓库中，与私有主仓库完全物理隔离，确保任何源码、构建脚本或密钥都不会随官网部署流出。
-            </div>
+            <div class="faq-answer" data-i18n="faq.a4">AgentSpace 客户端核心代码与云端管理后台仍在封闭打磨与发布前实机安全验收阶段。本官网放置在独立的公共静态仓库中，与私有主仓库物理隔离，确保任何源码、构建脚本或密钥都不会随官网部署流出。</div>
           </details>
-
           <details class="faq-item">
             <summary data-i18n="faq.q5">支持 Intel Mac、Windows 或 Linux 宿主吗？</summary>
-            <div class="faq-answer" data-i18n="faq.a5">
-              不支持。AgentSpace 专注 Apple Silicon（M1 及更新芯片）上的 macOS 15.0+ 原生体验，以充分利用 Apple Virtualization Framework 与 Secure Enclave 硬件安全能力。
-            </div>
+            <div class="faq-answer" data-i18n="faq.a5">不支持。AgentSpace 专注 Apple Silicon（M1 及更新芯片）上的 macOS 15.0+ 原生体验，以充分利用 Apple Virtualization Framework 与 Secure Enclave 硬件安全能力。</div>
           </details>
-
           <details class="faq-item">
-            <summary data-i18n="faq.q6">首版真的全部功能免费吗？以后会如何演进？</summary>
-            <div class="faq-answer" data-i18n="faq.a6">
-              是的，当前 v4.0 首版不接入支付模块，不展示升级付费墙，也不设置商业运行配额。默认支持免登录体验（7 天，可由服务端策略配置），期满后通过 Google 账号免费登录即可继续使用全部本地功能。
-            </div>
+            <summary data-i18n="faq.q6">首版真的全部功能免费吗？</summary>
+            <div class="faq-answer" data-i18n="faq.a6">是的，当前 v4.0 首版不接入支付模块，不展示升级付费墙，也不设置商业配额。默认支持免登录体验（7 天），期满后通过 Google 账号免费登录即可继续使用全部本地功能。</div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- 底部号召卡片 / Final CTA -->
-    <section class="section" style="padding-top: 0;">
-      <div class="container">
-        <div class="cta-banner">
-          <h2 class="section-title" style="max-width: 28ch; margin-bottom: 0;" data-i18n="cta.title">
-            让 AI Agent 拥有自己的独立电脑，把安全留在你的 Mac 上
-          </h2>
-          <p class="section-subtitle" data-i18n="cta.subtitle">
-            专为 Apple Silicon 打造的原生轻量计算空间 · macOS 15.0+
-          </p>
-          <button class="btn btn-primary" type="button" command="show-modal" commandfor="download-dialog" data-i18n="cta.btn">
-            查看下载与系统要求
+    <!-- ================= 收尾 CTA / Closing ================= -->
+    <section class="section cta-band band-dark">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="container cta-inner">
+        <h2 class="display-l">
+          <span style="display:block" data-i18n="cta.title">让 Agent 放手去做。</span>
+          <span style="display:block" class="dim" data-i18n="cta.title2">把边界交给 AgentSpace。</span>
+        </h2>
+        <p class="lead" data-i18n="cta.subtitle">专为 Apple Silicon 打造 · macOS 15 或更高版本</p>
+        <div class="hero-actions" style="margin-top:0.5rem;">
+          <button class="btn btn-primary" type="button" command="show-modal" commandfor="download-dialog">
+            <span data-i18n="cta.btn">下载 macOS 版</span>
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg>
           </button>
         </div>
       </div>
@@ -573,54 +572,67 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="brand-link" style="margin-bottom: 0.4rem;">
-          <span>AgentSpace</span>
-          <span class="brand-version">v4.0</span>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-link" href="#top">
+            <img class="brand-mark" src="assets/favicon.svg" alt="" width="22" height="22">
+            <span>AgentSpace</span>
+          </a>
+          <p style="margin-top:0.9rem;max-width:34ch;" data-i18n="footer.desc">为 Mac 上的 AI Agent 打造的轻量级硬件隔离计算空间。</p>
         </div>
-        <p class="card-desc" data-i18n="footer.desc">为 Mac 上的 AI Agent 打造的轻量级硬件隔离计算空间。</p>
+        <div>
+          <p class="footer-col-title" data-i18n="footer.product">产品</p>
+          <div class="footer-links">
+            <a href="#features" data-i18n="nav.features">核心特性</a>
+            <a href="#architecture" data-i18n="nav.architecture">隔离架构</a>
+            <a href="#comparison" data-i18n="nav.comparison">方案对比</a>
+            <a href="#faq" data-i18n="nav.faq">常见问题</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title" data-i18n="footer.trust">信任</p>
+          <div class="footer-links">
+            <a href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a>
+            <button type="button" command="show-modal" commandfor="security-dialog" data-i18n="footer.sec">安全验收矩阵</button>
+            <button type="button" command="show-modal" commandfor="download-dialog" data-i18n="footer.req">系统要求</button>
+          </div>
+        </div>
       </div>
-
-      <div class="footer-links">
-        <a href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a>
-        <button type="button" class="btn-icon" command="show-modal" commandfor="security-dialog" data-i18n="footer.sec">安全验收矩阵</button>
-      </div>
-
-      <div class="card-desc" style="font-size: 0.82rem;">
-        <span>© 2026 AgentSpace · </span>
-        <span data-i18n="footer.note">仅支持 Apple Silicon Mac (macOS 15+) · 核心客户端源码暂未公开</span>
+      <div class="footer-bottom">
+        <span>© 2026 AgentSpace</span>
+        <span data-i18n="footer.note">仅支持 Apple Silicon Mac（macOS 15+）· 客户端源码暂未公开</span>
       </div>
     </div>
   </footer>
 
-  <!-- 下载与系统要求模态弹窗（原生 <dialog>） / Download Modal -->
+  <!-- 下载弹窗 / Download dialog -->
   <dialog id="download-dialog" class="site-dialog" closedby="any" aria-labelledby="download-dialog-title">
     <div class="dialog-head">
       <div>
-        <span class="eyebrow-pill" style="margin-bottom: 0.35rem;" data-i18n="dlg.dl_badge">v4.0 · Apple Silicon 专用版本</span>
+        <span class="dialog-kicker" data-i18n="dlg.dl_badge">v4.0 · Apple Silicon</span>
         <h1 id="download-dialog-title" class="dialog-title" data-i18n="dlg.dl_title">获取 AgentSpace for macOS</h1>
       </div>
       <form method="dialog">
-        <button class="btn-icon" value="close" aria-label="Close">✕</button>
+        <button class="btn-icon" value="close" data-i18n-aria="dlg.close_aria" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>
+        </button>
       </form>
     </div>
     <div class="dialog-body">
-      <p data-i18n="dlg.dl_intro">
-        AgentSpace 当前处于发布前验收与内测分发阶段。独立公共官网与私有研发仓库严格隔离，正式签名版 DMG 将在完成 SEC-01 ~ SEC-12 全项实机安全验证后开放公开下载。
-      </p>
+      <p data-i18n="dlg.dl_intro">AgentSpace 当前处于发布前验收与内测分发阶段。独立公共官网与私有研发仓库严格隔离，正式签名版 DMG 将在完成 SEC-01 ~ SEC-12 全项实机安全验证后开放公开下载。</p>
       <div>
-        <strong style="color: var(--text-primary);" data-i18n="dlg.dl_req_title">系统与硬件要求</strong>
-        <ul class="list-check" style="margin-top: 0.5rem;">
+        <strong data-i18n="dlg.dl_req_title">系统与硬件要求</strong>
+        <ul class="list-check" style="margin-top:0.6rem;">
           <li data-i18n="dlg.dl_req_1">处理器：Apple Silicon（M1 / M2 / M3 / M4 及更新芯片）</li>
           <li data-i18n="dlg.dl_req_2">系统：macOS 15.0 Sequoia 或更高版本</li>
           <li data-i18n="dlg.dl_req_3">内存：最低 8 GB（Lite 模式），推荐 16 GB 及以上</li>
-          <li data-i18n="dlg.dl_req_4">安全：使用 Developer ID 签名与公证，内置 Ed25519 镜像校验公钥</li>
+          <li data-i18n="dlg.dl_req_4">安全：Developer ID 签名与公证，内置 Ed25519 镜像校验公钥</li>
         </ul>
       </div>
       <div>
-        <strong style="color: var(--text-primary);" data-i18n="dlg.dl_verify_title">DMG 安装包本地校验命令示例</strong>
-        <pre class="code-block" style="margin-top: 0.45rem;">spctl --assess --type open --context context:primary-signature -v AgentSpace-arm64.dmg
+        <strong data-i18n="dlg.dl_verify_title">DMG 安装包本地校验</strong>
+        <pre class="code-block">spctl -a -t open --context context:primary-signature -v AgentSpace-arm64.dmg
 shasum -a 256 AgentSpace-arm64.dmg</pre>
       </div>
     </div>
@@ -631,45 +643,52 @@ shasum -a 256 AgentSpace-arm64.dmg</pre>
     </div>
   </dialog>
 
-  <!-- 12 项安全边界模态弹窗 / Security Verification Matrix Modal -->
+  <!-- 安全验收弹窗 / Security dialog -->
   <dialog id="security-dialog" class="site-dialog" closedby="any" aria-labelledby="security-dialog-title">
     <div class="dialog-head">
-      <h1 id="security-dialog-title" class="dialog-title" data-i18n="dlg.sec_title">发布前 12 项核心安全验证矩阵 (SEC-01 ~ SEC-12)</h1>
+      <div>
+        <span class="dialog-kicker">SEC-01 — SEC-12</span>
+        <h1 id="security-dialog-title" class="dialog-title" data-i18n="dlg.sec_title">发布前 12 项安全验收</h1>
+      </div>
       <form method="dialog">
-        <button class="btn-icon" value="close" aria-label="Close">✕</button>
+        <button class="btn-icon" value="close" data-i18n-aria="dlg.close_aria" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>
+        </button>
       </form>
     </div>
     <div class="dialog-body">
       <p data-i18n="dlg.sec_intro">以下每一项边界均对应 Host 侧 Swift 代码与 Guest 侧 C11 守护进程的强制约束：</p>
       <div class="sec-grid">
         <div class="sec-row"><span class="sec-id">SEC-01</span><span>Isolated mode keeps <code>/mnt/agentspace</code> empty; host <code>~/.ssh</code> &amp; <code>~/.aws</code> unreachable.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-02</span><span>Read-Only VirtioFS rejects Guest writes with <code>EROFS</code>.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-03</span><span>Revoking a directory grant removes host access upon restart.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-04</span><span>Malicious symlinks targeting host <code>/etc/passwd</code> or keys cannot escape.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-05</span><span>Offline mode removes the virtual NIC; zero host/external reachability.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-06</span><span>Direct &amp; Proxy modes block RFC1918 LAN &amp; loopback by default.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-07</span><span>Proxy failure enforces Fail-Closed block with zero silent fallback.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-08</span><span>Host clipboard &amp; drag-and-drop stay isolated by default.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-09</span><span>Vsock rejects <code>host.exec</code> and oversized frames (&gt; 256 KiB).</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-10</span><span>Ed25519 manifest &amp; SHA-256 verification blocks tampered rootfs/kernel.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-11</span><span>Claude Desktop &amp; Chrome run as non-root <code>claude</code> with sandbox active.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-12</span><span>Redacted audit &amp; diagnostic exports strip tokens, keys, and passwords.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-02</span><span>Read-only VirtioFS rejects Guest writes with <code>EROFS</code>.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-03</span><span>Revoking a directory grant removes access after restart.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-04</span><span>Symlinks targeting host <code>/etc/passwd</code> or private keys cannot escape.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-05</span><span>Offline mode removes the virtual NIC entirely.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-06</span><span>Direct &amp; Proxy modes block RFC1918 ranges and host loopback by default.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-07</span><span>Proxy failure fails closed—no silent fallback to direct.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-08</span><span>Host clipboard and drag-and-drop stay isolated by default.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-09</span><span>vsock rejects <code>host.exec</code> and frames over 256 KiB.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-10</span><span>Ed25519 manifest + SHA-256 checks block tampered images.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-11</span><span>Claude Desktop and Chrome run as non-root <code>claude</code> with sandbox on.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-12</span><span>Diagnostic exports redact tokens, keys and passwords.</span></div>
       </div>
     </div>
     <div class="dialog-foot">
-      <a class="btn btn-secondary btn-sm" href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a>
+      <a class="btn btn-ghost btn-sm" href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a>
       <form method="dialog">
         <button class="btn btn-primary btn-sm" value="close" autofocus data-i18n="dlg.sec_close">关闭</button>
       </form>
     </div>
   </dialog>
 
-  <!-- 移动端导航抽屉 / Mobile Navigation Drawer -->
+  <!-- 移动端导航 / Mobile drawer -->
   <dialog id="mobile-nav-dialog" class="nav-drawer" closedby="any" aria-labelledby="mobile-nav-title">
-    <div style="display:flex;align-items:center;justify-content:space-between;">
-      <h1 id="mobile-nav-title" class="dialog-title">AgentSpace</h1>
+    <div class="drawer-head">
+      <h1 id="mobile-nav-title" class="brand-link">AgentSpace</h1>
       <form method="dialog">
-        <button class="btn-icon" value="close" autofocus aria-label="Close">✕</button>
+        <button class="btn-icon" value="close" autofocus data-i18n-aria="dlg.close_aria" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>
+        </button>
       </form>
     </div>
     <ul class="drawer-links">
@@ -680,7 +699,7 @@ shasum -a 256 AgentSpace-arm64.dmg</pre>
       <li><a href="#faq" data-i18n="nav.faq">常见问题</a></li>
       <li><a href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a></li>
     </ul>
-    <button class="btn btn-primary btn-sm" type="button" command="show-modal" commandfor="download-dialog" data-i18n="nav.cta">获取 AgentSpace</button>
+    <button class="btn btn-primary" type="button" command="show-modal" commandfor="download-dialog" data-i18n="hero.cta_primary">下载 macOS 版</button>
   </dialog>
 
   <script src="scripts/theme.js" defer></script>
