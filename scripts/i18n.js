@@ -46,6 +46,8 @@
       'sim.ws_label': '工作区',
       'sim.net_label': '网络',
       'sim.io_label': '外设',
+      'sim.cloud_off': '云备份未开启',
+      'sim.settings_aria': '空间设置',
 
       'stats.1': 'M1 起步即可运行 Lite 档位',
       'stats.2': '默认共享的宿主目录、剪贴板与钥匙串',
@@ -256,6 +258,8 @@
       'sim.ws_label': 'Workspace',
       'sim.net_label': 'Network',
       'sim.io_label': 'I/O',
+      'sim.cloud_off': 'Cloud backup off',
+      'sim.settings_aria': 'Space settings',
 
       'stats.1': 'Minimum M1 memory to run the Lite profile',
       'stats.2': 'Host folders, clipboards, or Keychains shared by default',

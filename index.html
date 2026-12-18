@@ -100,84 +100,98 @@
         <p class="hero-meta" data-i18n="hero.meta">需要 Apple Silicon（M1 或更新）· macOS 15 或更高版本</p>
       </div>
 
-      <!-- 交互式产品窗口 / Interactive product window -->
+      <!-- 交互式产品窗口（1:1 还原真实 AgentSpace macOS 主界面） / Interactive product window -->
       <div class="container-wide hero-stage">
         <div class="mac-window" role="region" aria-label="AgentSpace interactive preview">
-          <div class="mac-titlebar">
-            <div class="traffic-lights" aria-hidden="true">
-              <span class="tl-close"></span><span class="tl-min"></span><span class="tl-zoom"></span>
-            </div>
-            <span class="mac-window-title">AgentSpace</span>
-            <div class="mac-toolbar-tabs" role="tablist" aria-label="Guest views">
-              <button class="sim-tab" type="button" role="tab" data-sim-tab="claude" aria-selected="true">Claude Code</button>
-              <button class="sim-tab" type="button" role="tab" data-sim-tab="chrome" aria-selected="false">Chrome</button>
-              <button class="sim-tab" type="button" role="tab" data-sim-tab="terminal" aria-selected="false" data-i18n="sim.tab.terminal">终端</button>
-              <button class="sim-tab" type="button" role="tab" data-sim-tab="privacy" aria-selected="false" data-i18n="sim.tab.privacy">健康与隐私</button>
-            </div>
-          </div>
-
-          <div class="mac-body">
-            <aside class="mac-sidebar" aria-label="Spaces">
-              <div class="sidebar-label" data-i18n="sim.sidebar">空间</div>
-              <div class="space-list">
-                <button class="space-row" type="button" data-space-id="java" aria-pressed="true">
-                  <span class="space-badge" style="background-color:#EA6A3E">JV</span>
-                  <span class="space-meta">
-                    <span class="space-name" data-i18n="sim.space.java">Java 后端服务</span>
-                    <span class="space-sub">Standard · 2 vCPU · 4 GiB</span>
-                  </span>
-                </button>
-                <button class="space-row" type="button" data-space-id="web" aria-pressed="false">
-                  <span class="space-badge" style="background-color:#2F6F4E">WB</span>
-                  <span class="space-meta">
-                    <span class="space-name" data-i18n="sim.space.web">Web 前端与测试</span>
-                    <span class="space-sub">Performance · 4 vCPU · 6 GiB</span>
-                  </span>
-                </button>
-                <button class="space-row" type="button" data-space-id="audit" aria-pressed="false">
-                  <span class="space-badge" style="background-color:#6B5B95">AU</span>
-                  <span class="space-meta">
-                    <span class="space-name" data-i18n="sim.space.audit">私密代码审计</span>
-                    <span class="space-sub">Lite · 2 vCPU · 3 GiB</span>
-                  </span>
-                </button>
+          <aside class="mac-sidebar" aria-label="Spaces">
+            <div class="mac-sidebar-top">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl-close"></span><span class="tl-min"></span><span class="tl-zoom"></span>
               </div>
-              <div class="sidebar-footer">
-                <strong>Secure Enclave</strong>
-                <span class="mono">vsock 51234/51235 · allowlist</span>
+              <span class="mac-sidebar-toggle" aria-hidden="true">
+                <svg viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="14" height="12" rx="2.5"/><path d="M5.5 1v12"/><path d="M3 4.5h1M3 7h1"/></svg>
+              </span>
+            </div>
+
+            <div class="mac-brand-bar">
+              <div class="mac-brand-id">
+                <img src="assets/logo.png" width="18" height="18" alt="">
+                <span>AgentSpace</span>
               </div>
-            </aside>
+              <span class="mac-brand-plus" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 2.5v9M2.5 7h9"/></svg>
+              </span>
+            </div>
 
-            <div class="mac-canvas">
-              <div id="sim-telemetry" class="telemetry-pills"></div>
-              <div id="sim-screen" class="guest-screen" aria-live="polite"></div>
-
-              <div class="boundary-dock">
-                <div class="boundary-group">
-                  <span class="boundary-label" data-i18n="sim.ws_label">工作区</span>
-                  <div class="seg" role="group" aria-label="Workspace">
-                    <button class="chip-toggle" type="button" data-ws-mode="isolated" aria-pressed="false">Isolated</button>
-                    <button class="chip-toggle" type="button" data-ws-mode="readonly" aria-pressed="true">Read-only</button>
-                    <button class="chip-toggle" type="button" data-ws-mode="live" aria-pressed="false">Live</button>
-                  </div>
-                </div>
-                <div class="boundary-group">
-                  <span class="boundary-label" data-i18n="sim.net_label">网络</span>
-                  <div class="seg" role="group" aria-label="Network">
-                    <button class="chip-toggle" type="button" data-net-mode="proxy" aria-pressed="true">Proxy</button>
-                    <button class="chip-toggle" type="button" data-net-mode="direct" aria-pressed="false">Direct</button>
-                    <button class="chip-toggle" type="button" data-net-mode="offline" aria-pressed="false">Offline</button>
-                  </div>
-                </div>
-                <div class="boundary-group">
-                  <span class="boundary-label" data-i18n="sim.io_label">外设</span>
-                  <div class="seg seg--toggles" role="group" aria-label="Peripherals">
-                    <button id="sim-cam-toggle" class="chip-toggle" type="button" aria-pressed="false">摄像头: 关闭</button>
-                    <button id="sim-mic-toggle" class="chip-toggle" type="button" aria-pressed="false">麦克风: 关闭</button>
-                  </div>
-                </div>
+            <div id="sim-space-list" class="space-list" role="listbox" aria-label="Spaces">
+              <div class="space-row" data-space-id="web" data-selected="true" role="option" aria-selected="true" tabindex="0">
+                <span class="space-icon" style="color:#DA7656" aria-hidden="true">
+                  <svg viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="15" height="10.5" rx="2"/><path d="M6.5 14.5h5M9 12v2.5"/></svg>
+                </span>
+                <span class="space-meta">
+                  <span class="space-name" data-i18n="sim.space.web">Web 前端与测试</span>
+                  <span class="space-sub">
+                    <span class="space-dot space-dot--live" aria-hidden="true"></span>
+                    <span>Standard · 1.8 GB/3.9 GB</span>
+                  </span>
+                </span>
+                <span class="space-actions" aria-hidden="true">
+                  <span class="space-act-btn">▶</span>
+                  <span class="space-act-btn">⏻</span>
+                  <span class="space-act-btn space-act-btn--live">⚡</span>
+                </span>
+              </div>
+              <div class="space-row" data-space-id="java" data-selected="false" role="option" aria-selected="false" tabindex="0">
+                <span class="space-icon" style="color:#8E95A0" aria-hidden="true">
+                  <svg viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="15" height="10.5" rx="2"/><path d="M6.5 14.5h5M9 12v2.5"/></svg>
+                </span>
+                <span class="space-meta">
+                  <span class="space-name" data-i18n="sim.space.java">Java 后端服务</span>
+                  <span class="space-sub">
+                    <span class="space-dot" aria-hidden="true"></span>
+                    <span>Performance</span>
+                  </span>
+                </span>
+                <span class="space-actions" aria-hidden="true">
+                  <span class="space-act-btn">▶</span>
+                  <span class="space-act-btn">⏻</span>
+                  <span class="space-act-btn">⚡</span>
+                </span>
+              </div>
+              <div class="space-row" data-space-id="audit" data-selected="false" role="option" aria-selected="false" tabindex="0">
+                <span class="space-icon" style="color:#9D8BB5" aria-hidden="true">
+                  <svg viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="15" height="10.5" rx="2"/><path d="M6.5 14.5h5M9 12v2.5"/></svg>
+                </span>
+                <span class="space-meta">
+                  <span class="space-name" data-i18n="sim.space.audit">私密代码审计</span>
+                  <span class="space-sub">
+                    <span class="space-dot" aria-hidden="true"></span>
+                    <span>Lite</span>
+                  </span>
+                </span>
+                <span class="space-actions" aria-hidden="true">
+                  <span class="space-act-btn">▶</span>
+                  <span class="space-act-btn">⏻</span>
+                  <span class="space-act-btn">⚡</span>
+                </span>
               </div>
             </div>
+
+            <div class="mac-sidebar-footer">
+              <span class="mac-avatar" aria-hidden="true">J</span>
+              <span class="mac-user-meta">
+                <strong>Developer</strong>
+                <span data-i18n="sim.cloud_off">云备份未开启</span>
+              </span>
+              <button id="sim-open-settings-footer" class="mac-footer-gear" type="button" data-i18n-aria="sim.settings_aria" aria-label="空间设置">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v1.4M8 13.1v1.4M2.9 3.6l1 1M12.1 11.4l1 1M1.5 8h1.4M13.1 8h1.4M2.9 12.4l1-1M12.1 4.6l1-1"/></svg>
+              </button>
+            </div>
+          </aside>
+
+          <div class="mac-detail">
+            <div id="sim-toolbar" class="mac-toolbar"></div>
+            <div id="sim-viewport" class="mac-viewport" aria-live="polite"></div>
           </div>
         </div>
       </div>

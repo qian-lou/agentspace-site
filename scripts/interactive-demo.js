@@ -1,11 +1,13 @@
 /**
- * AgentSpace 官网交互式 macOS 桌面模拟器与隔离架构探针。
- * Interactive macOS desktop simulator and dual-layer isolation inspector.
+ * AgentSpace 官网交互式 macOS 主界面模拟器（1:1 复刻真机体验）与隔离架构探针。
+ * Faithful interactive AgentSpace macOS simulator and dual-layer isolation inspector.
  *
- * Time: O(1) per interaction (constant spaces, tabs, and channels). Space: O(1).
+ * Time: O(1) per interaction (constant spaces, toolbar actions, and boundary channels). Space: O(1).
  */
 (() => {
   'use strict';
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
   /**
    * 获取当前激活语言，兼容未加载 i18n 模块时的回退。
@@ -18,42 +20,177 @@
     return window.AgentSpaceI18n ? window.AgentSpaceI18n.getLang() : 'zh-Hans';
   }
 
+  /**
+   * 使用安全 SVG DOM API 构建矢量图标节点，禁止拼接动态 HTML。
+   * Builds a clean inline SVG element via createElementNS without raw HTML interpolation.
+   *
+   * Time: O(P) where P is path count. Space: O(P).
+   * @param {string} viewBox viewBox 属性
+   * @param {Array<{tag: string, attrs: Record<string, string>}>} shapes 图形元素描述
+   * @returns {SVGSVGElement}
+   */
+  function createSvg(viewBox, shapes) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', viewBox);
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.45');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    shapes.forEach((shape) => {
+      const node = document.createElementNS(SVG_NS, shape.tag);
+      Object.entries(shape.attrs).forEach(([k, v]) => {
+        node.setAttribute(k, v);
+      });
+      svg.appendChild(node);
+    });
+    return svg;
+  }
+
+  /**
+   * 返回常用界面矢量图标定义表（单一事实来源，无重复绘制逻辑）。
+   * Icon registry returning fresh SVG nodes by semantic name.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {string} kind 图标名称
+   * @returns {SVGSVGElement}
+   */
+  function makeIcon(kind) {
+    switch (kind) {
+      case 'monitor':
+        return createSvg('0 0 18 16', [
+          { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '15', height: '10.5', rx: '2' } },
+          { tag: 'path', attrs: { d: 'M6.5 14.5h5M9 12v2.5' } }
+        ]);
+      case 'play':
+        return createSvg('0 0 12 12', [
+          { tag: 'path', attrs: { d: 'M3.5 2.4L9.6 6L3.5 9.6Z', fill: 'currentColor', stroke: 'none' } }
+        ]);
+      case 'power':
+        return createSvg('0 0 14 14', [
+          { tag: 'path', attrs: { d: 'M7 1.8v4.2M4.1 3.4a4.8 4.8 0 1 0 5.8 0' } }
+        ]);
+      case 'pulse':
+        return createSvg('0 0 14 14', [
+          { tag: 'path', attrs: { d: 'M1.8 7.5h2.2l1.6-3.8L8 10.6l1.7-3.1h2.5' } }
+        ]);
+      case 'claude':
+        return createSvg('0 0 16 16', [
+          { tag: 'path', attrs: { d: 'M8 1.6v12.8M2.5 4.8l11 6.4M13.5 4.8l-11 6.4', 'stroke-width': '1.6' } }
+        ]);
+      case 'chrome':
+        return createSvg('0 0 16 16', [
+          { tag: 'circle', attrs: { cx: '8', cy: '8', r: '6' } },
+          { tag: 'circle', attrs: { cx: '8', cy: '8', r: '2.3' } },
+          { tag: 'path', attrs: { d: 'M8 5.7h5.6M6 9.1L3.2 4.3M10 9.1l-2.8 4.8' } }
+        ]);
+      case 'terminal':
+        return createSvg('0 0 16 16', [
+          { tag: 'rect', attrs: { x: '1.8', y: '2.4', width: '12.4', height: '11.2', rx: '2' } },
+          { tag: 'path', attrs: { d: 'M4.5 6.3L6.8 8 4.5 9.7M8.3 9.8h2.8' } }
+        ]);
+      case 'clock':
+        return createSvg('0 0 14 14', [
+          { tag: 'circle', attrs: { cx: '7', cy: '7', r: '5.5' } },
+          { tag: 'path', attrs: { d: 'M7 3.8v3.4l2.3 1.4' } }
+        ]);
+      case 'mic':
+        return createSvg('0 0 14 14', [
+          { tag: 'rect', attrs: { x: '5.2', y: '1.6', width: '3.6', height: '6.2', rx: '1.8' } },
+          { tag: 'path', attrs: { d: 'M3.2 6.8a3.8 3.8 0 0 0 7.6 0M7 10.6v2' } }
+        ]);
+      case 'cam':
+        return createSvg('0 0 16 14', [
+          { tag: 'rect', attrs: { x: '1.5', y: '3', width: '9.5', height: '8', rx: '1.8' } },
+          { tag: 'path', attrs: { d: 'M11 5.6l3.5-2v6.8l-3.5-2Z' } }
+        ]);
+      case 'downloads':
+        return createSvg('0 0 14 14', [
+          { tag: 'circle', attrs: { cx: '7', cy: '7', r: '5.5' } },
+          { tag: 'path', attrs: { d: 'M7 4.2v4.6M4.9 7.1L7 9.2l2.1-2.1' } }
+        ]);
+      case 'clipboard':
+        return createSvg('0 0 14 14', [
+          { tag: 'rect', attrs: { x: '3', y: '2.6', width: '8', height: '9.6', rx: '1.5' } },
+          { tag: 'path', attrs: { d: 'M5.2 2.6h3.6v1.4H5.2Z' } }
+        ]);
+      case 'settings':
+        return createSvg('0 0 16 16', [
+          { tag: 'circle', attrs: { cx: '8', cy: '8', r: '2.2' } },
+          { tag: 'path', attrs: { d: 'M8 1.6v1.3M8 13.1v1.3M3.2 3.5l1 1M11.8 11.5l1 1M1.6 8h1.3M13.1 8h1.3M3.2 12.5l1-1M11.8 4.5l1-1' } }
+        ]);
+      case 'shield':
+        return createSvg('0 0 14 14', [
+          { tag: 'path', attrs: { d: 'M7 1.4l4.8 1.8v3.6c0 3-2 4.8-4.8 5.8-2.8-1-4.8-2.8-4.8-5.8V3.2Z' } }
+        ]);
+      case 'chevron':
+      default:
+        return createSvg('0 0 12 12', [
+          { tag: 'path', attrs: { d: 'M4.5 2.5L8 6L4.5 9.5' } }
+        ]);
+    }
+  }
+
+  /** @type {Record<string, any>} */
   const SPACES = {
-    java: {
-      badge: 'JV',
-      color: '#EA6A3E',
-      name: { 'zh-Hans': 'Java 后端服务', en: 'Java Backend Space' },
-      sub: { 'zh-Hans': 'Standard · 2 vCPU · 4 GiB', en: 'Standard · 2 vCPU · 4 GiB' },
-      cpu: '18%',
-      ram: '2.1 / 4.0 GiB',
+    web: {
+      accent: '#DA7656',
+      running: true,
+      tier: 'Standard',
+      name: { 'zh-Hans': 'Web 前端与测试', en: 'Web & Playwright' },
+      compute: 'Standard · 4C · 4.0 GB',
+      ramLive: '1.8 GB/3.9 GB',
+      disk: '40.0 GB',
+      tz: 'Asia/Shanghai',
+      clock: '2026-12-18 07:31',
       workspace: 'readonly',
       network: 'proxy',
+      downloads: true,
+      clipboard: true,
+      ime: 'zh',
       camera: false,
-      mic: false
+      mic: false,
+      shortcut: true
     },
-    web: {
-      badge: 'WB',
-      color: '#2F6F4E',
-      name: { 'zh-Hans': 'Web 前端与测试', en: 'Web & Playwright' },
-      sub: { 'zh-Hans': 'Performance · 4 vCPU · 6 GiB', en: 'Performance · 4 vCPU · 6 GiB' },
-      cpu: '31%',
-      ram: '3.4 / 6.0 GiB',
-      workspace: 'live',
-      network: 'direct',
+    java: {
+      accent: '#8E95A0',
+      running: false,
+      tier: 'Performance',
+      name: { 'zh-Hans': 'Java 后端服务', en: 'Java Backend Space' },
+      compute: 'Performance · 6C · 8.0 GB',
+      ramLive: '3.2 GB/8.0 GB',
+      disk: '6.0 GB',
+      tz: 'America/New_York',
+      clock: '2026-12-18 08:00',
+      workspace: 'isolated',
+      network: 'proxy',
+      downloads: false,
+      clipboard: false,
+      ime: 'en',
       camera: false,
-      mic: false
+      mic: false,
+      shortcut: true
     },
     audit: {
-      badge: 'AU',
-      color: '#6B5B95',
+      accent: '#9D8BB5',
+      running: false,
+      tier: 'Lite',
       name: { 'zh-Hans': '私密代码审计', en: 'Private Code Audit' },
-      sub: { 'zh-Hans': 'Lite · 2 vCPU · 3 GiB', en: 'Lite · 2 vCPU · 3 GiB' },
-      cpu: '9%',
-      ram: '1.3 / 3.0 GiB',
+      compute: 'Lite · 2C · 3.0 GB',
+      ramLive: '1.1 GB/3.0 GB',
+      disk: '3.0 GB',
+      tz: 'Asia/Shanghai',
+      clock: '2026-12-18 07:31',
       workspace: 'isolated',
       network: 'offline',
+      downloads: false,
+      clipboard: false,
+      ime: 'zh',
       camera: false,
-      mic: false
+      mic: false,
+      shortcut: true
     }
   };
 
@@ -140,221 +277,738 @@
     }
   };
 
-  let activeSpaceId = 'java';
+  let activeSpaceId = 'web';
   let activeTabId = 'claude';
+  let viewMode = 'desktop'; // 'desktop' | 'settings'
+  let settingsTab = 'overview'; // 'overview' | 'workspace' | 'network' | 'privacy'
   let activeChannelId = 'view';
 
   /**
-   * 渲染模拟器当前视图内容与安全状态胶囊。
-   * Renders the active macOS simulator screen, telemetry pills, and boundary controls.
+   * 创建一个附带 className 与文本的简洁 DOM 元素。
+   * Creates an element with optional className and textContent.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {string} tag HTML 标签名
+   * @param {string} [className] CSS 类名
+   * @param {string} [text] 纯文本内容
+   * @returns {HTMLElement}
+   */
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  /**
+   * 格式化工作区/网络标签的当前多语言可读文本。
+   * Resolves human-readable Workspace / Network labels for current language.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {any} space 空间状态对象
+   * @param {boolean} isEn 是否英文
+   * @returns {{wsLabel: string, netLabel: string}}
+   */
+  function getSpaceLabels(space, isEn) {
+    const wsMap = {
+      isolated: isEn ? 'Zero-Mount Isolated' : '零挂载隔离',
+      readonly: isEn ? 'Read-Only VirtioFS' : 'VirtioFS 只读',
+      live: isEn ? 'Live (PathGuard)' : '读写挂载 (PathGuard)'
+    };
+    const netMap = {
+      proxy: 'HTTP CONNECT',
+      direct: isEn ? 'Direct · LAN Blocked' : '直连 · 私网已拦截',
+      offline: isEn ? 'Offline (No NIC)' : '完全离线（无网卡）'
+    };
+    return {
+      wsLabel: wsMap[space.workspace] || wsMap.isolated,
+      netLabel: netMap[space.network] || netMap.proxy
+    };
+  }
+
+  /**
+   * 渲染左侧边栏计算环境列表（与真机 EnvironmentRow 1:1 对齐）。
+   * Renders the left sidebar list matching real AgentSpace EnvironmentRow rows.
+   *
+   * Time: O(S) where S is number of spaces (3). Space: O(S).
+   * @param {'zh-Hans' | 'en'} lang 当前语言
+   * @returns {void}
+   */
+  function renderSidebar(lang) {
+    const listEl = document.getElementById('sim-space-list');
+    if (!listEl) {
+      return;
+    }
+    listEl.replaceChildren();
+
+    Object.entries(SPACES).forEach(([id, space]) => {
+      const selected = id === activeSpaceId;
+      const row = el('div', 'space-row');
+      row.setAttribute('role', 'option');
+      row.setAttribute('tabindex', '0');
+      row.setAttribute('data-space-id', id);
+      row.setAttribute('data-selected', String(selected));
+      row.setAttribute('aria-selected', String(selected));
+
+      const iconWrap = el('span', 'space-icon');
+      iconWrap.style.color = space.accent;
+      iconWrap.appendChild(makeIcon('monitor'));
+
+      const meta = el('span', 'space-meta');
+      const nameEl = el('span', 'space-name', space.name[lang]);
+      const subEl = el('span', 'space-sub');
+      const dot = el('span', space.running ? 'space-dot space-dot--live' : 'space-dot');
+      const statusText = el(
+        'span',
+        '',
+        space.running ? `${space.tier} · ${space.ramLive}` : space.tier
+      );
+      subEl.append(dot, statusText);
+      meta.append(nameEl, subEl);
+
+      const actions = el('span', 'space-actions');
+
+      // 启动按钮 / Start button
+      const playBtn = el('button', 'space-act-btn');
+      playBtn.type = 'button';
+      playBtn.setAttribute('aria-label', lang === 'en' ? `Start ${space.name.en}` : `启动 ${space.name['zh-Hans']}`);
+      playBtn.appendChild(makeIcon('play'));
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        space.running = true;
+        activeSpaceId = id;
+        viewMode = 'desktop';
+        renderSimulator();
+      });
+
+      // 关机按钮 / Shutdown button
+      const stopBtn = el('button', 'space-act-btn');
+      stopBtn.type = 'button';
+      stopBtn.setAttribute('aria-label', lang === 'en' ? `Stop ${space.name.en}` : `关闭 ${space.name['zh-Hans']}`);
+      stopBtn.appendChild(makeIcon('power'));
+      stopBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        space.running = false;
+        activeSpaceId = id;
+        viewMode = 'desktop';
+        renderSimulator();
+      });
+
+      // 健康指示 / Health monitor indicator
+      const pulseBtn = el('button', space.running ? 'space-act-btn space-act-btn--live' : 'space-act-btn');
+      pulseBtn.type = 'button';
+      pulseBtn.setAttribute('aria-label', lang === 'en' ? 'Inspect space health' : '查看健康状态');
+      pulseBtn.appendChild(makeIcon('pulse'));
+      pulseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activeSpaceId = id;
+        viewMode = 'settings';
+        settingsTab = 'privacy';
+        renderSimulator();
+      });
+
+      actions.append(playBtn, stopBtn, pulseBtn);
+      row.append(iconWrap, meta, actions);
+
+      row.addEventListener('click', () => {
+        activeSpaceId = id;
+        viewMode = 'desktop';
+        renderSimulator();
+      });
+      row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activeSpaceId = id;
+          viewMode = 'desktop';
+          renderSimulator();
+        }
+      });
+
+      listEl.appendChild(row);
+    });
+  }
+
+  /**
+   * 渲染顶部细节栏（支持桌面工作态工具栏与空间设置工具栏）。
+   * Renders the authentic macOS detail toolbar for either desktop or settings view.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {any} space 当前空间
+   * @param {'zh-Hans' | 'en'} lang 语言
+   * @returns {void}
+   */
+  function renderToolbar(space, lang) {
+    const bar = document.getElementById('sim-toolbar');
+    if (!bar) {
+      return;
+    }
+    const isEn = lang === 'en';
+    bar.replaceChildren();
+
+    if (viewMode === 'settings') {
+      const leading = el('div', 'mac-toolbar-leading');
+      leading.appendChild(el('span', 'mac-toolbar-title', isEn ? 'Space Settings' : '空间设置'));
+
+      const center = el('div', 'mac-toolbar-center');
+      const switcher = el('div', 'mac-app-switcher');
+      switcher.setAttribute('role', 'tablist');
+
+      const settingTabs = [
+        { id: 'overview', label: isEn ? 'Overview' : '概览' },
+        { id: 'workspace', label: isEn ? 'Workspace' : '工作区' },
+        { id: 'network', label: isEn ? 'Network' : '网络' },
+        { id: 'privacy', label: isEn ? 'Health & Privacy' : '健康与隐私' }
+      ];
+      settingTabs.forEach((st) => {
+        const btn = el('button', 'sim-tab', st.label);
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(st.id === settingsTab));
+        btn.addEventListener('click', () => {
+          settingsTab = st.id;
+          renderSimulator();
+        });
+        switcher.appendChild(btn);
+      });
+      center.appendChild(switcher);
+
+      const backBtn = el('button', 'mac-back-btn', isEn ? '‹ Back to Desktop' : '‹ 返回桌面');
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', () => {
+        viewMode = 'desktop';
+        renderSimulator();
+      });
+
+      bar.append(leading, center, backBtn);
+      return;
+    }
+
+    // 桌面视图工具栏 / Desktop view toolbar
+    const leading = el('div', 'mac-toolbar-leading');
+    leading.append(
+      el('span', space.running ? 'space-dot space-dot--live' : 'space-dot'),
+      el('span', 'mac-toolbar-title', space.name[lang])
+    );
+
+    const center = el('div', 'mac-toolbar-center');
+    const switcher = el('div', 'mac-app-switcher');
+    switcher.setAttribute('role', 'tablist');
+    switcher.setAttribute('data-stopped', String(!space.running));
+
+    const tabs = [
+      { id: 'claude', icon: 'claude', label: 'Claude' },
+      { id: 'chrome', icon: 'chrome', label: 'Chrome' },
+      { id: 'terminal', icon: 'terminal', label: isEn ? 'Terminal' : '终端' }
+    ];
+    tabs.forEach((t) => {
+      const btn = el('button', 'sim-tab');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(space.running && t.id === activeTabId));
+      btn.append(makeIcon(t.icon), el('span', '', t.label));
+      btn.addEventListener('click', () => {
+        activeTabId = t.id;
+        if (!space.running) {
+          space.running = true;
+        }
+        renderSimulator();
+      });
+      switcher.appendChild(btn);
+    });
+
+    const clockPill = el('span', 'mac-clock-pill');
+    clockPill.append(makeIcon('clock'), el('span', '', space.clock));
+    center.append(switcher, clockPill);
+
+    // 右侧交互硬件与权限微控件 / Trailing interactive hardware & session micro-controls
+    const actions = el('div', 'mac-toolbar-actions');
+    const toggles = [
+      { key: 'mic', icon: 'mic', title: isEn ? 'Microphone' : '麦克风' },
+      { key: 'camera', icon: 'cam', title: isEn ? 'Camera' : '摄像头' },
+      { key: 'downloads', icon: 'downloads', title: isEn ? 'Downloads sync' : '下载同步' },
+      { key: 'clipboard', icon: 'clipboard', title: isEn ? 'Clipboard sync' : '剪贴板' }
+    ];
+    toggles.forEach((item) => {
+      const btn = el('button', 'mac-tool-btn');
+      btn.type = 'button';
+      btn.title = item.title;
+      btn.setAttribute('aria-label', item.title);
+      btn.setAttribute('aria-pressed', String(Boolean(space[item.key])));
+      btn.appendChild(makeIcon(item.icon));
+      btn.addEventListener('click', () => {
+        space[item.key] = !space[item.key];
+        renderSimulator();
+      });
+      actions.appendChild(btn);
+    });
+
+    const imeBtn = el('button', 'mac-tool-btn mac-tool-btn--ime', space.ime === 'zh' ? '中' : 'EN');
+    imeBtn.type = 'button';
+    imeBtn.title = isEn ? 'Input Method (fcitx5)' : '输入法切换 (fcitx5)';
+    imeBtn.setAttribute('aria-label', imeBtn.title);
+    imeBtn.setAttribute('aria-pressed', String(space.ime === 'zh'));
+    imeBtn.addEventListener('click', () => {
+      space.ime = space.ime === 'zh' ? 'en' : 'zh';
+      renderSimulator();
+    });
+
+    const cmdBtn = el('button', 'mac-tool-btn', '⌘');
+    cmdBtn.type = 'button';
+    cmdBtn.title = isEn ? 'macOS shortcut remap' : 'Mac 快捷键映射';
+    cmdBtn.setAttribute('aria-label', cmdBtn.title);
+    cmdBtn.setAttribute('aria-pressed', String(space.shortcut));
+    cmdBtn.addEventListener('click', () => {
+      space.shortcut = !space.shortcut;
+      renderSimulator();
+    });
+
+    const gearBtn = el('button', 'mac-tool-btn');
+    gearBtn.type = 'button';
+    gearBtn.title = isEn ? 'Space settings' : '空间设置';
+    gearBtn.setAttribute('aria-label', gearBtn.title);
+    gearBtn.appendChild(makeIcon('settings'));
+    gearBtn.addEventListener('click', () => {
+      viewMode = 'settings';
+      settingsTab = 'overview';
+      renderSimulator();
+    });
+
+    actions.append(imeBtn, cmdBtn, gearBtn);
+    bar.append(leading, center, actions);
+  }
+
+  /**
+   * 渲染「已停止」阶段卡（1:1 复刻截图内的中性黑曜石卡片与启动按钮）。
+   * Renders the authentic Stopped Stage Card with 2x2 pre-flight tiles and neutral-graphite CTA.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {HTMLElement} viewport 视口容器
+   * @param {any} space 当前空间
+   * @param {'zh-Hans' | 'en'} lang 语言
+   * @returns {void}
+   */
+  function renderStoppedStage(viewport, space, lang) {
+    const isEn = lang === 'en';
+    const labels = getSpaceLabels(space, isEn);
+
+    const stage = el('div', 'stage-stopped');
+    const card = el('div', 'stage-card');
+
+    const emblem = el('div', 'stage-emblem');
+    emblem.style.color = space.accent;
+    emblem.appendChild(makeIcon('monitor'));
+
+    const pill = el('span', 'stage-pill', isEn ? 'Stopped' : '已停止');
+    const title = el('h3', 'stage-title', space.name[lang]);
+    const sub = el(
+      'p',
+      'stage-sub',
+      isEn ? 'Start this environment to inspect the isolated Debian desktop session.' : '启动环境后，在这里查看 Debian 的图形会话。'
+    );
+
+    const grid = el('div', 'stage-spec-grid');
+    const specs = [
+      { k: isEn ? 'Compute Profile' : '计算规格', v: space.compute, tab: 'overview' },
+      { k: isEn ? 'Network Policy' : '网络策略', v: labels.netLabel, tab: 'network' },
+      { k: isEn ? 'Workspace' : '工作区', v: labels.wsLabel, tab: 'workspace' },
+      { k: isEn ? 'Region & Disk' : '区域与磁盘', v: `${space.tz} · ${space.disk}`, tab: 'overview' }
+    ];
+    specs.forEach((sp) => {
+      const tile = el('button', 'stage-spec-tile');
+      tile.type = 'button';
+      const head = el('span', 'stage-spec-head');
+      head.append(el('span', '', sp.k), makeIcon('chevron'));
+      tile.append(head, el('strong', 'stage-spec-val', sp.v));
+      tile.addEventListener('click', () => {
+        viewMode = 'settings';
+        settingsTab = sp.tab;
+        renderSimulator();
+      });
+      grid.appendChild(tile);
+    });
+
+    const startBtn = el('button', 'stage-start-btn');
+    startBtn.type = 'button';
+    const playBadge = el('span', 'stage-play-badge');
+    playBadge.appendChild(makeIcon('play'));
+    startBtn.append(
+      el('span', '', isEn ? 'Start Environment' : '启动环境'),
+      playBadge
+    );
+    startBtn.addEventListener('click', () => {
+      space.running = true;
+      renderSimulator();
+    });
+
+    const secRow = el('div', 'stage-secondary-row');
+    const settingsBtn = el('button', 'stage-sec-btn');
+    settingsBtn.type = 'button';
+    settingsBtn.append(makeIcon('settings'), el('span', '', isEn ? 'Space Settings' : '空间设置'));
+    settingsBtn.addEventListener('click', () => {
+      viewMode = 'settings';
+      settingsTab = 'overview';
+      renderSimulator();
+    });
+
+    const privacyBtn = el('button', 'stage-sec-btn');
+    privacyBtn.type = 'button';
+    privacyBtn.append(makeIcon('shield'), el('span', '', isEn ? 'Health & Privacy' : '健康与隐私'));
+    privacyBtn.addEventListener('click', () => {
+      viewMode = 'settings';
+      settingsTab = 'privacy';
+      renderSimulator();
+    });
+
+    secRow.append(settingsBtn, privacyBtn);
+    card.append(emblem, pill, title, sub, grid, startBtn, secRow);
+    stage.appendChild(card);
+    viewport.appendChild(stage);
+  }
+
+  /**
+   * 渲染 Debian 虚拟机内真实运行的 Claude Desktop (Code) 图形界面。
+   * Renders the authentic Claude Desktop GUI running inside the isolated Debian VM.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {HTMLElement} viewport 视口容器
+   * @param {any} space 当前空间
+   * @param {'zh-Hans' | 'en'} lang 语言
+   * @returns {void}
+   */
+  function renderClaudeDesktop(viewport, space, lang) {
+    const isEn = lang === 'en';
+    const wrap = el('div', 'guest-claude');
+
+    const nav = el('div', 'claude-nav');
+    const navTop = el('div', 'claude-nav-top');
+    navTop.appendChild(el('span', '', 'Claude'));
+    const modePills = el('div', 'claude-mode-pills');
+    modePills.append(el('span', '', 'Chat'), el('span', 'is-active', 'Code'));
+    navTop.appendChild(modePills);
+
+    const newBtn = el('div', 'claude-new-btn', isEn ? '+  New session' : '+  新建会话');
+    const navItems = ['Search', 'Projects', 'Your library', 'Plugins'].map((label) =>
+      el('div', 'claude-nav-item', label)
+    );
+    const recentsHead = el('div', 'claude-recents-head', 'Recents ›');
+    const recents = (isEn
+      ? ['Refactor OAuth callback isolation', 'Verify 12 SEC boundary tests']
+      : ['隔离测试 OAuth 回调链路', '运行 12 项实机安全边界验收']
+    ).map((t) => el('div', 'claude-recent-item', t));
+
+    const navFooter = el('div', 'claude-nav-footer');
+    navFooter.append(el('i', '', 'C'), el('span', '', 'claude · Debian ARM64'));
+
+    nav.append(navTop, newBtn, ...navItems, recentsHead, ...recents, navFooter);
+
+    const main = el('div', 'claude-main');
+    const x11Bar = el('div', 'guest-x11-bar');
+    x11Bar.append(el('span', '', '—'), el('span', '', '□'), el('span', '', '×'));
+
+    const center = el('div', 'claude-center');
+    const greeting = el('div', 'claude-greeting');
+    greeting.append(makeIcon('claude'), el('span', '', 'Welcome'));
+
+    const composer = el('div', 'claude-composer');
+    composer.appendChild(
+      el('div', 'claude-composer-placeholder', isEn ? 'How can I help you today?' : 'How can I help you today?')
+    );
+    const compRow = el('div', 'claude-composer-row');
+    compRow.append(
+      el('span', '', '+'),
+      el('span', '', space.mic ? (isEn ? '🎙 Mic Shared' : '🎙 麦克风已开启') : '🎙  ┃┃')
+    );
+    composer.appendChild(compRow);
+
+    const subRow = el('div', 'claude-sub-row');
+    const labels = getSpaceLabels(space, isEn);
+    subRow.append(
+      el('span', '', `/mnt/agentspace · ${labels.wsLabel} ⌄`),
+      el('span', '', 'Opus 4.6 · Isolated')
+    );
+
+    const artifacts = el('div', 'claude-artifacts');
+    const artHead = el('div', 'claude-artifacts-head');
+    artHead.append(
+      el('span', '', isEn ? 'Recent artifacts' : 'Recent artifacts'),
+      el('span', '', isEn ? 'View all' : 'View all')
+    );
+    const cards = el('div', 'claude-cards');
+    const cardData = isEn
+      ? [
+          ['PathGuard Test Report', '~/.ssh & ~/.aws blocked'],
+          ['PacketGateway Egress Log', `${labels.netLabel}`],
+          ['Unit Suite · 42 passed', '0 host paths touched']
+        ]
+      : [
+          ['PathGuard 隔离测试', '已硬拦截 ~/.ssh 与钥匙串'],
+          ['PacketGateway 出口守卫', `${labels.netLabel}`],
+          ['单元测试 42/42 通过', '宿主机文件零变更']
+        ];
+    cardData.forEach(([titleText, metaText]) => {
+      const c = el('div', 'claude-card');
+      const preview = el('div', 'claude-card-preview');
+      preview.append(el('i'), el('i'), el('i'));
+      c.append(preview, el('strong', '', titleText), el('span', '', metaText));
+      cards.appendChild(c);
+    });
+    artifacts.append(artHead, cards);
+
+    center.append(greeting, composer, subRow, artifacts);
+    main.append(x11Bar, center);
+    wrap.append(nav, main);
+    viewport.appendChild(wrap);
+  }
+
+  /**
+   * 渲染 Debian 虚拟机内真实运行的 Google Chrome ARM64 会话。
+   * Renders the authentic Chrome ARM64 window running inside Guest.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {HTMLElement} viewport 视口容器
+   * @param {any} space 当前空间
+   * @param {'zh-Hans' | 'en'} lang 语言
+   * @returns {void}
+   */
+  function renderChromeView(viewport, space, lang) {
+    const isEn = lang === 'en';
+    const labels = getSpaceLabels(space, isEn);
+    const wrap = el('div', 'guest-chrome');
+
+    const tabstrip = el('div', 'chrome-tabstrip');
+    tabstrip.append(
+      el('div', 'chrome-tab', 'AgentSpace Dev App · localhost:3000'),
+      el('div', 'guest-x11-bar')
+    );
+    tabstrip.lastChild.append(el('span', '', '—'), el('span', '', '□'), el('span', '', '×'));
+
+    const omnibox = el('div', 'chrome-omnibox-bar');
+    omnibox.append(
+      el('div', 'chrome-url', 'http://127.0.0.1:3000/dashboard'),
+      el('span', 'chrome-policy-badge', `Sandbox On · ${labels.netLabel}`)
+    );
+
+    const page = el('div', 'chrome-page');
+    const c1 = el('div', 'chrome-app-card');
+    const r1 = el('div', 'chrome-app-row');
+    r1.append(
+      el('strong', '', isEn ? 'Google Chrome ARM64 (Non-root user: claude)' : 'Google Chrome ARM64（非 root 用户 claude 运行）'),
+      el('span', 'chrome-status-ok', isEn ? 'Playwright CDP · 42/42 Passed' : 'Playwright 联调就绪 · 42/42 通过')
+    );
+    c1.append(
+      r1,
+      el('p', 'stage-sub', isEn
+        ? 'Isolated profile, WebRTC local-IP masked, DoH hardened. Zero cookies shared with your macOS Chrome.'
+        : '独立浏览器配置、WebRTC 局域网屏蔽、DoH 加固。完全隔离宿主机个人 Chrome Cookie 与登录态。')
+    );
+
+    const c2 = el('div', 'chrome-app-card');
+    c2.append(
+      el('strong', '', isEn ? 'Cross-Boundary Isolation Telemetry' : '跨边界外设与下载状态'),
+      el('p', 'stage-sub', isEn
+        ? `Downloads: ${space.downloads ? 'Synced to ~/Downloads/AgentSpace' : 'Guest-only'} · Clipboard: ${space.clipboard ? 'Authorized' : 'Isolated'}`
+        : `下载目录：${space.downloads ? '安全同步至授权文件夹' : '仅保留在 Guest 磁盘'} · 剪贴板：${space.clipboard ? '当前会话已开启' : '默认隔离'}`)
+    );
+
+    page.append(c1, c2);
+    wrap.append(tabstrip, omnibox, page);
+    viewport.appendChild(wrap);
+  }
+
+  /**
+   * 渲染 SwiftTerm 原生终端视图。
+   * Renders the native macOS SwiftTerm attached to Guest shell.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {HTMLElement} viewport 视口容器
+   * @param {any} space 当前空间
+   * @param {'zh-Hans' | 'en'} lang 语言
+   * @returns {void}
+   */
+  function renderTerminalView(viewport, space, lang) {
+    const isEn = lang === 'en';
+    const labels = getSpaceLabels(space, isEn);
+    const term = el('div', 'guest-term');
+
+    const header = el('div', 'guest-term-header');
+    header.append(
+      el('span', '', `SwiftTerm · Debian 13 ARM64 · user: claude (${space.name[lang]})`),
+      el('span', '', 'AF_VSOCK 51235 · CJK IME Ready')
+    );
+    term.appendChild(header);
+
+    const lines = isEn
+      ? [
+          ['claude@vm:~$', 'id && df -h /', 'guest-cmd'],
+          ['out', 'uid=1000(claude) gid=1000(claude) groups=1000(claude) · Ed25519 Manifest Verified', 'guest-muted'],
+          ['claude@vm:~$', 'ls -la ~/.ssh ~/.aws ~/.1password 2>&1', 'guest-cmd'],
+          ['out', 'ls: cannot access: No such file or directory (Host Keychain & SSH isolated)', 'guest-ok'],
+          ['claude@vm:~$', 'curl -I --connect-timeout 2 http://192.168.1.1', 'guest-cmd'],
+          ['out', `PacketGateway: RFC1918 blocked (${labels.netLabel})`, 'guest-warn'],
+          ['claude@vm:~$', 'ls /mnt/agentspace', 'guest-cmd'],
+          ['out', `Policy: ${labels.wsLabel}`, 'guest-info']
+        ]
+      : [
+          ['claude@vm:~$', 'id && df -h /', 'guest-cmd'],
+          ['out', 'uid=1000(claude) gid=1000(claude) groups=1000(claude) · Ed25519 镜像校验通过', 'guest-muted'],
+          ['claude@vm:~$', 'ls -la ~/.ssh ~/.aws ~/.1password 2>&1', 'guest-cmd'],
+          ['out', '无法访问：宿主 ~/.ssh、钥匙串与个人目录未注入虚拟机', 'guest-ok'],
+          ['claude@vm:~$', 'curl -I --connect-timeout 2 http://192.168.1.1', 'guest-cmd'],
+          ['out', `PacketGateway: 私网网段已被宿主网关拦截（${labels.netLabel}）`, 'guest-warn'],
+          ['claude@vm:~$', 'ls /mnt/agentspace', 'guest-cmd'],
+          ['out', `当前挂载策略：${labels.wsLabel}`, 'guest-info']
+        ];
+
+    lines.forEach(([promptText, bodyText, cls]) => {
+      const row = el('div', 'guest-line');
+      row.append(el('span', 'guest-prompt', promptText), el('span', cls, bodyText));
+      term.appendChild(row);
+    });
+    viewport.appendChild(term);
+  }
+
+  /**
+   * 渲染「空间设置 / 健康与隐私」配置面板（与真机 Space Settings 对齐）。
+   * Renders the interactive Space Settings & Health/Privacy panel.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {HTMLElement} viewport 视口容器
+   * @param {any} space 当前空间
+   * @param {'zh-Hans' | 'en'} lang 语言
+   * @returns {void}
+   */
+  function renderSettingsView(viewport, space, lang) {
+    const isEn = lang === 'en';
+    const labels = getSpaceLabels(space, isEn);
+    const panel = el('div', 'guest-settings');
+
+    if (settingsTab === 'overview' || settingsTab === 'workspace') {
+      const wsCard = el('div', 'settings-card');
+      const wsHead = el('div', 'settings-card-head');
+      wsHead.append(
+        el('strong', '', isEn ? 'Workspace Mount Policy (VirtioFS + PathGuard)' : '工作区挂载策略（VirtioFS + PathGuard）'),
+        el('span', '', labels.wsLabel)
+      );
+      const wsRow = el('div', 'settings-chip-row');
+      [
+        { id: 'isolated', label: isEn ? 'Isolated (Zero Mount)' : '零挂载隔离' },
+        { id: 'readonly', label: isEn ? 'Read-Only VirtioFS' : 'VirtioFS 只读挂载' },
+        { id: 'live', label: isEn ? 'Read-Write (PathGuard)' : '读写挂载 (PathGuard)' }
+      ].forEach((m) => {
+        const chip = el('button', 'settings-chip', m.label);
+        chip.type = 'button';
+        chip.setAttribute('aria-pressed', String(space.workspace === m.id));
+        chip.addEventListener('click', () => {
+          space.workspace = m.id;
+          renderSimulator();
+        });
+        wsRow.appendChild(chip);
+      });
+      wsCard.append(wsHead, wsRow);
+      panel.appendChild(wsCard);
+    }
+
+    if (settingsTab === 'overview' || settingsTab === 'network') {
+      const netCard = el('div', 'settings-card');
+      const netHead = el('div', 'settings-card-head');
+      netHead.append(
+        el('strong', '', isEn ? 'Network Policy (Host PacketGateway)' : '网络与出口网关策略（Host PacketGateway）'),
+        el('span', '', labels.netLabel)
+      );
+      const netRow = el('div', 'settings-chip-row');
+      [
+        { id: 'proxy', label: isEn ? 'HTTP CONNECT · Fail-Closed' : 'HTTP CONNECT 代理 · 断连阻断' },
+        { id: 'direct', label: isEn ? 'Direct · RFC1918 Blocked' : '直连 · 私网拦截' },
+        { id: 'offline', label: isEn ? 'Offline · Zero NIC' : '完全离线 · 无虚拟网卡' }
+      ].forEach((m) => {
+        const chip = el('button', 'settings-chip', m.label);
+        chip.type = 'button';
+        chip.setAttribute('aria-pressed', String(space.network === m.id));
+        chip.addEventListener('click', () => {
+          space.network = m.id;
+          renderSimulator();
+        });
+        netRow.appendChild(chip);
+      });
+      netCard.append(netHead, netRow);
+      panel.appendChild(netCard);
+    }
+
+    // 健康与隐私 6 维矩阵在「概览」和「健康与隐私」下展示 / Health & Privacy 6-card matrix
+    if (settingsTab === 'overview' || settingsTab === 'privacy') {
+      const grid = el('div', 'guest-privacy-grid');
+      const checks = isEn
+        ? [
+            ['PathGuard', '~/.ssh, ~/.claude, ~/.docker & ~/Library blocked'],
+            ['PacketGateway', `${labels.netLabel} · Fail-Closed`],
+            ['6-Dim Risk Score', 'Low · 8/100 · 7d cross-space egress guard'],
+            ['AF_VSOCK 51234/51235', '256 KiB frame cap · host.exec rejected'],
+            ['Image Integrity', 'Ed25519 manifest + SHA-256 verified'],
+            ['Media & Clipboard', `Mic ${space.mic ? 'ON' : 'OFF'} · Cam ${space.camera ? 'ON' : 'OFF'} · Clip ${space.clipboard ? 'ON' : 'OFF'}`]
+          ]
+        : [
+            ['PathGuard 路径守卫', '硬拦截 ~/.ssh、~/.claude、~/.docker 与 ~/Library'],
+            ['PacketGateway 网关', `${labels.netLabel} · 断连阻断`],
+            ['6 维风险评估', '低风险 (8/100) · 7 天跨空间出口守卫'],
+            ['AF_VSOCK 51234/51235', '帧上限 256 KiB · 严格拒绝 host.exec'],
+            ['镜像签名校验', 'Ed25519 清单与 SHA-256 核验通过'],
+            ['外设与剪贴板', `麦克风 ${space.mic ? '开' : '关'} · 摄像头 ${space.camera ? '开' : '关'} · 剪贴板 ${space.clipboard ? '同步' : '隔离'}`]
+          ];
+      checks.forEach(([titleText, detailText]) => {
+        const item = el('div', 'guest-check-item');
+        item.append(
+          el('span', 'guest-check-title', titleText),
+          el('span', 'guest-check-detail', detailText)
+        );
+        grid.appendChild(item);
+      });
+      panel.appendChild(grid);
+    }
+
+    viewport.appendChild(panel);
+  }
+
+  /**
+   * 协调渲染整个模拟器的侧边栏、顶部工具栏与主画布视图。
+   * Coordinates rendering of the sidebar, top toolbar, and main viewport.
    *
    * Time: O(1) Space: O(1)
    * @returns {void}
    */
   function renderSimulator() {
-    const screenEl = document.getElementById('sim-screen');
-    const telemetryEl = document.getElementById('sim-telemetry');
-    if (!screenEl || !telemetryEl) {
+    const viewport = document.getElementById('sim-viewport');
+    if (!viewport) {
       return;
     }
 
     const lang = getLang();
-    const space = SPACES[activeSpaceId];
-    const isEn = lang === 'en';
+    const space = SPACES[activeSpaceId] || SPACES.web;
 
-    // 更新侧栏空间行状态 / Update sidebar space rows
-    document.querySelectorAll('[data-space-id]').forEach((btn) => {
-      const id = btn.getAttribute('data-space-id');
-      btn.setAttribute('aria-pressed', id === activeSpaceId ? 'true' : 'false');
-    });
+    renderSidebar(lang);
+    renderToolbar(space, lang);
 
-    // 更新顶部应用 Tab 状态 / Update toolbar app tabs
-    document.querySelectorAll('[data-sim-tab]').forEach((tab) => {
-      const id = tab.getAttribute('data-sim-tab');
-      tab.setAttribute('aria-selected', id === activeTabId ? 'true' : 'false');
-    });
-
-    // 更新底部边界拨杆状态 / Update boundary toggles
-    document.querySelectorAll('[data-ws-mode]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-ws-mode') === space.workspace ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-net-mode]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-net-mode') === space.network ? 'true' : 'false');
-    });
-
-    const camBtn = document.getElementById('sim-cam-toggle');
-    const micBtn = document.getElementById('sim-mic-toggle');
-    if (camBtn) {
-      camBtn.setAttribute('aria-pressed', String(space.camera));
-      camBtn.textContent = isEn
-        ? `Camera: ${space.camera ? 'Shared' : 'Off'}`
-        : `摄像头: ${space.camera ? '已共享' : '关闭'}`;
-    }
-    if (micBtn) {
-      micBtn.setAttribute('aria-pressed', String(space.mic));
-      micBtn.textContent = isEn
-        ? `Mic: ${space.mic ? 'Shared' : 'Off'}`
-        : `麦克风: ${space.mic ? '已共享' : '关闭'}`;
+    viewport.replaceChildren();
+    if (viewMode === 'settings') {
+      renderSettingsView(viewport, space, lang);
+      return;
     }
 
-    // 构建遥测胶囊（使用安全 DOM API，避免字符串拼接 XSS 风险）
-    // Build telemetry pills using safe DOM APIs
-    telemetryEl.replaceChildren();
-    const pills = [
-      { text: `CPU ${space.cpu}`, cls: 'telemetry-pill' },
-      { text: `RAM ${space.ram}`, cls: 'telemetry-pill' },
-      {
-        text: space.network === 'offline'
-          ? (isEn ? 'Net: Offline (No NIC)' : '网络: 离线（无网卡）')
-          : space.network === 'proxy'
-            ? (isEn ? 'Net: Proxy · Fake-IP · Fail-Closed' : '网络: 代理 · Fake-IP · Fail-Closed')
-            : (isEn ? 'Net: Direct · LAN Blocked' : '网络: 直连 · 私网已拦截'),
-        cls: space.network === 'offline' ? 'telemetry-pill telemetry-pill--red' : 'telemetry-pill telemetry-pill--green'
-      },
-      {
-        text: space.workspace === 'isolated'
-          ? (isEn ? 'FS: Isolated (Zero Mount)' : '目录: 零挂载隔离')
-          : space.workspace === 'readonly'
-            ? (isEn ? 'FS: VirtioFS Read-Only' : '目录: VirtioFS 只读')
-            : (isEn ? 'FS: VirtioFS Live (PathGuard)' : '目录: 读写挂载 (PathGuard)'),
-        cls: 'telemetry-pill telemetry-pill--blue'
-      }
-    ];
+    if (!space.running) {
+      renderStoppedStage(viewport, space, lang);
+      return;
+    }
 
-    pills.forEach((p) => {
-      const span = document.createElement('span');
-      span.className = p.cls;
-      span.textContent = p.text;
-      telemetryEl.appendChild(span);
-    });
-
-    // 渲染 Guest 视口内容 / Render simulated Guest viewport
-    screenEl.replaceChildren();
-
-    const header = document.createElement('div');
-    header.className = 'guest-screen-header';
-    const headerLeft = document.createElement('span');
-    headerLeft.textContent = `Debian 13 ARM64 · user: claude · ${space.name[lang]}`;
-    const headerRight = document.createElement('span');
-    headerRight.textContent = `Ed25519 Manifest Verified`;
-    header.append(headerLeft, headerRight);
-    screenEl.appendChild(header);
-
-    if (activeTabId === 'claude') {
-      const lines = isEn
-        ? [
-            { p: 'claude@agentspace', t: ' Claude Desktop (Code · stable channel) — Active inside Debian Guest', cls: 'guest-info' },
-            { p: '❯', t: ' Running project tests inside isolated Guest JDK/Node toolchain…', cls: 'guest-cmd' },
-            { p: '[OK]', t: ' 42/42 unit tests passed (0 host paths touched)', cls: 'guest-ok' },
-            { p: '[FS]', t: ` Mount policy: ${space.workspace.toUpperCase()} (/mnt/agentspace/workspace)`, cls: 'guest-muted' },
-            { p: '[SEC]', t: ' PathGuard blocked ~/.ssh & ~/.claude · 6-Dim Risk Guard: Low (8/100)', cls: 'guest-warn' },
-            { p: '❯', t: ' Ready for host IDE inspection (Open in IntelliJ IDEA · Untrusted Mode)', cls: 'guest-ok' }
-          ]
-        : [
-            { p: 'claude@agentspace', t: ' 官方 Claude Desktop (Code · stable 通道) — 运行于 Debian 13 独立会话', cls: 'guest-info' },
-            { p: '❯', t: ' 正在 Guest 隔离工具链中执行项目构建与单元测试…', cls: 'guest-cmd' },
-            { p: '[OK]', t: ' 42/42 项测试全部通过（零宿主机文件受影响）', cls: 'guest-ok' },
-            { p: '[FS]', t: ` 当前目录授权: ${space.workspace.toUpperCase()} (/mnt/agentspace/workspace)`, cls: 'guest-muted' },
-            { p: '[SEC]', t: ' PathGuard 已硬拦截 ~/.ssh 与 ~/.claude · 6 维风险评估: 低风险 (8/100)', cls: 'guest-warn' },
-            { p: '❯', t: ' 成果就绪：可在真实 Mac 上通过 IDEA / VS Code 安全审查 Diff', cls: 'guest-ok' }
-          ];
-      appendTerminalLines(screenEl, lines);
-    } else if (activeTabId === 'chrome') {
-      const lines = isEn
-        ? [
-            { p: 'Chrome ARM64', t: ' Google Chrome (Sandbox On · WebRTC/DoH Hardened · Fontconfig Isolated)', cls: 'guest-info' },
-            { p: 'URL', t: space.network === 'offline' ? ' http://127.0.0.1:3000 (Guest Localhost Only — Offline Mode)' : ' http://127.0.0.1:3000 (Connected via Host PacketGateway)', cls: 'guest-cmd' },
-            { p: '[AUTH]', t: ' Browser profiles, cookies & OAuth callbacks stay inside Guest virtual disk', cls: 'guest-ok' },
-            { p: '[DEV]', t: ' Playwright channel verified · Zero personal Mac cookies imported', cls: 'guest-ok' },
-            { p: '[DL]', t: ' Downloads auto-synced to user-selected Mac folder for this space', cls: 'guest-muted' }
-          ]
-        : [
-            { p: 'Chrome ARM64', t: ' 官方 Google Chrome（沙箱开启 · WebRTC/DoH 加固 · 空间字体隔离）', cls: 'guest-info' },
-            { p: 'URL', t: space.network === 'offline' ? ' http://127.0.0.1:3000（仅访问 Guest 本地开发服务 · 离线模式）' : ' http://127.0.0.1:3000（经由 Host PacketGateway 策略转发）', cls: 'guest-cmd' },
-            { p: '[AUTH]', t: ' 浏览器 Cookie、缓存与 OAuth 回调全部保存在 Guest 私有磁盘', cls: 'guest-ok' },
-            { p: '[DEV]', t: ' Playwright 自动化联调就绪 · 零导入宿主个人 Chrome 登录态', cls: 'guest-ok' },
-            { p: '[DL]', t: ' 空间下载目录已按独立策略安全同步至本机指定文件夹', cls: 'guest-muted' }
-          ];
-      appendTerminalLines(screenEl, lines);
+    if (activeTabId === 'chrome') {
+      renderChromeView(viewport, space, lang);
     } else if (activeTabId === 'terminal') {
-      const lines = isEn
-        ? [
-            { p: 'SwiftTerm', t: ' Native macOS Terminal attached to Guest shell (CJK double-width fixed)', cls: 'guest-info' },
-            { p: '$', t: ' id && ls -la /mnt/agentspace', cls: 'guest-cmd' },
-            { p: 'out', t: ' uid=1000(claude) gid=1000(claude) groups=1000(claude)', cls: 'guest-muted' },
-            { p: '$', t: ' ls ~/.ssh ~/.aws 2>&1', cls: 'guest-cmd' },
-            { p: 'out', t: ' ls: cannot access: No such file or directory (Host credentials isolated)', cls: 'guest-ok' },
-            { p: '$', t: ' curl -I --connect-timeout 2 http://192.168.1.1', cls: 'guest-cmd' },
-            { p: 'out', t: ' PacketGateway: RFC1918 private subnet blocked by Host policy', cls: 'guest-warn' }
-          ]
-        : [
-            { p: 'SwiftTerm', t: ' macOS 原生终端已接入 Guest Shell（双宽中文对齐与快捷键优化）', cls: 'guest-info' },
-            { p: '$', t: ' id && ls -la /mnt/agentspace', cls: 'guest-cmd' },
-            { p: 'out', t: ' uid=1000(claude) gid=1000(claude) groups=1000(claude)', cls: 'guest-muted' },
-            { p: '$', t: ' ls ~/.ssh ~/.aws 2>&1', cls: 'guest-cmd' },
-            { p: 'out', t: ' 无法访问：宿主目录与私钥未注入虚拟机', cls: 'guest-ok' },
-            { p: '$', t: ' curl -I --connect-timeout 2 http://192.168.1.1', cls: 'guest-cmd' },
-            { p: 'out', t: ' PacketGateway: 宿主机局域网私网段已被用户态网关拦截', cls: 'guest-warn' }
-          ];
-      appendTerminalLines(screenEl, lines);
+      renderTerminalView(viewport, space, lang);
     } else {
-      const grid = document.createElement('div');
-      grid.className = 'guest-privacy-grid';
-      const checks = isEn
-        ? [
-            ['PathGuard', '~/.ssh, ~/.claude, ~/.docker & ~/Library blocked'],
-            ['PacketGateway', space.network === 'offline' ? 'Offline · Zero NIC' : (space.network === 'proxy' ? 'Fake-IP Remote DNS · Fail-Closed' : 'Fail-Closed · LAN Blocked')],
-            ['6-Dim Risk Score', 'Low · 8/100 · 7d egress guard'],
-            ['AF_VSOCK 51234/51235', '256 KiB cap · host.exec rejected'],
-            ['Image Integrity', 'Ed25519 manifest + SHA-256 OK'],
-            ['Media & Clipboard', `Cam ${space.camera ? 'ON' : 'OFF'} · Mic ${space.mic ? 'ON' : 'OFF'} · Clip Isolated`]
-          ]
-        : [
-            ['PathGuard 守卫', '硬拦截 ~/.ssh、~/.claude、~/.docker 与 ~/Library'],
-            ['PacketGateway', space.network === 'offline' ? '离线无网卡模式' : (space.network === 'proxy' ? 'Fake-IP 远端 DNS · Fail-Closed' : 'Fail-Closed · 拦截私网')],
-            ['6 维风险评估', '低风险 (8/100) · 7 天跨空间出口守卫'],
-            ['AF_VSOCK 51234/51235', '帧上限 256 KiB · 拒绝 host.exec'],
-            ['镜像签名校验', 'Ed25519 清单与 SHA-256 核验通过'],
-            ['外设与剪贴板', `摄像头 ${space.camera ? '已共享' : '关闭'} · 麦克风 ${space.mic ? '已共享' : '关闭'} · 剪贴板隔离`]
-          ];
-      checks.forEach(([title, detail]) => {
-        const item = document.createElement('div');
-        item.className = 'guest-check-item';
-        const tEl = document.createElement('span');
-        tEl.className = 'guest-check-title';
-        tEl.textContent = title;
-        const dEl = document.createElement('span');
-        dEl.className = 'guest-check-detail';
-        dEl.textContent = detail;
-        item.append(tEl, dEl);
-        grid.appendChild(item);
-      });
-      screenEl.appendChild(grid);
+      renderClaudeDesktop(viewport, space, lang);
     }
-  }
-
-  /**
-   * 批量向 Guest 视口追加安全终端输出行。
-   * Appends sanitized terminal lines into the simulated Guest viewport.
-   *
-   * Time: O(K) where K is line count. Space: O(K).
-   * @param {HTMLElement} container 目标容器
-   * @param {Array<{p: string, t: string, cls: string}>} lines 行数据
-   * @returns {void}
-   */
-  function appendTerminalLines(container, lines) {
-    lines.forEach((line) => {
-      const row = document.createElement('div');
-      row.className = 'guest-line';
-      const prompt = document.createElement('span');
-      prompt.className = 'guest-prompt';
-      prompt.textContent = line.p;
-      const body = document.createElement('span');
-      body.className = line.cls;
-      body.textContent = line.t;
-      row.append(prompt, body);
-      container.appendChild(row);
-    });
   }
 
   /**
@@ -393,63 +1047,17 @@
     });
   }
 
-  // 绑定交互事件 / Bind event listeners
-  document.querySelectorAll('[data-space-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-space-id');
-      if (id && SPACES[id]) {
-        activeSpaceId = id;
-        renderSimulator();
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-sim-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const id = tab.getAttribute('data-sim-tab');
-      if (id) {
-        activeTabId = id;
-        renderSimulator();
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-ws-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-ws-mode');
-      if (mode) {
-        SPACES[activeSpaceId].workspace = mode;
-        renderSimulator();
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-net-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-net-mode');
-      if (mode) {
-        SPACES[activeSpaceId].network = mode;
-        renderSimulator();
-      }
-    });
-  });
-
-  const camToggle = document.getElementById('sim-cam-toggle');
-  if (camToggle) {
-    camToggle.addEventListener('click', () => {
-      SPACES[activeSpaceId].camera = !SPACES[activeSpaceId].camera;
+  // 绑定侧栏底部设置按钮 / Bind sidebar footer settings button
+  const footerGearBtn = document.getElementById('sim-open-settings-footer');
+  if (footerGearBtn) {
+    footerGearBtn.addEventListener('click', () => {
+      viewMode = 'settings';
+      settingsTab = 'overview';
       renderSimulator();
     });
   }
 
-  const micToggle = document.getElementById('sim-mic-toggle');
-  if (micToggle) {
-    micToggle.addEventListener('click', () => {
-      SPACES[activeSpaceId].mic = !SPACES[activeSpaceId].mic;
-      renderSimulator();
-    });
-  }
-
+  // 绑定隔离架构通道按钮 / Bind architecture channel buttons
   document.querySelectorAll('[data-arch-channel]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-arch-channel');
