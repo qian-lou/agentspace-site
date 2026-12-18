@@ -39,11 +39,11 @@
   <text x="744" y="149" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="14">AgentSpace · VZVirtualMachineView</text>
   <line x1="650" y1="168" x2="1116" y2="168" stroke="#1E293B"/>
   <rect x="678" y="196" width="410" height="84" rx="12" fill="#0B1120" stroke="#4F7CAC" stroke-opacity="0.45"/>
-  <text x="700" y="230" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="18" font-weight="600">Trusted macOS Host (Swift 6)</text>
+  <text x="700" y="230" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="18" font-weight="600">Trusted macOS Host (Native Swift)</text>
   <text x="700" y="258" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="13">PathGuard · PacketGateway · Ed25519 Verify</text>
   <rect x="678" y="308" width="410" height="176" rx="12" fill="#0B141D" stroke="#2F6F4E" stroke-opacity="0.55"/>
   <text x="700" y="342" fill="#6EE7B7" font-family="-apple-system, sans-serif" font-size="18" font-weight="600">Isolated Debian 13 ARM64 Guest</text>
   <text x="700" y="374" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="14">Claude Code GUI · Chrome ARM64 · SwiftTerm</text>
-  <text x="700" y="406" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="13">AF_VSOCK:51234 (Allowlisted) · Fail-Closed Net</text>
+  <text x="700" y="406" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="13">AF_VSOCK 51234/51235 · Fake-IP Fail-Closed</text>
   <text x="700" y="440" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="13">No ~/.ssh · No Keychain · No Host Exec</text>
 </svg>

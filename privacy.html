@@ -31,7 +31,7 @@
       <a class="brand-link" href="index.html">
         <img class="brand-mark" src="assets/favicon.svg" alt="" width="22" height="22">
         <span>AgentSpace</span>
-        <span class="brand-version">4.0</span>
+        <span class="brand-version">4.0.1</span>
       </a>
       <div class="nav-actions">
         <button id="lang-toggle-btn" class="btn-icon" type="button" data-i18n-aria="lang.switch_aria" aria-label="Switch language to English">
@@ -61,15 +61,15 @@
       <div class="container-narrow">
         <article class="doc-section">
           <h2 data-i18n="priv.s1_title">双层隔离与默认零共享</h2>
-          <p data-i18n="priv.s1_body">AgentSpace 视整个 Debian Guest（包括 Guest 内的 root 与任意下载工具）为不可信计算域。默认情况下，系统不挂载宿主 Home 目录、不开放 ~/.ssh / ~/.aws / ~/.gnupg / ~/.kube 等凭证路径、不共享宿主剪贴板、不桥接物理局域网，且绝不提供 host.exec 任意宿主命令执行接口。</p>
+          <p data-i18n="priv.s1_body">AgentSpace 视整个 Debian Guest（包括 Guest 内的 root 与任意下载工具）为不可信计算域。默认情况下，系统不挂载宿主 Home 目录，PathGuard 硬拦截 ~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.claude、~/.anthropic、~/.docker、~/.config/gh、~/.1password 及 ~/Library 等敏感路径，不共享宿主剪贴板、不桥接物理局域网，且绝不提供 host.exec 任意宿主命令执行接口；本地关机态整盘备份支持 PBKDF2-HMAC-SHA256 与分块 AES-256-GCM 口令加密。</p>
         </article>
         <article class="doc-section">
           <h2 data-i18n="priv.s2_title">账户身份与设备授权</h2>
-          <p data-i18n="priv.s2_body">Google 登录仅发生在 macOS 宿主浏览器内（基于 PKCE 与 Firebase Authentication）。Guest 内的 Claude 与 Chrome 使用各自独立的登录状态与钥匙串，宿主不会向虚拟机传递 Google 令牌。本机设备授权依托 Secure Enclave 生成的 P-256 私钥与服务端 Ed25519 签名证书校验，支持离线保护窗口且到期绝不删除用户本地磁盘数据。</p>
+          <p data-i18n="priv.s2_body">Google 登录仅发生在 macOS 宿主浏览器内（基于 PKCE 与 Firebase Authentication）。Guest 内的 Claude 与 Chrome 使用各自独立的登录状态与钥匙串，宿主不会向虚拟机传递 Google 令牌。本机设备授权依托 Secure Enclave 生成的 P-256 私钥与服务端 Ed25519 签名证书校验，支持离线保护窗口且到期绝不删除用户本地磁盘数据。云端存储的用户邮箱在应用层采用独立密钥 AES-256-GCM 加密，后台默认脱敏展示，安全日志零邮箱且注销时物理删除；宿主侧栏可选公告卡片仅发送分页游标与可选认证令牌（并严格校验公网 https:// 链接），不采集工作区数据或行为画像。</p>
         </article>
         <article class="doc-section">
           <h2 data-i18n="priv.s3_title">空间云备份的白名单机制</h2>
-          <p data-i18n="priv.s3_body">云端配置备份默认关闭。只有当你主动为指定空间开启云备份时，客户端才会构造独立的 SpaceConfigurationSnapshot 白名单快照（仅含空间序号、图标、颜色、资源规格、语言时区与工具链 ID）。任何源代码、项目文件路径、代理口令、API 密钥、Cookie 与终端日志均在本地与服务端双重拦截，绝不上传。</p>
+          <p data-i18n="priv.s3_body">云端配置备份默认关闭。只有当你主动为指定空间开启云备份时，客户端才会构造独立的 SpaceConfigurationSnapshot 白名单快照（仅含空间序号、图标、颜色、资源规格、GPU 加速模式、语言时区、网络/DNS 策略枚举及受管应用/工具链 ID）。任何源代码、项目文件路径、代理口令、API 密钥、Cookie 与终端日志均在本地与服务端双重拦截，绝不上传。</p>
         </article>
         <article class="doc-section">
           <h2 data-i18n="priv.s4_title">外设与诚实的安全边界</h2>

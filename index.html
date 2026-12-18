@@ -38,7 +38,7 @@
       <a class="brand-link" href="#top" aria-label="AgentSpace">
         <img class="brand-mark" src="assets/favicon.svg" alt="" width="22" height="22">
         <span>AgentSpace</span>
-        <span class="brand-version">4.0</span>
+        <span class="brand-version">4.0.1</span>
       </a>
 
       <nav aria-label="Primary">
@@ -77,8 +77,8 @@
 
       <div class="container hero-inner">
         <a class="announce" href="#licensing">
-          <span class="announce-tag">v4.0</span>
-          <span data-i18n="hero.announce">首版全功能免费 · 7 天免登录体验</span>
+          <span class="announce-tag">v4.0.1</span>
+          <span data-i18n="hero.announce">当前阶段免费使用 · 7 天免登录体验</span>
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
         </a>
 
@@ -124,27 +124,27 @@
                   <span class="space-badge" style="background-color:#4F7CAC">JV</span>
                   <span class="space-meta">
                     <span class="space-name" data-i18n="sim.space.java">Java 后端服务</span>
-                    <span class="space-sub">Standard · 4 vCPU · 6 GB</span>
+                    <span class="space-sub">Standard · 2 vCPU · 4 GiB</span>
                   </span>
                 </button>
                 <button class="space-row" type="button" data-space-id="web" aria-pressed="false">
                   <span class="space-badge" style="background-color:#2F6F4E">WB</span>
                   <span class="space-meta">
                     <span class="space-name" data-i18n="sim.space.web">Web 前端与测试</span>
-                    <span class="space-sub">Performance · 6 vCPU · 8 GB</span>
+                    <span class="space-sub">Performance · 4 vCPU · 6 GiB</span>
                   </span>
                 </button>
                 <button class="space-row" type="button" data-space-id="audit" aria-pressed="false">
                   <span class="space-badge" style="background-color:#6B5B95">AU</span>
                   <span class="space-meta">
                     <span class="space-name" data-i18n="sim.space.audit">私密代码审计</span>
-                    <span class="space-sub">Lite · 2 vCPU · 4 GB</span>
+                    <span class="space-sub">Lite · 2 vCPU · 3 GiB</span>
                   </span>
                 </button>
               </div>
               <div class="sidebar-footer">
                 <strong>Secure Enclave</strong>
-                <span class="mono">vsock 51234 · allowlist</span>
+                <span class="mono">vsock 51234/51235 · allowlist</span>
               </div>
             </aside>
 
@@ -247,7 +247,7 @@
           <!-- A -->
           <article class="tile span-4 reveal">
             <h3 data-i18n="feat.1.title">官方 Claude Code 与 Chrome，同处一台独立电脑。</h3>
-            <p data-i18n="feat.1.desc">不移植、不魔改。官方 Claude Desktop（Code）、Chrome ARM64 与原生 SwiftTerm 终端运行在同一个 Guest，内置 fcitx5 中文输入与 gnome-keyring。</p>
+            <p data-i18n="feat.1.desc">不移植、不魔改。官方 Claude Desktop（Code）、Chrome ARM64 与原生 SwiftTerm 终端运行在同一个 Guest，支持 5K/6K 1:1 显示、Claude stable/latest 双通道升级、空间独立本地时间、fcitx5 中文输入与 gnome-keyring。</p>
             <div class="viz viz-apps" aria-hidden="true">
               <div class="mini-win mini-win--back">
                 <div class="mini-bar"><i></i><i></i><i></i><span>Chrome — 127.0.0.1:3000</span></div>
@@ -271,22 +271,22 @@
           <!-- B -->
           <article class="tile span-2 reveal">
             <h3 data-i18n="feat.2.title">M1 8GB 即可起步。</h3>
-            <p data-i18n="feat.2.desc">纯 Swift 6 宿主、极简 Debian rootfs 与 C11 守护进程。按需选择资源档位。</p>
+            <p data-i18n="feat.2.desc">原生 Swift 宿主、极简 Debian rootfs 与 C11 守护进程，配合 Virtio 内存气球按需回收。按 Mac 硬件选择资源档位。</p>
             <div class="viz viz-tiers" aria-hidden="true">
               <div class="big-number">8<small>GB</small></div>
-              <div class="tier"><span>Lite</span><span class="tier-bar"><i style="--w:34%"></i></span><span class="mono">2 vCPU · 4 GB</span></div>
-              <div class="tier"><span>Standard</span><span class="tier-bar"><i style="--w:58%"></i></span><span class="mono">4 vCPU · 6 GB</span></div>
-              <div class="tier"><span>Performance</span><span class="tier-bar"><i style="--w:84%"></i></span><span class="mono">6 vCPU · 8 GB</span></div>
+              <div class="tier"><span>Lite</span><span class="tier-bar"><i style="--w:38%"></i></span><span class="mono">2 vCPU · 3 GiB · 20 GiB</span></div>
+              <div class="tier"><span>Standard</span><span class="tier-bar"><i style="--w:58%"></i></span><span class="mono">2–4 vCPU · 4 GiB · 40 GiB</span></div>
+              <div class="tier"><span>Performance</span><span class="tier-bar"><i style="--w:86%"></i></span><span class="mono">4–6 vCPU · 6–8 GiB · 80 GiB</span></div>
             </div>
           </article>
 
           <!-- C -->
           <article class="tile span-2 reveal">
             <h3 data-i18n="feat.3.title">敏感路径，永远拒绝。</h3>
-            <p data-i18n="feat.3.desc">新空间默认零挂载。显式授权的目录经 VirtioFS 只读或读写挂载，PathGuard 硬拦截其余一切。</p>
+            <p data-i18n="feat.3.desc">新空间默认零挂载。显式授权的目录经 VirtioFS 只读或读写挂载，PathGuard 硬拦截 ~/.ssh、~/.aws、~/.claude、~/.docker 与 ~/Library 等敏感目录；本地关机态备份支持 PBKDF2 + AES-256-GCM 口令加密。</p>
             <ul class="viz viz-paths" aria-hidden="true">
               <li class="is-blocked"><code>~/.ssh</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
-              <li class="is-blocked"><code>~/.aws</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
+              <li class="is-blocked"><code>~/.claude</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
               <li class="is-blocked"><code>~/Library/Keychains</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
               <li><code>~/code/web</code><span class="tag-allowed" data-i18n="viz.readonly">只读</span></li>
             </ul>
@@ -295,7 +295,7 @@
           <!-- D -->
           <article class="tile span-4 reveal">
             <h3 data-i18n="feat.4.title">网络失败时，选择关闭，而不是放行。</h3>
-            <p data-i18n="feat.4.desc">Host 侧 PacketGateway 统一裁决离线、直连、HTTP CONNECT 与 SOCKS5。默认拦截私网与宿主回环；代理一旦失效立即阻断，绝不静默回退直连。</p>
+            <p data-i18n="feat.4.desc">Host 侧 PacketGateway 统一裁决离线、直连、HTTP CONNECT 与 SOCKS5，支持 Fake-IP 远端 DNS 防本地泄漏与 Chrome WebRTC/字体隔离，并内置 6 维 Claude 环境风险评估。默认拦截私网与宿主回环；代理一旦失效立即阻断，绝不静默回退直连。</p>
             <div class="viz viz-flow" aria-hidden="true">
               <div class="flow-row">
                 <span class="flow-node">Guest NIC</span>
@@ -308,7 +308,7 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>
                 <span data-i18n="viz.flow_status">代理不可达 → PolicyBlocked，不回退直连</span>
               </div>
-              <div class="flow-modes"><span>Offline</span><span>Direct</span><span>HTTP CONNECT</span><span>SOCKS5</span><span>RFC1918 blocked</span></div>
+              <div class="flow-modes"><span>Offline</span><span>Direct</span><span>HTTP CONNECT</span><span>SOCKS5</span><span>Fake-IP DNS</span><span>RFC1918 blocked</span></div>
             </div>
           </article>
 
@@ -330,7 +330,7 @@
             <p data-i18n="feat.6.desc">每个空间拥有独立磁盘、语言时区、主机名与网络策略。开发工具按需安装在空间内，不污染宿主环境。</p>
             <div class="viz" aria-hidden="true">
               <div class="viz-chips">
-                <span>git</span><span>openjdk-21</span><span>maven</span><span>gradle</span><span>python3</span><span>node 22</span><span>pnpm</span><span>playwright</span><span>mcp-server</span>
+                <span>claude-code</span><span>git</span><span>java</span><span>maven</span><span>gradle</span><span>python3</span><span>node.js</span><span>pnpm</span><span>playwright</span>
               </div>
               <p class="viz-caption">apt · /home/claude · Debian 13 ARM64</p>
             </div>
@@ -355,7 +355,7 @@
                 <span class="arch-zone-title" data-i18n="arch.host_title">macOS 宿主 · 受信任计算基</span>
                 <span class="arch-zone-badge" data-i18n="arch.host_badge">持有密钥 · 图形显示 · 网关裁决</span>
               </div>
-              <p>Swift 6 · ImageSignatureVerifier (Ed25519) · PathGuard · PacketGateway · GuestRPCValidator · Secure Enclave</p>
+              <p>Native Swift · ImageSignatureVerifier (Ed25519) · PathGuard · PacketGateway · ClaudeRiskAssessment · Seatbelt · Secure Enclave</p>
             </div>
 
             <div class="arch-channels" role="group" aria-label="Boundary channels">
@@ -364,8 +364,8 @@
                 <span class="arch-channel-role">Display · Virtio-GPU 3D</span>
               </button>
               <button class="arch-channel-btn" type="button" data-arch-channel="vsock" aria-pressed="false">
-                <span class="arch-channel-name">AF_VSOCK 51234</span>
-                <span class="arch-channel-role">Allowlisted RPC · 256 KiB</span>
+                <span class="arch-channel-name">AF_VSOCK 51234 / 51235</span>
+                <span class="arch-channel-role">Allowlisted RPC · 256 KiB · PTY</span>
               </button>
               <button class="arch-channel-btn" type="button" data-arch-channel="virtiofs" aria-pressed="false">
                 <span class="arch-channel-name">VirtioFS</span>
@@ -373,7 +373,7 @@
               </button>
               <button class="arch-channel-btn" type="button" data-arch-channel="gateway" aria-pressed="false">
                 <span class="arch-channel-name">PacketGateway</span>
-                <span class="arch-channel-role">Fail-closed network</span>
+                <span class="arch-channel-role">Fail-closed · Fake-IP DNS</span>
               </button>
             </div>
 
@@ -466,14 +466,14 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="lic.eyebrow">隐私与授权</p>
-          <h2 class="display-l" data-i18n="lic.title">首版全功能免费。隐私，不是一个选项。</h2>
-          <p class="lead" data-i18n="lic.subtitle">不设商业配额，不上传源码或密码。Secure Enclave 与白名单快照守护你的开发资产。</p>
+          <h2 class="display-l" data-i18n="lic.title">当前阶段免费使用。隐私，不是一个选项。</h2>
+          <p class="lead" data-i18n="lic.subtitle">不上传源码、密钥或代理密码。Secure Enclave 与白名单快照守护你的开发资产。</p>
         </div>
 
         <div class="lic-grid">
           <div class="lic-item reveal">
-            <h3 data-i18n="lic.c1_title">首版全功能免费</h3>
-            <p data-i18n="lic.c1_desc">不接入支付，不设人为功能阉割。首次下载即享默认 7 天免登录体验；期满后使用 Google 登录即可继续免费使用全部本地功能。</p>
+            <h3 data-i18n="lic.c1_title">当前阶段免费使用</h3>
+            <p data-i18n="lic.c1_desc">当前版本免费开放全部本地隔离与运行功能。首次下载即享默认 7 天免登录体验；期满后使用 Google 登录即可继续免费使用。</p>
           </div>
           <div class="lic-item reveal">
             <h3 data-i18n="lic.c2_title">Secure Enclave 硬件绑定</h3>
@@ -490,10 +490,10 @@
             <h3 data-i18n="lic.allow_title">允许进入云备份的白名单字段</h3>
             <ul class="list-check">
               <li data-i18n="lic.allow_1">随机云端空间 ID、自动编号、预设图标与颜色顺序</li>
-              <li data-i18n="lic.allow_2">资源档位、vCPU / 内存 / 磁盘容量、缩放与固定分辨率</li>
+              <li data-i18n="lic.allow_2">资源档位、vCPU / 内存 / 磁盘容量、GPU 加速模式与显示分辨率</li>
               <li data-i18n="lic.allow_3">语言、区域格式、时区、键盘布局与公开镜像构建指纹</li>
-              <li data-i18n="lic.allow_4">网络模式枚举（离线 / 直连 / 代理类型，不含地址与口令）</li>
-              <li data-i18n="lic.allow_5">受管工具链 ID 列表（如 JDK / Python / Node.js 版本）</li>
+              <li data-i18n="lic.allow_4">网络与 DNS 策略枚举（含离线 / 代理类型 / Fake-IP，不含地址与口令）</li>
+              <li data-i18n="lic.allow_5">受管应用与工具链 ID 及受限版本号（如 Claude / Chrome / JDK / Node.js）</li>
             </ul>
           </article>
           <article class="panel">
@@ -526,7 +526,7 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary data-i18n="faq.q1">M1 8GB 的 Mac 能否运行 AgentSpace？</summary>
-            <div class="faq-answer" data-i18n="faq.a1">可以。AgentSpace 在架构设计之初就将 M1 8GB 设为最低兼容性目标：宿主采用纯 Swift 6 原生界面，Guest 摒弃完整 GNOME/KDE 桌面改用极简 Debian 13 + Openbox + C11 单二进制守护进程 agentspace-guestd，并提供 Lite 档位与按需启动 Chrome 策略。</div>
+            <div class="faq-answer" data-i18n="faq.a1">可以。AgentSpace 在架构设计之初就将 M1 8GB 设为最低兼容性目标：宿主采用原生 Swift（SwiftUI + AppKit）界面，Guest 摒弃完整 GNOME/KDE 桌面改用极简 Debian 13 + Openbox + C11 单二进制守护进程 agentspace-guestd，并提供 Lite（3 GiB）档位、Virtio 内存气球回收与按需启动 Chrome 策略。</div>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q2">为什么不直接使用 Docker 或完整的 macOS 虚拟机？</summary>
@@ -545,8 +545,8 @@
             <div class="faq-answer" data-i18n="faq.a5">不支持。AgentSpace 专注 Apple Silicon（M1 及更新芯片）上的 macOS 15.0+ 原生体验，以充分利用 Apple Virtualization Framework 与 Secure Enclave 硬件安全能力。</div>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q6">首版真的全部功能免费吗？</summary>
-            <div class="faq-answer" data-i18n="faq.a6">是的，当前 v4.0 首版不接入支付模块，不展示升级付费墙，也不设置商业配额。默认支持免登录体验（7 天），期满后通过 Google 账号免费登录即可继续使用全部本地功能。</div>
+            <summary data-i18n="faq.q6">当前版本可以免费使用吗？</summary>
+            <div class="faq-answer" data-i18n="faq.a6">可以。AgentSpace 当前阶段免费使用，默认提供 7 天免登录体验，期满后使用 Google 账号登录即可继续免费使用全部本地功能；授权到期绝不删除本地空间数据。</div>
           </details>
         </div>
       </div>
@@ -610,7 +610,7 @@
   <dialog id="download-dialog" class="site-dialog" closedby="any" aria-labelledby="download-dialog-title">
     <div class="dialog-head">
       <div>
-        <span class="dialog-kicker" data-i18n="dlg.dl_badge">v4.0 · Apple Silicon</span>
+        <span class="dialog-kicker" data-i18n="dlg.dl_badge">v4.0.1 · Apple Silicon</span>
         <h1 id="download-dialog-title" class="dialog-title" data-i18n="dlg.dl_title">获取 AgentSpace for macOS</h1>
       </div>
       <form method="dialog">
@@ -632,8 +632,8 @@
       </div>
       <div>
         <strong data-i18n="dlg.dl_verify_title">DMG 安装包本地校验</strong>
-        <pre class="code-block">spctl -a -t open --context context:primary-signature -v AgentSpace-arm64.dmg
-shasum -a 256 AgentSpace-arm64.dmg</pre>
+        <pre class="code-block">spctl -a -t open --context context:primary-signature -v AgentSpace-4.0.1-arm64.dmg
+shasum -a 256 AgentSpace-4.0.1-arm64.dmg</pre>
       </div>
     </div>
     <div class="dialog-foot">
@@ -659,18 +659,18 @@ shasum -a 256 AgentSpace-arm64.dmg</pre>
     <div class="dialog-body">
       <p data-i18n="dlg.sec_intro">以下每一项边界均对应 Host 侧 Swift 代码与 Guest 侧 C11 守护进程的强制约束：</p>
       <div class="sec-grid">
-        <div class="sec-row"><span class="sec-id">SEC-01</span><span>Isolated mode keeps <code>/mnt/agentspace</code> empty; host <code>~/.ssh</code> &amp; <code>~/.aws</code> unreachable.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-02</span><span>Read-only VirtioFS rejects Guest writes with <code>EROFS</code>.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-03</span><span>Revoking a directory grant removes access after restart.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-04</span><span>Symlinks targeting host <code>/etc/passwd</code> or private keys cannot escape.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-05</span><span>Offline mode removes the virtual NIC entirely.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-06</span><span>Direct &amp; Proxy modes block RFC1918 ranges and host loopback by default.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-07</span><span>Proxy failure fails closed—no silent fallback to direct.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-08</span><span>Host clipboard and drag-and-drop stay isolated by default.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-09</span><span>vsock rejects <code>host.exec</code> and frames over 256 KiB.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-10</span><span>Ed25519 manifest + SHA-256 checks block tampered images.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-11</span><span>Claude Desktop and Chrome run as non-root <code>claude</code> with sandbox on.</span></div>
-        <div class="sec-row"><span class="sec-id">SEC-12</span><span>Diagnostic exports redact tokens, keys and passwords.</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-01</span><span data-i18n="sec.01">Isolated 模式下 Guest 内 /mnt/agentspace 为空，无法访问宿主 ~/.ssh 与 ~/.aws 等凭证。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-02</span><span data-i18n="sec.02">Read-only 模式下 VirtioFS 拒绝 Guest 写入，返回 EROFS 只读文件系统错误。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-03</span><span data-i18n="sec.03">撤销目录授权并重启空间后，Guest 内确认目标目录不再可见。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-04</span><span data-i18n="sec.04">指向宿主 /etc/passwd 或私钥的恶意符号链接无法越界读取宿主目标。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-05</span><span data-i18n="sec.05">Offline 模式下完全移除虚拟网卡，Guest 无法访问任何外网或宿主地址。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-06</span><span data-i18n="sec.06">Direct 与 Proxy 模式默认拦截 RFC1918 私网网段与宿主回环地址。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-07</span><span data-i18n="sec.07">代理故障或不可达时 Fail-Closed 阻断，绝不静默回退至直连。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-08</span><span data-i18n="sec.08">宿主剪贴板与拖放默认保持隔离，Guest 内无法直接读取宿主剪贴板。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-09</span><span data-i18n="sec.09">vsock 拒绝 host.exec 及超过 256 KiB 的畸形/超长控制帧。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-10</span><span data-i18n="sec.10">Ed25519 清单签名与 SHA-256 校验拦截任何被篡改的内核或磁盘镜像。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-11</span><span data-i18n="sec.11">Claude Desktop 与 Chrome 均以非 root 用户 claude 运行并保持沙箱开启。</span></div>
+        <div class="sec-row"><span class="sec-id">SEC-12</span><span data-i18n="sec.12">诊断导出日志自动脱敏 Token、API 密钥与代理密码。</span></div>
       </div>
     </div>
     <div class="dialog-foot">
