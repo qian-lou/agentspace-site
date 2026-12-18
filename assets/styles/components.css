@@ -1574,6 +1574,13 @@
   background: radial-gradient(45% 60% at 50% 70%, rgba(234, 106, 62, 0.26), transparent 72%);
 }
 
+.arch-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
 /* =========================================================================
    原生 <dialog> 弹窗 / Native dialogs
    ========================================================================= */

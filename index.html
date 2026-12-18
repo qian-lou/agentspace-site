@@ -45,8 +45,6 @@
         <ul class="nav-links">
           <li><a href="#features" data-i18n="nav.features">核心特性</a></li>
           <li><a href="#architecture" data-i18n="nav.architecture">隔离架构</a></li>
-          <li><a href="#comparison" data-i18n="nav.comparison">方案对比</a></li>
-          <li><a href="#licensing" data-i18n="nav.licensing">隐私与授权</a></li>
           <li><a href="#faq" data-i18n="nav.faq">常见问题</a></li>
         </ul>
       </nav>
@@ -76,7 +74,7 @@
       <div class="hero-glow" aria-hidden="true"></div>
 
       <div class="container hero-inner">
-        <a class="announce" href="#licensing">
+        <a class="announce" href="#faq">
           <span class="announce-tag">v4.0.1</span>
           <span data-i18n="hero.announce">当前阶段免费使用 · 7 天免登录体验</span>
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
@@ -87,7 +85,7 @@
           <span class="line-2" data-i18n="hero.title_l2">你的 Mac，依然只属于你。</span>
         </h1>
 
-        <p class="lead hero-lead" data-i18n="hero.subtitle">AgentSpace 在硬件隔离的 Debian 13 虚拟机中运行官方 Claude Code 与 Chrome。Agent 尽情执行，你的 SSH 密钥、钥匙串与个人文件始终不在它的视野里。</p>
+        <p class="lead hero-lead" data-i18n="hero.subtitle">在硬件隔离的 Debian 13 虚拟机中运行官方 Claude Code 与 Chrome，彻底隔离密钥与个人文件。</p>
 
         <div class="hero-actions">
           <button class="btn btn-primary" type="button" command="show-modal" commandfor="download-dialog">
@@ -185,71 +183,20 @@
       </div>
     </section>
 
-    <!-- ================= 事实条 / Facts strip ================= -->
-    <section aria-label="Key facts">
-      <div class="container stats-grid">
-        <div class="stat">
-          <span class="stat-value">8<small>GB</small></span>
-          <span class="stat-label" data-i18n="stats.1">M1 起步即可运行 Lite 档位</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value">0</span>
-          <span class="stat-label" data-i18n="stats.2">默认共享的宿主目录、剪贴板与钥匙串</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value">256<small>KiB</small></span>
-          <span class="stat-label" data-i18n="stats.3">Host ↔ Guest RPC 单帧上限，拒绝 host.exec</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value">12</span>
-          <span class="stat-label" data-i18n="stats.4">发布前强制完成的实机安全验收项</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 原则 / Principle ================= -->
-    <section class="section" id="principle">
-      <div class="container">
-        <p class="eyebrow" data-i18n="principle.eyebrow">执行与审查分离</p>
-        <h2 class="display-l statement reveal">
-          <span data-i18n="principle.title_a">Agent 在隔离的 Linux 中执行。</span>
-          <span class="dim" data-i18n="principle.title_b">你在真实的 Mac 上审查。跨越边界的每一步，都由你授权。</span>
-        </h2>
-
-        <div class="principle-grid">
-          <article class="principle reveal">
-            <span class="principle-num">01</span>
-            <h3 data-i18n="principle.1_t">在 Guest 中执行</h3>
-            <p data-i18n="principle.1_d">构建、测试、安装依赖、驱动浏览器，全部发生在拥有独立内核与独立磁盘的 Debian 13 ARM64 里，并以非 root 用户运行。</p>
-          </article>
-          <article class="principle reveal">
-            <span class="principle-num">02</span>
-            <h3 data-i18n="principle.2_t">在 Host 上审查</h3>
-            <p data-i18n="principle.2_d">成果经显式授权的目录回到 Mac。用你熟悉的 IntelliJ IDEA、VS Code 或 Finder 查看 Diff，并以不信任项目模式打开。</p>
-          </article>
-          <article class="principle reveal">
-            <span class="principle-num">03</span>
-            <h3 data-i18n="principle.3_t">默认零共享</h3>
-            <p data-i18n="principle.3_d">目录、剪贴板、摄像头、麦克风与局域网默认全部关闭。只有你在宿主界面上亲手开启的通道才会存在。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= 能力 Bento / Capabilities ================= -->
     <section id="features" class="section section--alt">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="features.eyebrow">能力</p>
           <h2 class="display-l" data-i18n="features.title">为 AI Coding 重新设计的执行环境。</h2>
-          <p class="lead" data-i18n="features.subtitle">不自研简陋客户端，也不让 Agent 裸奔在存满密钥与个人文件的 Mac 上。</p>
+          <p class="lead" data-i18n="features.subtitle">官方生态原汁原味，宿主资产默认零暴露。</p>
         </div>
 
         <div class="bento">
           <!-- A -->
-          <article class="tile span-4 reveal">
+          <article class="tile span-3 reveal">
             <h3 data-i18n="feat.1.title">官方 Claude Code 与 Chrome，同处一台独立电脑。</h3>
-            <p data-i18n="feat.1.desc">不移植、不魔改。官方 Claude Desktop（Code）、Chrome ARM64 与原生 SwiftTerm 终端运行在同一个 Guest，支持 5K/6K 1:1 显示、Claude stable/latest 双通道升级、空间独立本地时间、fcitx5 中文输入与 gnome-keyring。</p>
+            <p data-i18n="feat.1.desc">内置官方 Claude Desktop、Chrome ARM64 与原生终端，支持 5K/6K 清晰显示与中文输入。</p>
             <div class="viz viz-apps" aria-hidden="true">
               <div class="mini-win mini-win--back">
                 <div class="mini-bar"><i></i><i></i><i></i><span>Chrome — 127.0.0.1:3000</span></div>
@@ -271,21 +218,9 @@
           </article>
 
           <!-- B -->
-          <article class="tile span-2 reveal">
-            <h3 data-i18n="feat.2.title">M1 8GB 即可起步。</h3>
-            <p data-i18n="feat.2.desc">原生 Swift 宿主、极简 Debian rootfs 与 C11 守护进程，配合 Virtio 内存气球按需回收。按 Mac 硬件选择资源档位。</p>
-            <div class="viz viz-tiers" aria-hidden="true">
-              <div class="big-number">8<small>GB</small></div>
-              <div class="tier"><span>Lite</span><span class="tier-bar"><i style="--w:38%"></i></span><span class="mono">2 vCPU · 3 GiB · 20 GiB</span></div>
-              <div class="tier"><span>Standard</span><span class="tier-bar"><i style="--w:58%"></i></span><span class="mono">2–4 vCPU · 4 GiB · 40 GiB</span></div>
-              <div class="tier"><span>Performance</span><span class="tier-bar"><i style="--w:86%"></i></span><span class="mono">4–6 vCPU · 6–8 GiB · 80 GiB</span></div>
-            </div>
-          </article>
-
-          <!-- C -->
-          <article class="tile span-2 reveal">
+          <article class="tile span-3 reveal">
             <h3 data-i18n="feat.3.title">敏感路径，永远拒绝。</h3>
-            <p data-i18n="feat.3.desc">新空间默认零挂载。显式授权的目录经 VirtioFS 只读或读写挂载，PathGuard 硬拦截 ~/.ssh、~/.aws、~/.claude、~/.docker 与 ~/Library 等敏感目录；本地关机态备份支持 PBKDF2 + AES-256-GCM 口令加密。</p>
+            <p data-i18n="feat.3.desc">默认零目录挂载，仅放行显式授权项目，硬拦截 ~/.ssh、钥匙串与个人目录。</p>
             <ul class="viz viz-paths" aria-hidden="true">
               <li class="is-blocked"><code>~/.ssh</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
               <li class="is-blocked"><code>~/.claude</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
@@ -294,10 +229,10 @@
             </ul>
           </article>
 
-          <!-- D -->
-          <article class="tile span-4 reveal">
+          <!-- C -->
+          <article class="tile span-3 reveal">
             <h3 data-i18n="feat.4.title">网络失败时，选择关闭，而不是放行。</h3>
-            <p data-i18n="feat.4.desc">Host 侧 PacketGateway 统一裁决离线、直连、HTTP CONNECT 与 SOCKS5，支持 Fake-IP 远端 DNS 防本地泄漏与 Chrome WebRTC/字体隔离，并内置 6 维 Claude 环境风险评估。默认拦截私网与宿主回环；代理一旦失效立即阻断，绝不静默回退直连。</p>
+            <p data-i18n="feat.4.desc">Host 网关统一裁决离线、直连与代理，默认拦截私网，代理失效即阻断。</p>
             <div class="viz viz-flow" aria-hidden="true">
               <div class="flow-row">
                 <span class="flow-node">Guest NIC</span>
@@ -310,31 +245,19 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>
                 <span data-i18n="viz.flow_status">代理不可达 → PolicyBlocked，不回退直连</span>
               </div>
-              <div class="flow-modes"><span>Offline</span><span>Direct</span><span>HTTP CONNECT</span><span>SOCKS5</span><span>Fake-IP DNS</span><span>RFC1918 blocked</span></div>
+              <div class="flow-modes"><span>Offline</span><span>Direct</span><span>Proxy</span><span>RFC1918 blocked</span></div>
             </div>
           </article>
 
-          <!-- E -->
+          <!-- D -->
           <article class="tile span-3 reveal">
-            <h3 data-i18n="feat.5.title">外设按空间独立授权。</h3>
-            <p data-i18n="feat.5.desc">摄像头、麦克风与剪贴板默认关闭，每个空间单独开启、随时切断。Guest 下载可同步到你指定的 Mac 文件夹。</p>
-            <ul class="viz viz-toggles" aria-hidden="true">
-              <li><span data-i18n="viz.cam">Mac 摄像头</span><span class="switch"></span></li>
-              <li><span data-i18n="viz.mic">Mac 麦克风</span><span class="switch"></span></li>
-              <li><span data-i18n="viz.clip">剪贴板自动同步</span><span class="switch"></span></li>
-              <li><span data-i18n="viz.dl">下载同步到 ~/Downloads/Web</span><span class="switch is-on"></span></li>
-            </ul>
-          </article>
-
-          <!-- F -->
-          <article class="tile span-3 reveal">
-            <h3 data-i18n="feat.6.title">工具链留在 Guest。</h3>
-            <p data-i18n="feat.6.desc">每个空间拥有独立磁盘、语言时区、主机名与网络策略。开发工具按需安装在空间内，不污染宿主环境。</p>
-            <div class="viz" aria-hidden="true">
-              <div class="viz-chips">
-                <span>claude-code</span><span>git</span><span>java</span><span>maven</span><span>gradle</span><span>python3</span><span>node.js</span><span>pnpm</span><span>playwright</span>
-              </div>
-              <p class="viz-caption">apt · /home/claude · Debian 13 ARM64</p>
+            <h3 data-i18n="feat.2.title">M1 8GB 即可起步。</h3>
+            <p data-i18n="feat.2.desc">原生 Swift 宿主与极简 Debian rootfs，三档资源按需调节，轻快不卡顿。</p>
+            <div class="viz viz-tiers" aria-hidden="true">
+              <div class="big-number">8<small>GB</small></div>
+              <div class="tier"><span>Lite</span><span class="tier-bar"><i style="--w:38%"></i></span><span class="mono">2 vCPU · 3 GiB · 20 GiB</span></div>
+              <div class="tier"><span>Standard</span><span class="tier-bar"><i style="--w:58%"></i></span><span class="mono">2–4 vCPU · 4 GiB · 40 GiB</span></div>
+              <div class="tier"><span>Performance</span><span class="tier-bar"><i style="--w:86%"></i></span><span class="mono">4–6 vCPU · 6–8 GiB · 80 GiB</span></div>
             </div>
           </article>
         </div>
@@ -347,7 +270,7 @@
         <div class="section-head">
           <p class="eyebrow" data-i18n="arch.eyebrow">架构</p>
           <h2 class="display-l" data-i18n="arch.title">两层信任边界，四条受控通道。</h2>
-          <p class="lead" data-i18n="arch.subtitle">即使 Guest 内的脚本被提示词注入诱导，也无法越过 Apple 虚拟化边界与 Host 侧的白名单校验。选择一条通道查看它的约束。</p>
+          <p class="lead" data-i18n="arch.subtitle">所有跨边界交互均经过 Host 白名单校验，点击通道即可查看约束。</p>
         </div>
 
         <div class="arch-shell">
@@ -357,7 +280,7 @@
                 <span class="arch-zone-title" data-i18n="arch.host_title">macOS 宿主 · 受信任计算基</span>
                 <span class="arch-zone-badge" data-i18n="arch.host_badge">持有密钥 · 图形显示 · 网关裁决</span>
               </div>
-              <p>Native Swift · ImageSignatureVerifier (Ed25519) · PathGuard · PacketGateway · ClaudeRiskAssessment · Seatbelt · Secure Enclave</p>
+              <p>Native Swift · Ed25519 Verify · PathGuard · PacketGateway · Seatbelt · Secure Enclave</p>
             </div>
 
             <div class="arch-channels" role="group" aria-label="Boundary channels">
@@ -384,7 +307,7 @@
                 <span class="arch-zone-title" data-i18n="arch.guest_title">Debian 13 ARM64 · 不可信执行域</span>
                 <span class="arch-zone-badge" data-i18n="arch.guest_badge">非 root · 沙箱开启 · 独立磁盘</span>
               </div>
-              <p>Claude Desktop (Code) · Chrome ARM64 · agentspace-guestd (C11) · Xorg + Openbox · fcitx5 · gnome-keyring</p>
+              <p>Claude Desktop (Code) · Chrome ARM64 · agentspace-guestd (C11) · Xorg + Openbox</p>
             </div>
           </div>
 
@@ -395,124 +318,12 @@
               <p id="arch-ins-desc"></p>
             </div>
             <ul id="arch-ins-list" class="arch-inspector-list"></ul>
-            <button class="btn btn-ghost btn-sm" type="button" command="show-modal" commandfor="security-dialog" data-i18n="arch.cta">查看 12 项安全验收</button>
+            <div class="arch-inspector-actions">
+              <button class="btn btn-ghost btn-sm" type="button" command="show-modal" commandfor="security-dialog" data-i18n="arch.cta">查看 12 项安全验收</button>
+              <a class="link-arrow" href="privacy.html"><span data-i18n="footer.privacy">隐私与安全边界</span> <span aria-hidden="true">→</span></a>
+            </div>
           </aside>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= 对比 / Comparison ================= -->
-    <section id="comparison" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" data-i18n="compare.eyebrow">对比</p>
-          <h2 class="display-l" data-i18n="compare.title">为什么需要 AgentSpace？</h2>
-          <p class="lead" data-i18n="compare.subtitle">在隔离强度、真实浏览器联动与 8GB Mac 资源占用之间，取得工程上的平衡。</p>
-        </div>
-
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="cmp.dim">对比维度</th>
-                <th scope="col" class="col-highlight" data-i18n="cmp.as">AgentSpace</th>
-                <th scope="col" data-i18n="cmp.host">直接运行在宿主 Mac</th>
-                <th scope="col" data-i18n="cmp.docker">Docker / DevContainer</th>
-                <th scope="col" data-i18n="cmp.heavy">完整 macOS / 通用桌面 VM</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row" data-i18n="cmp.r1">隔离边界</th>
-                <td class="col-highlight" data-i18n="cmp.r1_as">Apple 硬件虚拟化独立内核 + 独立磁盘</td>
-                <td data-i18n="cmp.r1_host">无隔离，共享全部宿主权限与 ~/.ssh</td>
-                <td data-i18n="cmp.r1_doc">共享 Linux VM 内核，无原生 macOS 融合体验</td>
-                <td data-i18n="cmp.r1_hvy">硬件虚拟化隔离，但体系极其庞大</td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="cmp.r2">官方 Claude + Chrome GUI</th>
-                <td class="col-highlight" data-i18n="cmp.r2_as">原生集成官方桌面端与 Chrome ARM64 联动</td>
-                <td data-i18n="cmp.r2_host">可用，但自动化会接管你正在用的浏览器</td>
-                <td data-i18n="cmp.r2_doc">通常仅 CLI，配置 GUI 浏览器联动繁琐</td>
-                <td data-i18n="cmp.r2_hvy">需自行配置桌面环境、输入法与浏览器</td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="cmp.r3">8GB Mac 轻量表现</th>
-                <td class="col-highlight" data-i18n="cmp.r3_as">Lite 档位极简 Debian rootfs + C11 守护进程</td>
-                <td data-i18n="cmp.r3_host">占用低，但污染宿主环境依赖</td>
-                <td data-i18n="cmp.r3_doc">常驻 Docker Desktop 内存占用较高</td>
-                <td data-i18n="cmp.r3_hvy">完整桌面/macOS Guest 内存与磁盘开销极大</td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="cmp.r4">Fail-Closed 网络网关</th>
-                <td class="col-highlight" data-i18n="cmp.r4_as">Host 侧 PacketGateway，代理断连即阻断，拦截私网</td>
-                <td data-i18n="cmp.r4_host">依赖各工具是否遵守代理环境变量</td>
-                <td data-i18n="cmp.r4_doc">默认桥接网络常可直接访问宿主机内网</td>
-                <td data-i18n="cmp.r4_hvy">常规 NAT/桥接，缺乏 Agent 专用防泄密规则</td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="cmp.r5">宿主 IDE 审查成果</th>
-                <td class="col-highlight" data-i18n="cmp.r5_as">本地 IDEA / VS Code 直接审查，带风险提示</td>
-                <td data-i18n="cmp.r5_host">直接修改本地文件，误删/覆盖难回滚</td>
-                <td data-i18n="cmp.r5_doc">跨容器文件 I/O 性能损耗明显</td>
-                <td data-i18n="cmp.r5_hvy">文件需手动拷贝或复杂共享目录配置</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 授权与隐私 / Licensing ================= -->
-    <section id="licensing" class="section section--alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" data-i18n="lic.eyebrow">隐私与授权</p>
-          <h2 class="display-l" data-i18n="lic.title">当前阶段免费使用。隐私，不是一个选项。</h2>
-          <p class="lead" data-i18n="lic.subtitle">不上传源码、密钥或代理密码。Secure Enclave 与白名单快照守护你的开发资产。</p>
-        </div>
-
-        <div class="lic-grid">
-          <div class="lic-item reveal">
-            <h3 data-i18n="lic.c1_title">当前阶段免费使用</h3>
-            <p data-i18n="lic.c1_desc">当前版本免费开放全部本地隔离与运行功能。首次下载即享默认 7 天免登录体验；期满后使用 Google 登录即可继续免费使用。</p>
-          </div>
-          <div class="lic-item reveal">
-            <h3 data-i18n="lic.c2_title">Secure Enclave 硬件绑定</h3>
-            <p data-i18n="lic.c2_desc">Secure Enclave 生成 P-256 设备密钥，服务端以 Ed25519 签发授权证书；支持 24 小时离线窗口，到期绝不删除本地数据。</p>
-          </div>
-          <div class="lic-item reveal">
-            <h3 data-i18n="lic.c3_title">可选的配置云备份</h3>
-            <p data-i18n="lic.c3_desc">默认关闭。开启后只同步结构化元数据，换一台 Mac 登录即可重建空间框架。</p>
-          </div>
-        </div>
-
-        <div class="split-grid">
-          <article class="panel">
-            <h3 data-i18n="lic.allow_title">允许进入云备份的白名单字段</h3>
-            <ul class="list-check">
-              <li data-i18n="lic.allow_1">随机云端空间 ID、自动编号、预设图标与颜色顺序</li>
-              <li data-i18n="lic.allow_2">资源档位、vCPU / 内存 / 磁盘容量、GPU 加速模式与显示分辨率</li>
-              <li data-i18n="lic.allow_3">语言、区域格式、时区、键盘布局与公开镜像构建指纹</li>
-              <li data-i18n="lic.allow_4">网络与 DNS 策略枚举（含离线 / 代理类型 / Fake-IP，不含地址与口令）</li>
-              <li data-i18n="lic.allow_5">受管应用与工具链 ID 及受限版本号（如 Claude / Chrome / JDK / Node.js）</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="lic.deny_title">永远不会离开你的 Mac</h3>
-            <ul class="list-cross">
-              <li data-i18n="lic.deny_1">任何源代码、授权文件夹内容、文件书签或虚拟机磁盘镜像</li>
-              <li data-i18n="lic.deny_2">代理服务器地址、端口、用户名、密码与 macOS 钥匙串条目</li>
-              <li data-i18n="lic.deny_3">API Key、Bearer Token、Cookie、终端历史与剪贴板内容</li>
-              <li data-i18n="lic.deny_4">自由文本名称/描述、主机名、硬件序列号或实时监控日志</li>
-              <li data-i18n="lic.deny_5">摄像头、麦克风授权状态及任何业务侧原始请求正文</li>
-            </ul>
-          </article>
-        </div>
-
-        <p style="margin-top:2rem;">
-          <a class="link-arrow" href="privacy.html"><span data-i18n="lic.privacy_link">阅读完整隐私与安全边界说明</span> <span aria-hidden="true">→</span></a>
-        </p>
       </div>
     </section>
 
@@ -522,33 +333,25 @@
         <div class="faq-aside">
           <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
           <h2 class="display-m" data-i18n="faq.title">常见问题</h2>
-          <p class="lead" style="margin-top:1rem;font-size:1rem;" data-i18n="faq.subtitle">关于硬件要求、隐私与源码状态，这里是最常被问到的几个。</p>
+          <p class="lead" style="margin-top:1rem;font-size:1rem;" data-i18n="faq.subtitle">关于硬件、隐私与免费体验的常见解答。</p>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
             <summary data-i18n="faq.q1">M1 8GB 的 Mac 能否运行 AgentSpace？</summary>
-            <div class="faq-answer" data-i18n="faq.a1">可以。AgentSpace 在架构设计之初就将 M1 8GB 设为最低兼容性目标：宿主采用原生 Swift（SwiftUI + AppKit）界面，Guest 摒弃完整 GNOME/KDE 桌面改用极简 Debian 13 + Openbox + C11 单二进制守护进程 agentspace-guestd，并提供 Lite（3 GiB）档位、Virtio 内存气球回收与按需启动 Chrome 策略。</div>
-          </details>
-          <details class="faq-item">
-            <summary data-i18n="faq.q2">为什么不直接使用 Docker 或完整的 macOS 虚拟机？</summary>
-            <div class="faq-answer" data-i18n="faq.a2">Docker 难以开箱即用地承载需要真实图形界面与本地浏览器联动的官方 Claude Desktop + Chrome 工作流；而完整 macOS Guest 虚拟机占用极高内存与数十 GB 磁盘。硬件虚拟化下的轻量 Linux ARM64 同时兼顾强隔离、完整 GUI 与低开销。</div>
+            <div class="faq-answer" data-i18n="faq.a1">可以。原生 Swift 宿主搭配极简 Debian rootfs 与 Lite（3 GiB）档位，8GB 内存的 Apple Silicon Mac 也能流畅运行。</div>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q3">AgentSpace 会上传我的代码、提示词或代理密码吗？</summary>
-            <div class="faq-answer" data-i18n="faq.a3">绝对不会。代码与磁盘始终保存在你的本地 Mac；代理密码仅保存在本地 macOS Keychain；云备份功能默认关闭，即使开启也严格执行独立 SpaceConfigurationSnapshot 白名单校验，绝不包含源码、磁盘、口令、Cookie 或日志正文。</div>
-          </details>
-          <details class="faq-item">
-            <summary data-i18n="faq.q4">为什么目前只发布官网，项目源码暂未公开？</summary>
-            <div class="faq-answer" data-i18n="faq.a4">AgentSpace 客户端核心代码与云端管理后台仍在封闭打磨与发布前实机安全验收阶段。本官网放置在独立的公共静态仓库中，与私有主仓库物理隔离，确保任何源码、构建脚本或密钥都不会随官网部署流出。</div>
-          </details>
-          <details class="faq-item">
-            <summary data-i18n="faq.q5">支持 Intel Mac、Windows 或 Linux 宿主吗？</summary>
-            <div class="faq-answer" data-i18n="faq.a5">不支持。AgentSpace 专注 Apple Silicon（M1 及更新芯片）上的 macOS 15.0+ 原生体验，以充分利用 Apple Virtualization Framework 与 Secure Enclave 硬件安全能力。</div>
+            <div class="faq-answer" data-i18n="faq.a3">绝对不会。代码、磁盘与代理密码全部保留在本地 Mac；可选配置云备份默认关闭且严格执行白名单校验，不含任何源码与密钥。</div>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q6">当前版本可以免费使用吗？</summary>
-            <div class="faq-answer" data-i18n="faq.a6">可以。AgentSpace 当前阶段免费使用，默认提供 7 天免登录体验，期满后使用 Google 账号登录即可继续免费使用全部本地功能；授权到期绝不删除本地空间数据。</div>
+            <div class="faq-answer" data-i18n="faq.a6">可以。当前版本免费使用，支持 7 天免登录体验；登录后可继续免费使用全部本地功能，到期绝不删除本地空间数据。</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">支持 Intel Mac、Windows 或 Linux 宿主吗？</summary>
+            <div class="faq-answer" data-i18n="faq.a5">不支持。AgentSpace 专注 Apple Silicon（M1 及更新芯片）与 macOS 15.0+，以依托原生硬件虚拟化与 Secure Enclave。</div>
           </details>
         </div>
       </div>
@@ -577,30 +380,17 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
-        <div>
-          <a class="brand-link" href="#top">
-            <img class="brand-mark" src="assets/logo.png" alt="" width="22" height="22">
-            <span>AgentSpace</span>
-          </a>
-          <p style="margin-top:0.9rem;max-width:34ch;" data-i18n="footer.desc">为 Mac 上的 AI Agent 打造的轻量级硬件隔离计算空间。</p>
-        </div>
-        <div>
-          <p class="footer-col-title" data-i18n="footer.product">产品</p>
-          <div class="footer-links">
-            <a href="#features" data-i18n="nav.features">核心特性</a>
-            <a href="#architecture" data-i18n="nav.architecture">隔离架构</a>
-            <a href="#comparison" data-i18n="nav.comparison">方案对比</a>
-            <a href="#faq" data-i18n="nav.faq">常见问题</a>
-          </div>
-        </div>
-        <div>
-          <p class="footer-col-title" data-i18n="footer.trust">信任</p>
-          <div class="footer-links">
-            <a href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a>
-            <button type="button" command="show-modal" commandfor="security-dialog" data-i18n="footer.sec">安全验收矩阵</button>
-            <button type="button" command="show-modal" commandfor="download-dialog" data-i18n="footer.req">系统要求</button>
-          </div>
+      <div class="footer-compact">
+        <a class="brand-link" href="#top">
+          <img class="brand-mark" src="assets/logo.png" alt="" width="22" height="22">
+          <span>AgentSpace</span>
+        </a>
+        <div class="footer-inline-links">
+          <a href="#features" data-i18n="nav.features">核心特性</a>
+          <a href="#architecture" data-i18n="nav.architecture">隔离架构</a>
+          <a href="#faq" data-i18n="nav.faq">常见问题</a>
+          <a href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a>
+          <button type="button" command="show-modal" commandfor="security-dialog" data-i18n="footer.sec">安全验收矩阵</button>
         </div>
       </div>
       <div class="footer-bottom">
@@ -698,8 +488,6 @@ shasum -a 256 AgentSpace-4.0.1-arm64.dmg</pre>
     <ul class="drawer-links">
       <li><a href="#features" data-i18n="nav.features">核心特性</a></li>
       <li><a href="#architecture" data-i18n="nav.architecture">隔离架构</a></li>
-      <li><a href="#comparison" data-i18n="nav.comparison">方案对比</a></li>
-      <li><a href="#licensing" data-i18n="nav.licensing">隐私与授权</a></li>
       <li><a href="#faq" data-i18n="nav.faq">常见问题</a></li>
       <li><a href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a></li>
     </ul>
