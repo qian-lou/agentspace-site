@@ -125,6 +125,10 @@
         return createSvg('0 0 14 14', [
           { tag: 'path', attrs: { d: 'M7 1.4l4.8 1.8v3.6c0 3-2 4.8-4.8 5.8-2.8-1-4.8-2.8-4.8-5.8V3.2Z' } }
         ]);
+      case 'wave':
+        return createSvg('0 0 14 14', [
+          { tag: 'path', attrs: { d: 'M2.5 5.2v3.6M5 3.4v7.2M7.5 2.2v9.6M10 4v6M12 5.4v3.2' } }
+        ]);
       case 'chevron':
       default:
         return createSvg('0 0 12 12', [
@@ -718,10 +722,14 @@
       el('div', 'claude-composer-placeholder', isEn ? 'How can I help you today?' : 'How can I help you today?')
     );
     const compRow = el('div', 'claude-composer-row');
-    compRow.append(
-      el('span', '', '+'),
-      el('span', '', space.mic ? (isEn ? '🎙 Mic Shared' : '🎙 麦克风已开启') : '🎙  ┃┃')
-    );
+    const compTools = el('span', 'claude-composer-tools');
+    if (space.mic) {
+      compTools.style.color = '#F39675';
+      compTools.append(makeIcon('mic'), el('span', '', isEn ? 'Mic Shared' : '麦克风已开启'), makeIcon('wave'));
+    } else {
+      compTools.append(makeIcon('mic'), makeIcon('wave'));
+    }
+    compRow.append(el('span', '', '+'), compTools);
     composer.appendChild(compRow);
 
     const subRow = el('div', 'claude-sub-row');

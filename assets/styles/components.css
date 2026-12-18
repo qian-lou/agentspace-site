@@ -230,8 +230,11 @@
    产品窗口模拟器（1:1 还原真实 AgentSpace macOS 主界面）
    Product window simulator (faithful AgentSpace macOS v4.0.1 recreation)
    ========================================================================= */
-.mac-window {
+.hero-stage {
   container-type: inline-size;
+}
+
+.mac-window {
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
@@ -256,7 +259,7 @@
 @container (min-width: 820px) {
   .mac-window {
     grid-template-columns: 236px minmax(0, 1fr);
-    min-height: 580px;
+    min-height: 600px;
   }
 }
 
@@ -299,7 +302,7 @@
 }
 
 .mac-sidebar-top {
-  height: 44px;
+  height: 38px;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -616,8 +619,13 @@
 @container (min-width: 720px) {
   .mac-toolbar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(110px, 1fr) auto minmax(0, 1fr);
+    flex-wrap: nowrap;
     padding: 0 14px;
+  }
+
+  .mac-toolbar-center {
+    flex-wrap: nowrap;
   }
 }
 
@@ -899,6 +907,12 @@
   justify-content: space-between;
   font-size: 0.66rem;
   color: #82828A;
+
+  svg {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+  }
 }
 
 .stage-spec-val {
@@ -1191,6 +1205,19 @@
   justify-content: space-between;
   font-size: 0.72rem;
   color: #A0A0A8;
+}
+
+.claude-composer-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8E8E95;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
 }
 
 .claude-sub-row {
