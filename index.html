@@ -16,7 +16,7 @@
       }
     } catch (_) {}
   </script>
-  <meta name="theme-color" content="#060708">
+  <meta name="theme-color" content="#0D0D0E">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="AgentSpace — A separate computer for your AI agents">
@@ -36,7 +36,7 @@
   <header class="site-header band-dark">
     <div class="container nav-inner">
       <a class="brand-link" href="#top" aria-label="AgentSpace">
-        <img class="brand-mark" src="assets/favicon.svg" alt="" width="22" height="22">
+        <img class="brand-mark" src="assets/logo.png" alt="" width="22" height="22">
         <span>AgentSpace</span>
         <span class="brand-version">4.0.1</span>
       </a>
@@ -92,7 +92,9 @@
         <div class="hero-actions">
           <button class="btn btn-primary" type="button" command="show-modal" commandfor="download-dialog">
             <span data-i18n="hero.cta_primary">下载 macOS 版</span>
-            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg>
+            <span class="btn-primary-arrow" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg>
+            </span>
           </button>
           <button class="btn btn-ghost" type="button" command="show-modal" commandfor="security-dialog" data-i18n="hero.cta_secondary">查看安全边界</button>
         </div>
@@ -121,7 +123,7 @@
               <div class="sidebar-label" data-i18n="sim.sidebar">空间</div>
               <div class="space-list">
                 <button class="space-row" type="button" data-space-id="java" aria-pressed="true">
-                  <span class="space-badge" style="background-color:#4F7CAC">JV</span>
+                  <span class="space-badge" style="background-color:#EA6A3E">JV</span>
                   <span class="space-meta">
                     <span class="space-name" data-i18n="sim.space.java">Java 后端服务</span>
                     <span class="space-sub">Standard · 2 vCPU · 4 GiB</span>
@@ -564,7 +566,9 @@
         <div class="hero-actions" style="margin-top:0.5rem;">
           <button class="btn btn-primary" type="button" command="show-modal" commandfor="download-dialog">
             <span data-i18n="cta.btn">下载 macOS 版</span>
-            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg>
+            <span class="btn-primary-arrow" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5"/></svg>
+            </span>
           </button>
         </div>
       </div>
@@ -576,7 +580,7 @@
       <div class="footer-top">
         <div>
           <a class="brand-link" href="#top">
-            <img class="brand-mark" src="assets/favicon.svg" alt="" width="22" height="22">
+            <img class="brand-mark" src="assets/logo.png" alt="" width="22" height="22">
             <span>AgentSpace</span>
           </a>
           <p style="margin-top:0.9rem;max-width:34ch;" data-i18n="footer.desc">为 Mac 上的 AI Agent 打造的轻量级硬件隔离计算空间。</p>

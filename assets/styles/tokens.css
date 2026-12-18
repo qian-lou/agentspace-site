@@ -1,13 +1,14 @@
 /*
- * AgentSpace 设计令牌 v2 —— Apple Pro 产品页 × Linear 级克制设计语言
- * AgentSpace Design Tokens v2 — Apple Pro product page × Linear-grade restraint
+ * AgentSpace 设计令牌 v3 —— ILOVEAI 暖珊瑚橘 × 中性黑曜石系列皮肤（支持深浅色无缝切换）
+ * AgentSpace Design Tokens v3 — ILOVEAI warm terracotta-coral × obsidian-carbon product family skin
  *
  * 规则 / Rules:
- *   1. 单一品牌强调色（源自原生应用 #4F7CAC 深海蓝的明暗校准版本）。
- *      Single accent derived from the native app's #4F7CAC Deep Sea Blue.
- *   2. 主按钮使用高对比墨色/纸色，而非彩色。Primary CTA uses ink/paper, not color.
- *   3. `.band-dark` 区块强制深色（Hero / 架构 / 收尾 CTA），形成明暗节奏。
- *      `.band-dark` forces dark bands for cinematic rhythm.
+ *   1. 单一暖珊瑚品牌强调色（深色 #EA6A3E / 文本 #F39675，浅色 #C94A1E / 文本 #B84017）。
+ *      Unified warm terracotta-coral brand accent calibrated for Dark and Light contrast.
+ *   2. 主按钮使用高对比墨色/纸色胶囊配珊瑚箭头微章，遵循 Modern Web Guidance light-dark() 渐进增强。
+ *      Primary CTA uses ink/paper capsule with coral arrow badge and light-dark() progressive enhancement.
+ *   3. `.band-dark` 区块保持中性黑曜石底色（Hero / 架构 / 收尾 CTA），形成明暗节奏。
+ *      `.band-dark` anchors obsidian-carbon bands for editorial rhythm.
  */
 
 :root {
@@ -27,53 +28,55 @@
   --font-serif: ui-serif, "New York", "Iowan Old Style", "Songti SC", Georgia, serif;
   --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
 
-  /* 原始色板：浅色 / Raw palette: light */
+  /* 原始色板：浅色暖纸 / Raw palette: light */
   --bg-l: #FFFFFF;
-  --bg-alt-l: #F5F5F7;
+  --bg-alt-l: #FAF8F6;
   --surface-l: #FFFFFF;
-  --surface-2-l: #F5F5F7;
-  --line-l: rgba(0, 0, 0, 0.08);
-  --line-strong-l: rgba(0, 0, 0, 0.14);
-  --text-l: #1D1D1F;
-  --text-2-l: #424245;
-  --text-3-l: #6E6E73;
-  --accent-l: #2E6AB0;
-  --accent-soft-l: rgba(46, 106, 176, 0.08);
+  --surface-2-l: #F4F1EE;
+  --line-l: rgba(26, 25, 24, 0.08);
+  --line-strong-l: rgba(26, 25, 24, 0.14);
+  --text-l: #1A1918;
+  --text-2-l: #4A4744;
+  --text-3-l: #6E6A66;
+  --accent-l: #D95528;
+  --accent-text-l: #B84017;
+  --accent-soft-l: rgba(217, 85, 40, 0.10);
   --ok-l: #1F7A4D;
   --ok-soft-l: rgba(31, 122, 77, 0.09);
   --danger-l: #B4452E;
   --danger-soft-l: rgba(180, 69, 46, 0.09);
   --warn-l: #9A6400;
-  --btn-bg-l: #1D1D1F;
+  --btn-bg-l: #1A1918;
   --btn-fg-l: #FFFFFF;
   --shadow-lg-l: 0 30px 80px -24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
   --shadow-sm-l: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
-  --scroll-thumb-l: #AEAEB2;
-  --scroll-track-l: #F5F5F7;
+  --scroll-thumb-l: #B5AFA9;
+  --scroll-track-l: #F4F1EE;
 
-  /* 原始色板：深色 / Raw palette: dark */
-  --bg-d: #060708;
-  --bg-alt-d: #0C0D10;
-  --surface-d: #111317;
-  --surface-2-d: #17191E;
+  /* 原始色板：深色黑曜石 / Raw palette: dark */
+  --bg-d: #080809;
+  --bg-alt-d: #0D0D0E;
+  --surface-d: #141416;
+  --surface-2-d: #1A1A1C;
   --line-d: rgba(255, 255, 255, 0.08);
   --line-strong-d: rgba(255, 255, 255, 0.14);
   --text-d: #F5F5F7;
-  --text-2-d: #A1A1A6;
-  --text-3-d: #86868B;
-  --accent-d: #7FB2EA;
-  --accent-soft-d: rgba(127, 178, 234, 0.12);
+  --text-2-d: #A8A6A4;
+  --text-3-d: #868482;
+  --accent-d: #EA6A3E;
+  --accent-text-d: #F39675;
+  --accent-soft-d: rgba(234, 106, 62, 0.14);
   --ok-d: #5BD69A;
   --ok-soft-d: rgba(91, 214, 154, 0.12);
   --danger-d: #FF7A66;
   --danger-soft-d: rgba(255, 122, 102, 0.12);
   --warn-d: #F2B86B;
   --btn-bg-d: #F5F5F7;
-  --btn-fg-d: #000000;
+  --btn-fg-d: #0D0D0E;
   --shadow-lg-d: 0 40px 120px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
   --shadow-sm-d: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   --scroll-thumb-d: #48484A;
-  --scroll-track-d: #0C0D10;
+  --scroll-track-d: #0D0D0E;
 
   /* 浅色默认（兼容无 light-dark() 的浏览器） / Light defaults */
   --bg: var(--bg-l);
@@ -86,6 +89,7 @@
   --text-2: var(--text-2-l);
   --text-3: var(--text-3-l);
   --accent: var(--accent-l);
+  --accent-text: var(--accent-text-l);
   --accent-soft: var(--accent-soft-l);
   --ok: var(--ok-l);
   --ok-soft: var(--ok-soft-l);
@@ -110,6 +114,7 @@
     --text-2: var(--text-2-d);
     --text-3: var(--text-3-d);
     --accent: var(--accent-d);
+    --accent-text: var(--accent-text-d);
     --accent-soft: var(--accent-soft-d);
     --ok: var(--ok-d);
     --ok-soft: var(--ok-soft-d);
@@ -137,6 +142,7 @@
     --text-2: light-dark(var(--text-2-l), var(--text-2-d));
     --text-3: light-dark(var(--text-3-l), var(--text-3-d));
     --accent: light-dark(var(--accent-l), var(--accent-d));
+    --accent-text: light-dark(var(--accent-text-l), var(--accent-text-d));
     --accent-soft: light-dark(var(--accent-soft-l), var(--accent-soft-d));
     --ok: light-dark(var(--ok-l), var(--ok-d));
     --ok-soft: light-dark(var(--ok-soft-l), var(--ok-soft-d));
@@ -179,6 +185,7 @@
   --text-2: var(--text-2-d);
   --text-3: var(--text-3-d);
   --accent: var(--accent-d);
+  --accent-text: var(--accent-text-d);
   --accent-soft: var(--accent-soft-d);
   --ok: var(--ok-d);
   --ok-soft: var(--ok-soft-d);

@@ -21,7 +21,7 @@
   const SPACES = {
     java: {
       badge: 'JV',
-      color: '#4F7CAC',
+      color: '#EA6A3E',
       name: { 'zh-Hans': 'Java 后端服务', en: 'Java Backend Space' },
       sub: { 'zh-Hans': 'Standard · 2 vCPU · 4 GiB', en: 'Standard · 2 vCPU · 4 GiB' },
       cpu: '18%',

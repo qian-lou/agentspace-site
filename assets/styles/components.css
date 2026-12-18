@@ -43,8 +43,31 @@
   color: var(--btn-fg);
 
   &:hover {
-    opacity: 0.86;
+    opacity: 0.90;
   }
+}
+
+.hero-actions .btn-primary,
+.cta-inner .btn-primary {
+  padding-right: 0.65rem;
+  gap: 0.65rem;
+
+  &:hover {
+    opacity: 1;
+    box-shadow: 0 12px 30px -10px rgba(234, 106, 62, 0.45);
+  }
+}
+
+.btn-primary-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  flex-shrink: 0;
 }
 
 .btn-ghost {
@@ -62,7 +85,7 @@
   gap: 0.35rem;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
 
   &:hover {
     text-decoration: underline;
@@ -146,7 +169,7 @@
   transition: border-color 160ms ease, color 160ms ease;
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.28);
+    border-color: rgba(234, 106, 62, 0.42);
     color: var(--text);
   }
 
@@ -160,7 +183,7 @@
   padding: 2px 9px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -177,7 +200,7 @@
   color: var(--text-3);
 }
 
-/* 环境光：品牌蓝的低饱和光晕，而非紫色渐变 / Ambient brand-blue light, no purple */
+/* 环境光：暖珊瑚橘的低饱和光晕，呼应主客户端皮肤 / Ambient warm coral glow matching host app */
 .hero-glow {
   position: absolute;
   inset: auto 0 -10% 0;
@@ -185,8 +208,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(48% 55% at 50% 62%, rgba(79, 124, 172, 0.34), transparent 70%),
-    radial-gradient(28% 30% at 50% 58%, rgba(127, 178, 234, 0.22), transparent 70%);
+    radial-gradient(48% 55% at 50% 62%, rgba(234, 106, 62, 0.28), transparent 70%),
+    radial-gradient(28% 30% at 50% 58%, rgba(243, 150, 117, 0.16), transparent 70%);
   filter: blur(10px);
 }
 
@@ -529,7 +552,7 @@
   min-height: 290px;
   padding: 16px 18px;
   border-radius: 10px;
-  background: #0A0B0D;
+  background: #0B0B0D;
   border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   color: #E6E8EB;
@@ -1548,7 +1571,7 @@
   inset: 30% 0 -30% 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(45% 60% at 50% 70%, rgba(79, 124, 172, 0.32), transparent 72%);
+  background: radial-gradient(45% 60% at 50% 70%, rgba(234, 106, 62, 0.26), transparent 72%);
 }
 
 /* =========================================================================
