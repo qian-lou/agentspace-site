@@ -1,8 +1,8 @@
 /**
- * 原生 <dialog> 弹窗与渐进增强回退处理器（遵循 modern-web-guidance dialog 规范）。
- * Native <dialog> handler with progressive enhancement fallbacks for commandfor & closedby.
+ * 原生 <dialog> 弹窗、渐进增强回退与校验命令一键复制处理器。
+ * Native <dialog> handler with commandfor/closedby fallbacks and clipboard copy action.
  *
- * Time: O(D) where D is the number of dialogs on page. Space: O(1).
+ * Time: O(D) where D is the number of dialogs/copy triggers on page. Space: O(1).
  */
 (() => {
   'use strict';
@@ -27,7 +27,7 @@
     });
   }
 
-  // 2. 若浏览器暂不支持 <dialog closedby="any">（例如 Safari），使用精确坐标检测补充点击背景关闭
+  // 2. 若浏览器暂不支持 <dialog closedby="any">（例如部分旧版本浏览器），使用精确坐标检测补充点击背景关闭
   // Fallback light-dismiss for browsers lacking HTMLDialogElement.prototype.closedBy
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     /**
@@ -65,7 +65,7 @@
     });
   }
 
-  // 3. 每次关闭后读取并重置 returnValue，避免旧状态残留；同时处理移动端抽屉内锚点跳转关闭
+  // 3. 每次关闭后重置 returnValue，避免旧状态残留；同时处理移动端抽屉内锚点跳转关闭
   // Reset dialog.returnValue on close and close mobile drawer on link navigation
   document.querySelectorAll('dialog').forEach((dialog) => {
     dialog.addEventListener('close', () => {
@@ -81,5 +81,74 @@
         });
       });
     }
+  });
+
+  /**
+   * 写入剪贴板（优先使用 Clipboard API，失败时降级为 textarea + execCommand）。
+   * Writes text to clipboard via Clipboard API with safe fallback.
+   *
+   * Time: O(N) where N is copied text length. Space: O(N).
+   * @param {string} text 待复制文本
+   * @returns {Promise<boolean>} 是否复制成功
+   */
+  async function writeClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // 回退至降级复制逻辑 / Fall through to legacy fallback
+      }
+    }
+
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // 4. 下载弹窗校验命令一键复制按钮 / One-click copy handler for verification command
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    let resetTimer = 0;
+
+    btn.addEventListener('click', async () => {
+      const targetId = btn.getAttribute('data-copy-target');
+      const codeEl = targetId ? document.getElementById(targetId) : null;
+      const statusEl = document.getElementById('copy-status');
+      const labelEl = btn.querySelector('span');
+      if (!codeEl || !labelEl) {
+        return;
+      }
+
+      const ok = await writeClipboard(codeEl.textContent || '');
+      const isEn = window.AgentSpaceI18n && window.AgentSpaceI18n.getLang() === 'en';
+      const copiedText = isEn ? 'Copied' : '已复制';
+      const failText = isEn ? 'Copy failed' : '复制失败';
+      const idleText = isEn ? 'Copy command' : '复制命令';
+
+      window.clearTimeout(resetTimer);
+      btn.setAttribute('data-copied', String(ok));
+      labelEl.textContent = ok ? copiedText : failText;
+      if (statusEl) {
+        statusEl.textContent = ok
+          ? (isEn ? 'Verification command copied to clipboard.' : '校验命令已复制到剪贴板。')
+          : failText;
+      }
+
+      resetTimer = window.setTimeout(() => {
+        btn.setAttribute('data-copied', 'false');
+        labelEl.textContent = idleText;
+      }, 2200);
+    });
   });
 })();

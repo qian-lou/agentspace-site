@@ -30,9 +30,9 @@ jobs:
       - name: Assemble clean public _site bundle
         run: |
           mkdir -p _site/scripts
-          cp index.html privacy.html .nojekyll _site/
+          cp index.html privacy.html .nojekyll robots.txt sitemap.xml _site/
           cp -R assets _site/assets
-          cp scripts/theme.js scripts/i18n.js scripts/interactive-demo.js scripts/dialogs.js _site/scripts/
+          cp scripts/theme.js scripts/navigation.js scripts/i18n.js scripts/interactive-demo.js scripts/dialogs.js _site/scripts/
           if [ -f CNAME ]; then cp CNAME _site/CNAME; fi
 
       - name: Setup Pages

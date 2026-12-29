@@ -1,6 +1,6 @@
 /*
- * 页面骨架：导航、区块节奏、栅格与页脚
- * Page shell: navigation, section rhythm, grids & footer
+ * 页面骨架：导航、Scrollspy、区块节奏、多列栅格与页脚
+ * Page shell: navigation, scrollspy, section rhythm, responsive grids & multi-column footer
  */
 
 .container {
@@ -19,19 +19,23 @@
 }
 
 .section {
-  padding-block: clamp(3.75rem, 2.5rem + 4vw, 6.25rem);
+  padding-block: clamp(3.75rem, 2.6rem + 3.8vw, 6.5rem);
 }
 
 .section--alt {
   background: var(--bg-alt);
 }
 
+.section--tight {
+  padding-block: 0;
+}
+
 .section-head {
-  max-width: 760px;
+  max-width: 780px;
   margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
 
   .lead {
-    margin-top: 1.25rem;
+    margin-top: 1.15rem;
   }
 }
 
@@ -40,13 +44,13 @@
   text-align: center;
 }
 
-/* ---------- 导航 / Navigation ---------- */
+/* ---------- 顶部毛玻璃导航 + Scrollspy / Sticky glass navigation + Scrollspy ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 60;
   height: var(--nav-h);
-  background: rgba(13, 13, 14, 0.78);
+  background: rgba(11, 11, 13, 0.80);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--line);
@@ -66,7 +70,7 @@
   gap: 0.6rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.98rem;
   letter-spacing: -0.02em;
   flex-shrink: 0;
 }
@@ -74,31 +78,73 @@
 .brand-mark {
   width: 22px;
   height: 22px;
+  border-radius: 5px;
 }
 
 .brand-version {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
-  padding: 1px 6px;
+  padding: 1px 7px;
   border-radius: 999px;
   color: var(--text-2);
   border: 1px solid var(--line-strong);
 }
 
-.nav-links {
+/* 启用原生 CSS scroll-target-group 追踪视口区块 / Native CSS scrollspy tracking */
+.primary-nav {
   display: none;
+  height: 100%;
+  scroll-target-group: auto;
+}
+
+.nav-links {
+  display: flex;
   align-items: center;
-  gap: 2rem;
+  height: 100%;
+  gap: 1.5rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
 
   a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
     font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--text-2);
+    white-space: nowrap;
     transition: color 160ms ease;
 
     &:hover {
       color: var(--text);
     }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 200ms var(--ease-out);
+    }
+  }
+}
+
+/* 使用 :is() 合并原生 :target-current 与 JS 降级 .target-current（避免与 aria-current 叠加产生双激活） */
+/* Combine native :target-current with JS fallback class inside :is() */
+.nav-links a:is(:target-current, .target-current) {
+  color: var(--text);
+
+  &::after {
+    transform: scaleX(1);
   }
 }
 
@@ -121,9 +167,9 @@
   }
 }
 
-@media (min-width: 960px) {
-  .nav-links {
-    display: flex;
+@media (min-width: 980px) {
+  .primary-nav {
+    display: block;
   }
 
   .nav-actions .mobile-menu-btn {
@@ -135,8 +181,8 @@
 .hero {
   position: relative;
   overflow: clip;
-  padding-top: clamp(3rem, 2rem + 3.6vw, 5.25rem);
-  padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6.25rem);
+  padding-top: clamp(3rem, 2.2rem + 3.4vw, 5.25rem);
+  padding-bottom: clamp(3.5rem, 2.6rem + 3.8vw, 6.25rem);
   isolation: isolate;
 }
 
@@ -148,8 +194,8 @@
 }
 
 .hero-title {
-  margin-top: 1.75rem;
-  max-width: 16ch;
+  margin-top: 1.65rem;
+  max-width: 17ch;
 
   > span {
     display: block;
@@ -157,12 +203,12 @@
 }
 
 :lang(zh-Hans) .hero-title {
-  max-width: 14em;
+  max-width: 15em;
 }
 
 .hero-lead {
-  max-width: 640px;
-  margin-top: 1.75rem;
+  max-width: 660px;
+  margin-top: 1.5rem;
 }
 
 .hero-actions {
@@ -170,41 +216,29 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 2.5rem;
+  margin-top: 2.25rem;
 }
 
 .hero-meta {
-  margin-top: 1.25rem;
+  margin-top: 1.2rem;
   font-size: 0.8125rem;
   color: var(--text-3);
 }
 
 .hero-stage {
   position: relative;
-  margin-top: clamp(2.5rem, 1.8rem + 3vw, 4.25rem);
+  margin-top: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
   perspective: 2400px;
 }
 
-/* ---------- 栅格 / Grids ---------- */
+/* ---------- 栅格 / Responsive Grids ---------- */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-block: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 
   @media (min-width: 900px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.principle-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
-
-  @media (min-width: 820px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3rem;
   }
 }
 
@@ -213,7 +247,7 @@
   grid-template-columns: 1fr;
   gap: 1rem;
 
-  @media (min-width: 700px) {
+  @media (min-width: 720px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     .span-4 {
@@ -221,7 +255,7 @@
     }
   }
 
-  @media (min-width: 1040px) {
+  @media (min-width: 1060px) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
 
     .span-4 {
@@ -243,8 +277,8 @@
   grid-template-columns: 1fr;
   gap: 1rem;
 
-  @media (min-width: 980px) {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  @media (min-width: 1000px) {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.88fr);
   }
 }
 
@@ -252,11 +286,11 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  margin-bottom: clamp(3rem, 2rem + 3vw, 4.5rem);
+  margin-bottom: clamp(2.5rem, 1.8rem + 2.5vw, 4rem);
 
   @media (min-width: 820px) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
+    gap: 2.25rem;
   }
 }
 
@@ -270,13 +304,26 @@
   }
 }
 
+.trust-cta-row {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
 .faq-layout {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
 
   @media (min-width: 900px) {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.42fr);
     gap: 4rem;
 
     .faq-aside {
@@ -299,73 +346,155 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
-/* ---------- 隐私文档页 / Privacy document ---------- */
+.cta-title-line {
+  display: block;
+}
+
+/* ---------- 隐私文档页（Trust Center）/ Privacy document ---------- */
 .doc-hero {
-  padding-block: clamp(4rem, 3rem + 4vw, 7rem) clamp(3rem, 2rem + 3vw, 5rem);
+  padding-block: clamp(3.75rem, 2.8rem + 3.5vw, 6.25rem) clamp(2.75rem, 2rem + 2.5vw, 4.5rem);
+}
+
+.doc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
 }
 
 .doc-body {
-  padding-block: clamp(3rem, 2rem + 3vw, 5rem) clamp(5rem, 4rem + 4vw, 8rem);
+  padding-block: clamp(2.75rem, 2rem + 2.5vw, 4.5rem) clamp(4.5rem, 3.5rem + 4vw, 7rem);
 }
 
-/* ---------- 页脚 / Footer ---------- */
+.doc-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+.doc-toc {
+  scroll-target-group: auto;
+
+  @media (min-width: 900px) {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    align-self: start;
+  }
+}
+
+.doc-toc-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.85rem;
+}
+
+.doc-toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  @media (min-width: 900px) {
+    flex-direction: column;
+    gap: 0.25rem;
+    border-left: 1px solid var(--line);
+  }
+
+  a {
+    display: block;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    color: var(--text-2);
+    border-left: 2px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+
+    &:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+  }
+
+  a:is(:target-current, .target-current) {
+    color: var(--accent-text);
+    font-weight: 600;
+    background: var(--accent-soft);
+
+    @media (min-width: 900px) {
+      border-radius: 0 6px 6px 0;
+      border-left-color: var(--accent);
+      margin-left: -1px;
+    }
+  }
+}
+
+/* ---------- 多列页脚 / Multi-column footer ---------- */
 .site-footer {
   background: var(--bg);
   border-top: 1px solid var(--line);
-  padding-block: 3.5rem 2.5rem;
+  padding-block: 4rem 2.5rem;
   font-size: 0.8125rem;
   color: var(--text-2);
 }
 
-.footer-compact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-bottom: 1.75rem;
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 2rem;
+  padding-bottom: 3rem;
   border-bottom: 1px solid var(--line);
+
+  @media (min-width: 820px) {
+    grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
 }
 
-.footer-inline-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem;
+.footer-brand {
+  grid-column: 1 / -1;
 
-  a,
-  button {
-    font-size: 0.8125rem;
-    color: var(--text-2);
-    transition: color 160ms ease;
+  @media (min-width: 820px) {
+    grid-column: auto;
+  }
 
-    &:hover {
-      color: var(--text);
-    }
+  p {
+    margin-top: 0.9rem;
+    max-width: 30ch;
+    color: var(--text-3);
+    line-height: 1.6;
   }
 }
 
 .footer-col-title {
   font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--text);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.95rem;
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: 0.65rem;
 
   a,
   button {
     font-size: 0.8125rem;
     color: var(--text-2);
     transition: color 160ms ease;
+    text-align: left;
 
     &:hover {
       color: var(--text);
@@ -377,8 +506,28 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 0.75rem;
   padding-top: 1.5rem;
   color: var(--text-3);
   font-size: 0.75rem;
+}
+
+.footer-bottom--flush {
+  padding-top: 0;
+}
+
+/* ---------- 粗指针触控热区放大 / Coarse pointer target size (WCAG 2.5.8) ---------- */
+@media (pointer: coarse) {
+  .btn-icon,
+  .mac-tool-btn,
+  .space-act-btn,
+  .copy-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+  }
 }

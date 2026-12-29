@@ -9,7 +9,10 @@
 
   const STORAGE_KEY = 'color-scheme';
   const DARK_MEDIA = '(prefers-color-scheme: dark)';
+  const THEME_COLOR_DARK = '#080809';
+  const THEME_COLOR_LIGHT = '#FAF8F6';
   const metaTag = document.querySelector('meta[name="color-scheme"]');
+  const themeColorTag = document.querySelector('meta[name="theme-color"]');
 
   if (!metaTag) {
     return;
@@ -63,8 +66,24 @@
   }
 
   /**
-   * 同步 <meta name="color-scheme"> 与按钮可访问状态。
-   * Syncs <meta name="color-scheme"> and button pressed state.
+   * 同步浏览器状态栏 theme-color 以匹配当前渲染主题。
+   * Syncs <meta name="theme-color"> with the active rendered scheme.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {'light' | 'dark' | null} storedScheme 已存储的主题覆盖值
+   * @returns {void}
+   */
+  function syncThemeColor(storedScheme) {
+    if (!themeColorTag) {
+      return;
+    }
+    const rendered = storedScheme ?? getSystemScheme();
+    themeColorTag.content = rendered === 'dark' ? THEME_COLOR_DARK : THEME_COLOR_LIGHT;
+  }
+
+  /**
+   * 同步 <meta name="color-scheme"> 与 <meta name="theme-color">。
+   * Syncs <meta name="color-scheme"> and <meta name="theme-color">.
    *
    * Time: O(1) Space: O(1)
    * @param {'light' | 'dark' | null} storedScheme 已存储的主题覆盖值
@@ -75,6 +94,7 @@
     if (metaTag.content !== content) {
       metaTag.content = content;
     }
+    syncThemeColor(storedScheme);
   }
 
   /**
@@ -100,11 +120,21 @@
     toggleBtn.addEventListener('click', handleToggle);
   }
 
-  // 跨标签页同步主题变更；严禁在 matchMedia change 中清除 localStorage
-  // Sync theme override across tabs; never clear localStorage on matchMedia changes
+  // 系统主题切换时仅在无用户覆盖时更新浏览器 chrome 色；严禁清除 localStorage
+  // Only refresh theme-color on OS changes when following system; never clear localStorage
+  const colorQuery = window.matchMedia(DARK_MEDIA);
+  colorQuery.addEventListener('change', () => {
+    if (!getStoredScheme()) {
+      syncThemeColor(null);
+    }
+  });
+
+  // 跨标签页同步主题变更 / Sync theme override across tabs
   window.addEventListener('storage', (event) => {
     if (event.key === STORAGE_KEY) {
       applyScheme(getStoredScheme());
     }
   });
+
+  syncThemeColor(getStoredScheme());
 })();

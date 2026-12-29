@@ -1,8 +1,8 @@
 /**
- * AgentSpace 官网交互式 macOS 主界面模拟器（1:1 复刻真机体验）与隔离架构探针。
- * Faithful interactive AgentSpace macOS simulator and dual-layer isolation inspector.
+ * AgentSpace 官网双擎交互式 macOS 模拟器（Sandbox + VPS Tunnel）与 5 通道隔离架构探针。
+ * Interactive dual-engine AgentSpace macOS simulator (Sandbox + VPS Tunnel) and 5-channel inspector.
  *
- * Time: O(1) per interaction (constant spaces, toolbar actions, and boundary channels). Space: O(1).
+ * Time: O(1) per interaction (constant spaces, toolbar tabs, turns, and channels). Space: O(1).
  */
 (() => {
   'use strict';
@@ -22,7 +22,7 @@
 
   /**
    * 使用安全 SVG DOM API 构建矢量图标节点，禁止拼接动态 HTML。
-   * Builds a clean inline SVG element via createElementNS without raw HTML interpolation.
+   * Builds an inline SVG element via createElementNS without raw HTML interpolation.
    *
    * Time: O(P) where P is path count. Space: O(P).
    * @param {string} viewBox viewBox 属性
@@ -50,7 +50,7 @@
   }
 
   /**
-   * 返回常用界面矢量图标定义表（单一事实来源，无重复绘制逻辑）。
+   * 返回常用界面矢量图标节点。
    * Icon registry returning fresh SVG nodes by semantic name.
    *
    * Time: O(1) Space: O(1)
@@ -63,6 +63,12 @@
         return createSvg('0 0 18 16', [
           { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '15', height: '10.5', rx: '2' } },
           { tag: 'path', attrs: { d: 'M6.5 14.5h5M9 12v2.5' } }
+        ]);
+      case 'tunnel':
+        return createSvg('0 0 18 16', [
+          { tag: 'rect', attrs: { x: '1.5', y: '2.5', width: '5.5', height: '11', rx: '1.5' } },
+          { tag: 'rect', attrs: { x: '11', y: '2.5', width: '5.5', height: '11', rx: '1.5' } },
+          { tag: 'path', attrs: { d: 'M7 6.5h4M7 9.5h4' } }
         ]);
       case 'play':
         return createSvg('0 0 12 12', [
@@ -91,10 +97,29 @@
           { tag: 'rect', attrs: { x: '1.8', y: '2.4', width: '12.4', height: '11.2', rx: '2' } },
           { tag: 'path', attrs: { d: 'M4.5 6.3L6.8 8 4.5 9.7M8.3 9.8h2.8' } }
         ]);
+      case 'diff':
+        return createSvg('0 0 16 16', [
+          { tag: 'rect', attrs: { x: '2', y: '2', width: '12', height: '12', rx: '2' } },
+          { tag: 'path', attrs: { d: 'M5.5 6.2h5M8 4v4.4M5.5 11.2h5' } }
+        ]);
+      case 'gauge':
+        return createSvg('0 0 16 16', [
+          { tag: 'path', attrs: { d: 'M3 12a5.5 5.5 0 1 1 10 0' } },
+          { tag: 'path', attrs: { d: 'M8 9l3-3.2' } }
+        ]);
+      case 'chat':
+        return createSvg('0 0 16 16', [
+          { tag: 'path', attrs: { d: 'M2.5 3.5h11v7.5H7l-3.5 2.5V11h-1Z' } }
+        ]);
       case 'clock':
         return createSvg('0 0 14 14', [
           { tag: 'circle', attrs: { cx: '7', cy: '7', r: '5.5' } },
           { tag: 'path', attrs: { d: 'M7 3.8v3.4l2.3 1.4' } }
+        ]);
+      case 'lock':
+        return createSvg('0 0 14 14', [
+          { tag: 'rect', attrs: { x: '3', y: '6.2', width: '8', height: '5.8', rx: '1.3' } },
+          { tag: 'path', attrs: { d: 'M4.8 6.2V4.6a2.2 2.2 0 0 1 4.4 0v1.6' } }
         ]);
       case 'mic':
         return createSvg('0 0 14 14', [
@@ -140,7 +165,8 @@
   /** @type {Record<string, any>} */
   const SPACES = {
     web: {
-      accent: '#DA7656',
+      kind: 'sandbox',
+      iconClass: 'space-icon--web',
       running: true,
       tier: 'Standard',
       name: { 'zh-Hans': 'Web 前端与测试', en: 'Web & Playwright' },
@@ -148,7 +174,7 @@
       ramLive: '1.8 GB/3.9 GB',
       disk: '40.0 GB',
       tz: 'Asia/Shanghai',
-      clock: '2026-12-18 07:31',
+      clock: '2026-12-29 23:42',
       workspace: 'readonly',
       network: 'proxy',
       downloads: true,
@@ -158,8 +184,29 @@
       mic: false,
       shortcut: true
     },
+    tunnel: {
+      kind: 'tunnel',
+      iconClass: 'space-icon--tunnel',
+      running: true,
+      tier: 'VPS',
+      name: { 'zh-Hans': 'membership-service', en: 'membership-service' },
+      compute: 'VPS Tunnel · TLS 1.3',
+      ramLive: '42 ms · Local',
+      disk: '0 MB uploaded',
+      tz: 'Asia/Shanghai',
+      clock: 'TLS · Zero-Upload',
+      workspace: 'live',
+      network: 'proxy',
+      downloads: false,
+      clipboard: false,
+      ime: 'zh',
+      camera: false,
+      mic: false,
+      shortcut: true
+    },
     java: {
-      accent: '#8E95A0',
+      kind: 'sandbox',
+      iconClass: 'space-icon--java',
       running: false,
       tier: 'Performance',
       name: { 'zh-Hans': 'Java 后端服务', en: 'Java Backend Space' },
@@ -167,7 +214,7 @@
       ramLive: '3.2 GB/8.0 GB',
       disk: '6.0 GB',
       tz: 'America/New_York',
-      clock: '2026-12-18 08:00',
+      clock: '2026-12-29 10:42',
       workspace: 'isolated',
       network: 'proxy',
       downloads: false,
@@ -178,7 +225,8 @@
       shortcut: true
     },
     audit: {
-      accent: '#9D8BB5',
+      kind: 'sandbox',
+      iconClass: 'space-icon--audit',
       running: false,
       tier: 'Lite',
       name: { 'zh-Hans': '私密代码审计', en: 'Private Code Audit' },
@@ -186,7 +234,7 @@
       ramLive: '1.1 GB/3.0 GB',
       disk: '3.0 GB',
       tz: 'Asia/Shanghai',
-      clock: '2026-12-18 07:31',
+      clock: '2026-12-29 23:42',
       workspace: 'isolated',
       network: 'offline',
       downloads: false,
@@ -197,6 +245,48 @@
       shortcut: true
     }
   };
+
+  const TUNNEL_TURNS = [
+    {
+      id: 't1',
+      tag: 'Turn 01 · Read-only scan',
+      prompt: {
+        'zh-Hans': '给会员卡购买接口增加重复购买校验，并补充单元测试；先别改动本地未提交代码。',
+        en: 'Add duplicate-purchase validation to the membership checkout API with unit tests; preserve uncommitted local edits.'
+      },
+      reply: {
+        'zh-Hans': '已通过受控执行器检索本地 3 个文件（仅回传命中摘要，未上传仓库），确认 PurchaseService.java 缺少幂等键与活跃订单查重逻辑。',
+        en: 'Scanned 3 local files via the scoped runner (concise excerpts only; zero repo upload). Confirmed PurchaseService.java lacks idempotency checks.'
+      },
+      tool: 'rg "purchaseMembership" src/main/java (3 hits · 1.2 KB)'
+    },
+    {
+      id: 't2',
+      tag: 'Turn 02 · Patch proposal',
+      prompt: {
+        'zh-Hans': '生成基于当前磁盘哈希的最小补丁，等待我批准后再写入。',
+        en: 'Generate a minimal hash-guarded patch and wait for my approval before writing to disk.'
+      },
+      reply: {
+        'zh-Hans': '已生成 PurchaseService.java 的增量 Diff 补丁（sha256 基线已锁定）。请切换至「Diff 审批」标签查看并批准写入。',
+        en: 'Prepared an incremental Diff for PurchaseService.java locked to its current SHA-256 baseline. Open "Diff Gate" to review and approve.'
+      },
+      tool: 'patch.stage PurchaseService.java (+14 / -2 · awaiting approval)'
+    },
+    {
+      id: 't3',
+      tag: 'Turn 03 · Verification plan',
+      prompt: {
+        'zh-Hans': '批准后仅运行 PurchaseServiceTest，不要触发数据库迁移。',
+        en: 'After approval, run PurchaseServiceTest only without touching database migrations.'
+      },
+      reply: {
+        'zh-Hans': '已加入验证队列：mvn -Dtest=PurchaseServiceTest test。在未点击批准前不会修改文件或执行命令。',
+        en: 'Queued: mvn -Dtest=PurchaseServiceTest test. No file write or test execution happens until you approve.'
+      },
+      tool: 'exec.plan maven-test (gated · awaiting Diff sign-off)'
+    }
+  ];
 
   const CHANNELS = {
     view: {
@@ -209,12 +299,12 @@
       rules: {
         'zh-Hans': [
           '支持 Virtio-GPU 3D (virglrenderer)、5K/6K 1:1 渲染与非 root 用户 claude 会话',
-          '独立 Seatbelt 沙箱策略（AgentSpaceWorker.sb）约束工作进程权限边界',
+          '独立 Seatbelt 沙箱策略约束工作进程权限边界',
           '默认禁用自动剪贴板同步，支持空间独立窗口与 Mac/Linux 快捷键映射'
         ],
         en: [
           'Virtio-GPU 3D acceleration, 5K/6K 1:1 scanout, and non-root user session',
-          'Seatbelt sandbox policy (AgentSpaceWorker.sb) constrains worker privileges',
+          'Seatbelt sandbox policy constrains worker process privileges',
           'Clipboard disabled by default with pop-out windows and ergonomic shortcuts'
         ]
       }
@@ -223,19 +313,19 @@
       title: { 'zh-Hans': 'AF_VSOCK 51234 / 51235 白名单控制平面', en: 'AF_VSOCK 51234 / 51235 Allowlisted Control Plane' },
       badge: 'C11 guestd & ptyd · Max 256 KiB',
       desc: {
-        'zh-Hans': '宿主 Swift 客户端与 Guest 内零外部依赖的 C11 守护进程通过 4 字节大端长度头帧通信：51234 端口承载白名单 RPC（含唤醒后 clock.sync 校时），51235 端口承载原生 PTY 与直启 Python 探针通道。',
-        en: 'Host Swift communicates with zero-dependency C11 Guest daemons over 4-byte length-prefixed frames: port 51234 for allowlisted RPC (including wake clock.sync) and port 51235 for native PTY & direct Python execution.'
+        'zh-Hans': '宿主 Swift 客户端与 Guest 内零外部依赖的 C11 守护进程通过 4 字节大端长度头帧通信：51234 端口承载白名单 RPC（含唤醒后 clock.sync 校时），51235 端口承载原生 PTY 与受管探针通道。',
+        en: 'Host Swift communicates with zero-dependency C11 Guest daemons over 4-byte length-prefixed frames: port 51234 for allowlisted RPC (including wake clock.sync) and port 51235 for native PTY.'
       },
       rules: {
         'zh-Hans': [
           '禁止 system()/popen()，仅通过 fork() + execve() 执行硬编码受管脚本',
           '明确拒绝 host.exec 及任何未列入白名单的 RPC 方法或超限帧（> 256 KiB）',
-          'GuestRPCValidator 校验协议版本、环境 ID 绑定与字符串长度边界'
+          '校验协议版本、环境 ID 绑定与字符串长度边界'
         ],
         en: [
           'Forbids system()/popen(); uses fork()+execve() with hardcoded paths',
           'Explicitly rejects host.exec, non-allowlisted RPC methods, and frames > 256 KiB',
-          'GuestRPCValidator checks version, environmentId binding, and length limits'
+          'Validates protocol version, environmentId binding, and field bounds'
         ]
       }
     },
@@ -250,7 +340,7 @@
         'zh-Hans': [
           'PathGuard 硬拦截 ~/.ssh、~/.aws、~/.claude、~/.docker、~/.1password 与 ~/Library',
           '拦截恶意符号链接路径穿越，支持随时撤销授权与安全重启生效',
-          '本地 IDEA / VS Code 打开成果时强制弹出“不信任项目模式”提醒'
+          '本地 IDEA / VS Code 打开成果时提醒使用“不信任项目模式”审查'
         ],
         en: [
           'PathGuard hard-blocks ~/.ssh, ~/.aws, ~/.claude, ~/.docker, ~/.1password & ~/Library',
@@ -263,32 +353,55 @@
       title: { 'zh-Hans': 'PacketGateway Fail-Closed 用户态网关', en: 'PacketGateway Fail-Closed User-Space Gateway' },
       badge: 'Fake-IP Remote DNS · 6-Dim Risk Guard',
       desc: {
-        'zh-Hans': '通过 VZFileHandleNetworkDeviceAttachment 在 Host 侧统一实施网络策略，支持 Fake-IP 远端 DNS 解析防本地泄漏，并结合 6 维 Claude 风险评分与 7 天跨空间出口守卫保护账号安全。',
-        en: 'Enforces network policy inside trusted Host user space via VZFileHandleNetworkDeviceAttachment, featuring Fake-IP remote DNS to stop local DNS leaks plus 6-dim Claude risk scoring and 7-day cross-space egress guards.'
+        'zh-Hans': '通过 VZFileHandleNetworkDeviceAttachment 在 Host 侧统一实施网络策略，支持多格式代理订阅、Fake-IP 远端 DNS 解析防泄漏，并结合 6 维风险评分与 7 天跨空间出口守卫保护账号安全。',
+        en: 'Enforces network policy inside trusted Host user space via VZFileHandleNetworkDeviceAttachment, with multi-format proxy subscriptions, Fake-IP remote DNS, and 6-dim risk scoring.'
       },
       rules: {
         'zh-Hans': [
-          '支持 Offline / Direct / HTTP CONNECT / SOCKS5（ATYP=0x03 域名远端解析），口令存 Keychain',
+          '支持 Offline / Direct / HTTP CONNECT / SOCKS5（远端域名解析），口令存 Keychain',
           '默认阻断 10.0.0.0/8、172.16.0.0/12、192.168.0.0/16 与宿主回环',
           '代理故障或不可达时立即进入 PolicyBlocked 状态，绝不静默回退直连'
         ],
         en: [
-          'Supports Offline, Direct, HTTP CONNECT & SOCKS5 (ATYP=0x03 remote DNS; Keychain creds)',
+          'Supports Offline, Direct, HTTP CONNECT & SOCKS5 (remote DNS; Keychain creds)',
           'Blocks RFC1918 private subnets & host loopback by default',
           'Transitions to PolicyBlocked on proxy failure — never falls back to direct'
+        ]
+      }
+    },
+    tunnel: {
+      title: { 'zh-Hans': 'VPS Tunnel 零整仓上传远程通道', en: 'VPS Tunnel Zero-Upload Remote Channel' },
+      badge: 'TLS 1.3 · WebSocket · Diff Gate',
+      desc: {
+        'zh-Hans': '连接用户自备的 VPS 服务端，项目权威副本始终留在 Mac 授权目录内，默认不复制完整仓库。所有检索仅回传命中摘要，任何文件补丁与测试命令均须经过哈希校验与逐项审批。',
+        en: 'Connects to your self-hosted VPS while keeping the authoritative project copy on your Mac. Searches return concise excerpts only; writes and test runs require hash checks and explicit approvals.'
+      },
+      rules: {
+        'zh-Hans': [
+          '按目录单独授权，绝不执行隐式 git stash / reset 或全仓打包上传',
+          '写入前重新核对文件路径、内容 SHA-256 与用户 Diff 批准状态',
+          '内置左侧轮次刻度导航、书签预览与远端 Session/Weekly 额度监控'
+        ],
+        en: [
+          'Per-directory grants with zero implicit stash, reset, or full-repo upload',
+          'Re-verifies paths, content SHA-256, and user Diff sign-off before writes',
+          'Built-in turn minimap rail, bookmarks, and Session/Weekly quota view'
         ]
       }
     }
   };
 
   let activeSpaceId = 'web';
-  let activeTabId = 'claude';
+  let activeSandboxTab = 'claude'; // 'claude' | 'chrome' | 'terminal'
+  let activeTunnelTab = 'stream'; // 'stream' | 'diff' | 'quota'
+  let activeTurnId = 't1';
+  let diffApprovalState = 'pending'; // 'pending' | 'approved' | 'rejected'
   let viewMode = 'desktop'; // 'desktop' | 'settings'
   let settingsTab = 'overview'; // 'overview' | 'workspace' | 'network' | 'privacy'
   let activeChannelId = 'view';
 
   /**
-   * 创建一个附带 className 与文本的简洁 DOM 元素。
+   * 创建一个附带 className 与纯文本内容的 DOM 元素。
    * Creates an element with optional className and textContent.
    *
    * Time: O(1) Space: O(1)
@@ -309,11 +422,47 @@
   }
 
   /**
-   * 格式化工作区/网络标签的当前多语言可读文本。
-   * Resolves human-readable Workspace / Network labels for current language.
+   * 为水平方向 Tab 或按钮组添加 ArrowLeft/ArrowRight/Home/End 键盘导航。
+   * Attaches ArrowLeft/ArrowRight/Home/End roving keyboard focus support.
+   *
+   * Time: O(K) per keydown where K is control count. Space: O(1).
+   * @param {HTMLElement} group 按钮组容器
+   * @param {string} selector 子按钮选择器
+   * @returns {void}
+   */
+  function bindHorizontalArrowNav(group, selector) {
+    group.addEventListener('keydown', (e) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!keys.includes(e.key)) {
+        return;
+      }
+      const items = Array.from(group.querySelectorAll(selector));
+      const idx = items.indexOf(document.activeElement);
+      if (idx === -1 || items.length === 0) {
+        return;
+      }
+      e.preventDefault();
+      let nextIdx = idx;
+      if (e.key === 'ArrowRight') {
+        nextIdx = (idx + 1) % items.length;
+      } else if (e.key === 'ArrowLeft') {
+        nextIdx = (idx - 1 + items.length) % items.length;
+      } else if (e.key === 'Home') {
+        nextIdx = 0;
+      } else if (e.key === 'End') {
+        nextIdx = items.length - 1;
+      }
+      items[nextIdx].focus();
+      items[nextIdx].click();
+    });
+  }
+
+  /**
+   * 格式化工作区与网络标签。
+   * Resolves localized labels for Workspace and Network policy.
    *
    * Time: O(1) Space: O(1)
-   * @param {any} space 空间状态对象
+   * @param {any} space 空间对象
    * @param {boolean} isEn 是否英文
    * @returns {{wsLabel: string, netLabel: string}}
    */
@@ -321,10 +470,10 @@
     const wsMap = {
       isolated: isEn ? 'Zero-Mount Isolated' : '零挂载隔离',
       readonly: isEn ? 'Read-Only VirtioFS' : 'VirtioFS 只读',
-      live: isEn ? 'Live (PathGuard)' : '读写挂载 (PathGuard)'
+      live: isEn ? 'Scoped Local Folder' : '受控本地目录'
     };
     const netMap = {
-      proxy: 'HTTP CONNECT',
+      proxy: space.kind === 'tunnel' ? 'TLS 1.3 · WebSocket' : 'HTTP CONNECT',
       direct: isEn ? 'Direct · LAN Blocked' : '直连 · 私网已拦截',
       offline: isEn ? 'Offline (No NIC)' : '完全离线（无网卡）'
     };
@@ -335,10 +484,10 @@
   }
 
   /**
-   * 渲染左侧边栏计算环境列表（与真机 EnvironmentRow 1:1 对齐）。
-   * Renders the left sidebar list matching real AgentSpace EnvironmentRow rows.
+   * 渲染左侧边栏空间列表（无嵌套交互元素，符合 ARIA list/listitem 规范）。
+   * Renders the left sidebar space list using non-nested listitem + button controls.
    *
-   * Time: O(S) where S is number of spaces (3). Space: O(S).
+   * Time: O(S) where S is number of spaces (4). Space: O(S).
    * @param {'zh-Hans' | 'en'} lang 当前语言
    * @returns {void}
    */
@@ -351,98 +500,99 @@
 
     Object.entries(SPACES).forEach(([id, space]) => {
       const selected = id === activeSpaceId;
+      const isTunnel = space.kind === 'tunnel';
+
       const row = el('div', 'space-row');
-      row.setAttribute('role', 'option');
-      row.setAttribute('tabindex', '0');
+      row.setAttribute('role', 'listitem');
       row.setAttribute('data-space-id', id);
       row.setAttribute('data-selected', String(selected));
-      row.setAttribute('aria-selected', String(selected));
 
-      const iconWrap = el('span', 'space-icon');
-      iconWrap.style.color = space.accent;
-      iconWrap.appendChild(makeIcon('monitor'));
+      const selectBtn = el('button', 'space-select-btn');
+      selectBtn.type = 'button';
+      if (selected) {
+        selectBtn.setAttribute('aria-current', 'true');
+      }
+
+      const iconWrap = el('span', `space-icon ${space.iconClass}`);
+      iconWrap.appendChild(makeIcon(isTunnel ? 'tunnel' : 'monitor'));
 
       const meta = el('span', 'space-meta');
-      const nameEl = el('span', 'space-name', space.name[lang]);
+      const nameLine = el('span', 'space-name-line');
+      nameLine.appendChild(el('span', 'space-name', space.name[lang]));
+      if (isTunnel) {
+        nameLine.appendChild(el('span', 'space-kind-badge', 'VPS'));
+      }
+
       const subEl = el('span', 'space-sub');
-      const dot = el('span', space.running ? 'space-dot space-dot--live' : 'space-dot');
+      const dotClass = isTunnel
+        ? 'space-dot space-dot--tunnel'
+        : (space.running ? 'space-dot space-dot--live' : 'space-dot');
+      const dot = el('span', dotClass);
       const statusText = el(
         'span',
         '',
         space.running ? `${space.tier} · ${space.ramLive}` : space.tier
       );
       subEl.append(dot, statusText);
-      meta.append(nameEl, subEl);
+      meta.append(nameLine, subEl);
+      selectBtn.append(iconWrap, meta);
 
-      const actions = el('span', 'space-actions');
-
-      // 启动按钮 / Start button
-      const playBtn = el('button', 'space-act-btn');
-      playBtn.type = 'button';
-      playBtn.setAttribute('aria-label', lang === 'en' ? `Start ${space.name.en}` : `启动 ${space.name['zh-Hans']}`);
-      playBtn.appendChild(makeIcon('play'));
-      playBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        space.running = true;
+      selectBtn.addEventListener('click', () => {
         activeSpaceId = id;
         viewMode = 'desktop';
         renderSimulator();
       });
 
-      // 关机按钮 / Shutdown button
-      const stopBtn = el('button', 'space-act-btn');
-      stopBtn.type = 'button';
-      stopBtn.setAttribute('aria-label', lang === 'en' ? `Stop ${space.name.en}` : `关闭 ${space.name['zh-Hans']}`);
-      stopBtn.appendChild(makeIcon('power'));
-      stopBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        space.running = false;
-        activeSpaceId = id;
-        viewMode = 'desktop';
-        renderSimulator();
-      });
-
-      // 健康指示 / Health monitor indicator
-      const pulseBtn = el('button', space.running ? 'space-act-btn space-act-btn--live' : 'space-act-btn');
-      pulseBtn.type = 'button';
-      pulseBtn.setAttribute('aria-label', lang === 'en' ? 'Inspect space health' : '查看健康状态');
-      pulseBtn.appendChild(makeIcon('pulse'));
-      pulseBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        activeSpaceId = id;
-        viewMode = 'settings';
-        settingsTab = 'privacy';
-        renderSimulator();
-      });
-
-      actions.append(playBtn, stopBtn, pulseBtn);
-      row.append(iconWrap, meta, actions);
-
-      row.addEventListener('click', () => {
-        activeSpaceId = id;
-        viewMode = 'desktop';
-        renderSimulator();
-      });
-      row.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
+      const actions = el('div', 'space-actions');
+      if (!isTunnel) {
+        const playBtn = el('button', 'space-act-btn');
+        playBtn.type = 'button';
+        playBtn.setAttribute('aria-label', lang === 'en' ? `Start ${space.name.en}` : `启动 ${space.name['zh-Hans']}`);
+        playBtn.appendChild(makeIcon('play'));
+        playBtn.addEventListener('click', () => {
+          space.running = true;
           activeSpaceId = id;
           viewMode = 'desktop';
           renderSimulator();
-        }
-      });
+        });
 
+        const stopBtn = el('button', 'space-act-btn');
+        stopBtn.type = 'button';
+        stopBtn.setAttribute('aria-label', lang === 'en' ? `Stop ${space.name.en}` : `关闭 ${space.name['zh-Hans']}`);
+        stopBtn.appendChild(makeIcon('power'));
+        stopBtn.addEventListener('click', () => {
+          space.running = false;
+          activeSpaceId = id;
+          viewMode = 'desktop';
+          renderSimulator();
+        });
+
+        const pulseBtn = el('button', space.running ? 'space-act-btn space-act-btn--live' : 'space-act-btn');
+        pulseBtn.type = 'button';
+        pulseBtn.setAttribute('aria-label', lang === 'en' ? `Health status for ${space.name.en}` : `查看 ${space.name['zh-Hans']} 健康状态`);
+        pulseBtn.appendChild(makeIcon('pulse'));
+        pulseBtn.addEventListener('click', () => {
+          activeSpaceId = id;
+          viewMode = 'settings';
+          settingsTab = 'privacy';
+          renderSimulator();
+        });
+
+        actions.append(playBtn, stopBtn, pulseBtn);
+      }
+
+      row.append(selectBtn, actions);
       listEl.appendChild(row);
     });
   }
 
   /**
-   * 渲染顶部细节栏（支持桌面工作态工具栏与空间设置工具栏）。
-   * Renders the authentic macOS detail toolbar for either desktop or settings view.
+   * 渲染顶部工具栏（自动适配 Sandbox、VPS Tunnel 与 Space Settings 三种模式）。
+   * Renders the detail toolbar for Sandbox, VPS Tunnel, or Space Settings view.
    *
    * Time: O(1) Space: O(1)
    * @param {any} space 当前空间
-   * @param {'zh-Hans' | 'en'} lang 语言
+   * @param {'zh-Hans' | 'en'} lang 当前语言
    * @returns {void}
    */
   function renderToolbar(space, lang) {
@@ -460,6 +610,7 @@
       const center = el('div', 'mac-toolbar-center');
       const switcher = el('div', 'mac-app-switcher');
       switcher.setAttribute('role', 'tablist');
+      switcher.setAttribute('aria-label', isEn ? 'Settings sections' : '设置分类');
 
       const settingTabs = [
         { id: 'overview', label: isEn ? 'Overview' : '概览' },
@@ -478,9 +629,10 @@
         });
         switcher.appendChild(btn);
       });
+      bindHorizontalArrowNav(switcher, '[role="tab"]');
       center.appendChild(switcher);
 
-      const backBtn = el('button', 'mac-back-btn', isEn ? '‹ Back to Desktop' : '‹ 返回桌面');
+      const backBtn = el('button', 'mac-back-btn', isEn ? '‹ Back to Space' : '‹ 返回桌面');
       backBtn.type = 'button';
       backBtn.addEventListener('click', () => {
         viewMode = 'desktop';
@@ -491,7 +643,58 @@
       return;
     }
 
-    // 桌面视图工具栏 / Desktop view toolbar
+    // VPS Tunnel 专用工具栏 / Dedicated VPS Tunnel toolbar
+    if (space.kind === 'tunnel') {
+      const leading = el('div', 'mac-toolbar-leading');
+      leading.append(
+        el('span', 'space-dot space-dot--tunnel'),
+        el('span', 'mac-toolbar-title', space.name[lang])
+      );
+
+      const center = el('div', 'mac-toolbar-center');
+      const switcher = el('div', 'mac-app-switcher');
+      switcher.setAttribute('role', 'tablist');
+      switcher.setAttribute('aria-label', isEn ? 'Tunnel views' : 'Tunnel 视图');
+
+      const tunnelTabs = [
+        { id: 'stream', icon: 'chat', label: isEn ? 'Session' : '会话流' },
+        { id: 'diff', icon: 'diff', label: isEn ? 'Diff Gate' : 'Diff 审批' },
+        { id: 'quota', icon: 'gauge', label: isEn ? 'Quota' : '远端额度' }
+      ];
+      tunnelTabs.forEach((t) => {
+        const btn = el('button', 'sim-tab sim-tab--tunnel');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(t.id === activeTunnelTab));
+        btn.append(makeIcon(t.icon), el('span', '', t.label));
+        btn.addEventListener('click', () => {
+          activeTunnelTab = t.id;
+          renderSimulator();
+        });
+        switcher.appendChild(btn);
+      });
+      bindHorizontalArrowNav(switcher, '[role="tab"]');
+
+      const statusPill = el('span', 'mac-clock-pill mac-clock-pill--tunnel');
+      statusPill.append(makeIcon('lock'), el('span', '', isEn ? 'TLS · Zero-Upload' : 'TLS · 零整仓上传'));
+      center.append(switcher, statusPill);
+
+      const actions = el('div', 'mac-toolbar-actions');
+      const gearBtn = el('button', 'mac-tool-btn');
+      gearBtn.type = 'button';
+      gearBtn.setAttribute('aria-label', isEn ? 'Space settings' : '空间设置');
+      gearBtn.appendChild(makeIcon('settings'));
+      gearBtn.addEventListener('click', () => {
+        viewMode = 'settings';
+        settingsTab = 'privacy';
+        renderSimulator();
+      });
+      actions.appendChild(gearBtn);
+      bar.append(leading, center, actions);
+      return;
+    }
+
+    // 本地 Sandbox 工具栏 / Local Sandbox toolbar
     const leading = el('div', 'mac-toolbar-leading');
     leading.append(
       el('span', space.running ? 'space-dot space-dot--live' : 'space-dot'),
@@ -501,6 +704,7 @@
     const center = el('div', 'mac-toolbar-center');
     const switcher = el('div', 'mac-app-switcher');
     switcher.setAttribute('role', 'tablist');
+    switcher.setAttribute('aria-label', isEn ? 'Guest applications' : '空间应用');
     switcher.setAttribute('data-stopped', String(!space.running));
 
     const tabs = [
@@ -512,10 +716,10 @@
       const btn = el('button', 'sim-tab');
       btn.type = 'button';
       btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', String(space.running && t.id === activeTabId));
+      btn.setAttribute('aria-selected', String(space.running && t.id === activeSandboxTab));
       btn.append(makeIcon(t.icon), el('span', '', t.label));
       btn.addEventListener('click', () => {
-        activeTabId = t.id;
+        activeSandboxTab = t.id;
         if (!space.running) {
           space.running = true;
         }
@@ -523,24 +727,23 @@
       });
       switcher.appendChild(btn);
     });
+    bindHorizontalArrowNav(switcher, '[role="tab"]');
 
     const clockPill = el('span', 'mac-clock-pill');
     clockPill.append(makeIcon('clock'), el('span', '', space.clock));
     center.append(switcher, clockPill);
 
-    // 右侧交互硬件与权限微控件 / Trailing interactive hardware & session micro-controls
     const actions = el('div', 'mac-toolbar-actions');
     const toggles = [
-      { key: 'mic', icon: 'mic', title: isEn ? 'Microphone' : '麦克风' },
-      { key: 'camera', icon: 'cam', title: isEn ? 'Camera' : '摄像头' },
-      { key: 'downloads', icon: 'downloads', title: isEn ? 'Downloads sync' : '下载同步' },
-      { key: 'clipboard', icon: 'clipboard', title: isEn ? 'Clipboard sync' : '剪贴板' }
+      { key: 'mic', icon: 'mic', label: isEn ? 'Microphone' : '麦克风' },
+      { key: 'camera', icon: 'cam', label: isEn ? 'Camera' : '摄像头' },
+      { key: 'downloads', icon: 'downloads', label: isEn ? 'Downloads sync' : '下载同步' },
+      { key: 'clipboard', icon: 'clipboard', label: isEn ? 'Clipboard sync' : '剪贴板' }
     ];
     toggles.forEach((item) => {
       const btn = el('button', 'mac-tool-btn');
       btn.type = 'button';
-      btn.title = item.title;
-      btn.setAttribute('aria-label', item.title);
+      btn.setAttribute('aria-label', item.label);
       btn.setAttribute('aria-pressed', String(Boolean(space[item.key])));
       btn.appendChild(makeIcon(item.icon));
       btn.addEventListener('click', () => {
@@ -552,8 +755,7 @@
 
     const imeBtn = el('button', 'mac-tool-btn mac-tool-btn--ime', space.ime === 'zh' ? '中' : 'EN');
     imeBtn.type = 'button';
-    imeBtn.title = isEn ? 'Input Method (fcitx5)' : '输入法切换 (fcitx5)';
-    imeBtn.setAttribute('aria-label', imeBtn.title);
+    imeBtn.setAttribute('aria-label', isEn ? 'Input Method (fcitx5)' : '输入法切换 (fcitx5)');
     imeBtn.setAttribute('aria-pressed', String(space.ime === 'zh'));
     imeBtn.addEventListener('click', () => {
       space.ime = space.ime === 'zh' ? 'en' : 'zh';
@@ -562,8 +764,7 @@
 
     const cmdBtn = el('button', 'mac-tool-btn', '⌘');
     cmdBtn.type = 'button';
-    cmdBtn.title = isEn ? 'macOS shortcut remap' : 'Mac 快捷键映射';
-    cmdBtn.setAttribute('aria-label', cmdBtn.title);
+    cmdBtn.setAttribute('aria-label', isEn ? 'macOS shortcut remap' : 'Mac 快捷键映射');
     cmdBtn.setAttribute('aria-pressed', String(space.shortcut));
     cmdBtn.addEventListener('click', () => {
       space.shortcut = !space.shortcut;
@@ -572,8 +773,7 @@
 
     const gearBtn = el('button', 'mac-tool-btn');
     gearBtn.type = 'button';
-    gearBtn.title = isEn ? 'Space settings' : '空间设置';
-    gearBtn.setAttribute('aria-label', gearBtn.title);
+    gearBtn.setAttribute('aria-label', isEn ? 'Space settings' : '空间设置');
     gearBtn.appendChild(makeIcon('settings'));
     gearBtn.addEventListener('click', () => {
       viewMode = 'settings';
@@ -586,8 +786,8 @@
   }
 
   /**
-   * 渲染「已停止」阶段卡（1:1 复刻截图内的中性黑曜石卡片与启动按钮）。
-   * Renders the authentic Stopped Stage Card with 2x2 pre-flight tiles and neutral-graphite CTA.
+   * 渲染「已停止」阶段卡。
+   * Renders the Stopped Stage Card with 2x2 pre-flight tiles.
    *
    * Time: O(1) Space: O(1)
    * @param {HTMLElement} viewport 视口容器
@@ -602,8 +802,7 @@
     const stage = el('div', 'stage-stopped');
     const card = el('div', 'stage-card');
 
-    const emblem = el('div', 'stage-emblem');
-    emblem.style.color = space.accent;
+    const emblem = el('div', `stage-emblem ${space.iconClass}`);
     emblem.appendChild(makeIcon('monitor'));
 
     const pill = el('span', 'stage-pill', isEn ? 'Stopped' : '已停止');
@@ -674,8 +873,8 @@
   }
 
   /**
-   * 渲染 Debian 虚拟机内真实运行的 Claude Desktop (Code) 图形界面。
-   * Renders the authentic Claude Desktop GUI running inside the isolated Debian VM.
+   * 渲染 Debian 虚拟机内 Claude Desktop (Code) 界面。
+   * Renders the Claude Desktop GUI inside the isolated Debian VM.
    *
    * Time: O(1) Space: O(1)
    * @param {HTMLElement} viewport 视口容器
@@ -719,12 +918,11 @@
 
     const composer = el('div', 'claude-composer');
     composer.appendChild(
-      el('div', 'claude-composer-placeholder', isEn ? 'How can I help you today?' : 'How can I help you today?')
+      el('div', 'claude-composer-placeholder', isEn ? 'How can I help you today?' : '今天想让 Claude 在隔离环境中做什么？')
     );
     const compRow = el('div', 'claude-composer-row');
-    const compTools = el('span', 'claude-composer-tools');
+    const compTools = el('span', space.mic ? 'claude-composer-tools claude-composer-tools--active' : 'claude-composer-tools');
     if (space.mic) {
-      compTools.style.color = '#F39675';
       compTools.append(makeIcon('mic'), el('span', '', isEn ? 'Mic Shared' : '麦克风已开启'), makeIcon('wave'));
     } else {
       compTools.append(makeIcon('mic'), makeIcon('wave'));
@@ -742,19 +940,19 @@
     const artifacts = el('div', 'claude-artifacts');
     const artHead = el('div', 'claude-artifacts-head');
     artHead.append(
-      el('span', '', isEn ? 'Recent artifacts' : 'Recent artifacts'),
-      el('span', '', isEn ? 'View all' : 'View all')
+      el('span', '', isEn ? 'Recent artifacts' : '最近产物'),
+      el('span', '', isEn ? 'View all' : '查看全部')
     );
     const cards = el('div', 'claude-cards');
     const cardData = isEn
       ? [
           ['PathGuard Test Report', '~/.ssh & ~/.aws blocked'],
-          ['PacketGateway Egress Log', `${labels.netLabel}`],
+          ['PacketGateway Egress Log', labels.netLabel],
           ['Unit Suite · 42 passed', '0 host paths touched']
         ]
       : [
           ['PathGuard 隔离测试', '已硬拦截 ~/.ssh 与钥匙串'],
-          ['PacketGateway 出口守卫', `${labels.netLabel}`],
+          ['PacketGateway 出口守卫', labels.netLabel],
           ['单元测试 42/42 通过', '宿主机文件零变更']
         ];
     cardData.forEach(([titleText, metaText]) => {
@@ -773,8 +971,8 @@
   }
 
   /**
-   * 渲染 Debian 虚拟机内真实运行的 Google Chrome ARM64 会话。
-   * Renders the authentic Chrome ARM64 window running inside Guest.
+   * 渲染 Chrome ARM64 视图。
+   * Renders the Chrome ARM64 window inside Guest.
    *
    * Time: O(1) Space: O(1)
    * @param {HTMLElement} viewport 视口容器
@@ -788,11 +986,9 @@
     const wrap = el('div', 'guest-chrome');
 
     const tabstrip = el('div', 'chrome-tabstrip');
-    tabstrip.append(
-      el('div', 'chrome-tab', 'AgentSpace Dev App · localhost:3000'),
-      el('div', 'guest-x11-bar')
-    );
-    tabstrip.lastChild.append(el('span', '', '—'), el('span', '', '□'), el('span', '', '×'));
+    const x11Bar = el('div', 'guest-x11-bar');
+    x11Bar.append(el('span', '', '—'), el('span', '', '□'), el('span', '', '×'));
+    tabstrip.append(el('div', 'chrome-tab', 'AgentSpace Dev App · localhost:3000'), x11Bar);
 
     const omnibox = el('div', 'chrome-omnibox-bar');
     omnibox.append(
@@ -818,8 +1014,8 @@
     c2.append(
       el('strong', '', isEn ? 'Cross-Boundary Isolation Telemetry' : '跨边界外设与下载状态'),
       el('p', 'stage-sub', isEn
-        ? `Downloads: ${space.downloads ? 'Synced to ~/Downloads/AgentSpace' : 'Guest-only'} · Clipboard: ${space.clipboard ? 'Authorized' : 'Isolated'}`
-        : `下载目录：${space.downloads ? '安全同步至授权文件夹' : '仅保留在 Guest 磁盘'} · 剪贴板：${space.clipboard ? '当前会话已开启' : '默认隔离'}`)
+        ? `Downloads: ${space.downloads ? 'Synced to ~/Downloads/AgentSpace' : 'Guest-only'} · Clipboard: ${space.clipboard ? 'Sanitized sync ON' : 'Isolated'}`
+        : `下载目录：${space.downloads ? '安全同步至授权文件夹' : '仅保留在 Guest 磁盘'} · 剪贴板：${space.clipboard ? '图片净化同步已开启' : '默认隔离'}`)
     );
 
     page.append(c1, c2);
@@ -829,7 +1025,7 @@
 
   /**
    * 渲染 SwiftTerm 原生终端视图。
-   * Renders the native macOS SwiftTerm attached to Guest shell.
+   * Renders the native SwiftTerm shell view.
    *
    * Time: O(1) Space: O(1)
    * @param {HTMLElement} viewport 视口容器
@@ -852,7 +1048,7 @@
     const lines = isEn
       ? [
           ['claude@vm:~$', 'id && df -h /', 'guest-cmd'],
-          ['out', 'uid=1000(claude) gid=1000(claude) groups=1000(claude) · Ed25519 Manifest Verified', 'guest-muted'],
+          ['out', 'uid=1000(claude) gid=1000(claude) · Ed25519 Manifest Verified', 'guest-muted'],
           ['claude@vm:~$', 'ls -la ~/.ssh ~/.aws ~/.1password 2>&1', 'guest-cmd'],
           ['out', 'ls: cannot access: No such file or directory (Host Keychain & SSH isolated)', 'guest-ok'],
           ['claude@vm:~$', 'curl -I --connect-timeout 2 http://192.168.1.1', 'guest-cmd'],
@@ -862,7 +1058,7 @@
         ]
       : [
           ['claude@vm:~$', 'id && df -h /', 'guest-cmd'],
-          ['out', 'uid=1000(claude) gid=1000(claude) groups=1000(claude) · Ed25519 镜像校验通过', 'guest-muted'],
+          ['out', 'uid=1000(claude) gid=1000(claude) · Ed25519 镜像校验通过', 'guest-muted'],
           ['claude@vm:~$', 'ls -la ~/.ssh ~/.aws ~/.1password 2>&1', 'guest-cmd'],
           ['out', '无法访问：宿主 ~/.ssh、钥匙串与个人目录未注入虚拟机', 'guest-ok'],
           ['claude@vm:~$', 'curl -I --connect-timeout 2 http://192.168.1.1', 'guest-cmd'],
@@ -880,7 +1076,164 @@
   }
 
   /**
-   * 渲染「空间设置 / 健康与隐私」配置面板（与真机 Space Settings 对齐）。
+   * 渲染 VPS Tunnel 远程工作台视图（含左侧轮次刻度导航、Diff 审批与远端额度统计）。
+   * Renders the VPS Tunnel workbench with turn minimap rail, interactive Diff gate, and quota view.
+   *
+   * Time: O(T) where T is number of mock turns (3). Space: O(1).
+   * @param {HTMLElement} viewport 视口容器
+   * @param {any} _space 当前空间
+   * @param {'zh-Hans' | 'en'} lang 语言
+   * @returns {void}
+   */
+  function renderTunnelView(viewport, _space, lang) {
+    const isEn = lang === 'en';
+    const wrap = el('div', 'guest-tunnel');
+
+    // 左侧对话轮次刻度导航条 / Left turn minimap rail
+    const rail = el('div', 'tunnel-minimap');
+    rail.setAttribute('role', 'group');
+    rail.setAttribute('aria-label', isEn ? 'Conversation turn navigator' : '对话轮次刻度导航');
+    TUNNEL_TURNS.forEach((turn, idx) => {
+      const tick = el('button', 'minimap-tick');
+      tick.type = 'button';
+      tick.setAttribute('aria-label', isEn ? `Jump to turn ${idx + 1}` : `跳转至第 ${idx + 1} 轮对话`);
+      tick.setAttribute('aria-pressed', String(activeTunnelTab === 'stream' && activeTurnId === turn.id));
+      tick.appendChild(el('i'));
+      tick.addEventListener('click', () => {
+        activeTunnelTab = 'stream';
+        activeTurnId = turn.id;
+        renderSimulator();
+      });
+      rail.appendChild(tick);
+    });
+
+    const main = el('div', 'tunnel-main');
+
+    const banner = el('div', 'tunnel-banner');
+    banner.append(
+      el('span', 'tunnel-banner-path', '~/code/membership-service'),
+      el('span', '', isEn ? 'Authoritative copy stays on Mac · 0 MB full-repo upload' : '项目权威副本留在 Mac · 未上传完整仓库')
+    );
+    main.appendChild(banner);
+
+    if (activeTunnelTab === 'diff') {
+      const diffCard = el('div', 'tunnel-diff-card');
+      const diffHead = el('div', 'tunnel-diff-head');
+      const statusMap = {
+        pending: { cls: 'tunnel-diff-status', text: isEn ? 'Pending Approval' : '等待审批' },
+        approved: { cls: 'tunnel-diff-status tunnel-diff-status--approved', text: isEn ? 'Approved · Ready to write' : '已批准 · 可安全落盘' },
+        rejected: { cls: 'tunnel-diff-status tunnel-diff-status--rejected', text: isEn ? 'Rejected · Disk unchanged' : '已拒绝 · 磁盘未修改' }
+      };
+      const st = statusMap[diffApprovalState] || statusMap.pending;
+      diffHead.append(
+        el('span', '', 'src/main/java/service/PurchaseService.java'),
+        el('span', st.cls, st.text)
+      );
+
+      const body = el('div', 'tunnel-diff-body');
+      [
+        ['', '  public Order purchaseMembership(String userId, String planId) {'],
+        ['diff-line--del', '-     return orderRepository.save(Order.create(userId, planId));'],
+        ['diff-line--add', '+     if (orderRepository.existsActiveByUserIdAndPlanId(userId, planId)) {'],
+        ['diff-line--add', '+         throw new DuplicateMembershipException(userId, planId);'],
+        ['diff-line--add', '+     }'],
+        ['diff-line--add', '+     return orderRepository.save(Order.create(userId, planId));'],
+        ['', '  }']
+      ].forEach(([cls, text]) => {
+        body.appendChild(el('div', cls ? `diff-line ${cls}` : 'diff-line', text));
+      });
+
+      const foot = el('div', 'tunnel-diff-actions');
+      foot.appendChild(el('span', 'tunnel-diff-note', isEn ? 'SHA-256 baseline verified · local IDE edits preserved' : 'SHA-256 基线一致 · 保留你已有的本地改动'));
+
+      const btns = el('div', 'tunnel-btn-group');
+      const rejectBtn = el('button', 'tunnel-action-btn', isEn ? 'Reject' : '拒绝');
+      rejectBtn.type = 'button';
+      rejectBtn.addEventListener('click', () => {
+        diffApprovalState = 'rejected';
+        renderSimulator();
+      });
+
+      const approveBtn = el('button', 'tunnel-action-btn tunnel-action-btn--approve', isEn ? 'Approve Write' : '批准写入');
+      approveBtn.type = 'button';
+      approveBtn.addEventListener('click', () => {
+        diffApprovalState = 'approved';
+        renderSimulator();
+      });
+
+      btns.append(rejectBtn, approveBtn);
+      foot.appendChild(btns);
+      diffCard.append(diffHead, body, foot);
+      main.appendChild(diffCard);
+    } else if (activeTunnelTab === 'quota') {
+      const qGrid = el('div', 'tunnel-quota-grid');
+      const items = isEn
+        ? [
+            { label: '5-Hour Session Window', val: '28%', w: '28%', coral: false, sub: 'Resets in 2h 14m' },
+            { label: 'Weekly Allowance', val: '61%', w: '61%', coral: true, sub: 'Self-hosted VPS · Opus 4.6' },
+            { label: 'Tunnel Round-Trip Latency', val: '42 ms', w: '24%', coral: false, sub: 'TLS 1.3 · Direct persistent stream' },
+            { label: 'Repo Bytes Uploaded', val: '0 MB', w: '2%', coral: false, sub: 'Excerpt-only scoped searches' }
+          ]
+        : [
+            { label: '5 小时会话窗口额度', val: '28%', w: '28%', coral: false, sub: '2 小时 14 分后重置' },
+            { label: '本周远端累计额度', val: '61%', w: '61%', coral: true, sub: '自有 VPS · Opus 4.6' },
+            { label: 'Tunnel 往返延迟', val: '42 ms', w: '24%', coral: false, sub: 'TLS 1.3 长连接流式传输' },
+            { label: '整仓上传体积', val: '0 MB', w: '2%', coral: false, sub: '仅回传命中摘要与必要代码段' }
+          ];
+      items.forEach((item) => {
+        const card = el('div', 'tunnel-quota-card');
+        card.append(
+          el('span', 'tunnel-quota-label', item.label),
+          el('strong', 'tunnel-quota-val', item.val)
+        );
+        const bar = el('div', item.coral ? 'tunnel-bar tunnel-bar--coral' : 'tunnel-bar');
+        const fill = document.createElement('i');
+        fill.style.setProperty('--w', item.w);
+        bar.appendChild(fill);
+        card.append(bar, el('span', 'tunnel-quota-label', item.sub));
+        qGrid.appendChild(card);
+      });
+      main.appendChild(qGrid);
+    } else {
+      const stream = el('div', 'tunnel-stream');
+      const selectedTurn = TUNNEL_TURNS.find((t) => t.id === activeTurnId) || TUNNEL_TURNS[0];
+      const card = el('div', 'tunnel-turn-card');
+      const head = el('div', 'tunnel-turn-head');
+      head.append(
+        el('span', 'tunnel-turn-tag', selectedTurn.tag),
+        el('span', '', isEn ? 'Use left rail ticks to switch turns' : '点击左侧刻度条切换对话轮次')
+      );
+      card.append(
+        head,
+        el('p', '', selectedTurn.prompt[lang]),
+        el('span', 'tunnel-tool-chip', selectedTurn.tool),
+        el('p', 'stage-sub', selectedTurn.reply[lang])
+      );
+      stream.appendChild(card);
+
+      const quickBtn = el('button', 'tunnel-action-btn tunnel-action-btn--approve', isEn ? 'Review Staged Diff →' : '查看待审批 Diff →');
+      quickBtn.type = 'button';
+      quickBtn.addEventListener('click', () => {
+        activeTunnelTab = 'diff';
+        renderSimulator();
+      });
+      stream.appendChild(quickBtn);
+      main.appendChild(stream);
+    }
+
+    const footer = el('div', 'tunnel-footer-strip');
+    footer.append(
+      el('span', '', isEn ? 'Engine: Self-Hosted VPS · Zero implicit stash/reset' : '执行端：自有 VPS · 禁用隐式 stash/reset'),
+      el('span', '', isEn ? 'Diff Gate: Enforced' : 'Diff 审批闸门：已启用')
+    );
+    main.appendChild(footer);
+
+    wrap.append(rail, main);
+    viewport.appendChild(wrap);
+  }
+
+  /**
+   * 渲染「空间设置 / 健康与隐私」配置面板。
    * Renders the interactive Space Settings & Health/Privacy panel.
    *
    * Time: O(1) Space: O(1)
@@ -946,7 +1299,6 @@
       panel.appendChild(netCard);
     }
 
-    // 健康与隐私 6 维矩阵在「概览」和「健康与隐私」下展示 / Health & Privacy 6-card matrix
     if (settingsTab === 'overview' || settingsTab === 'privacy') {
       const grid = el('div', 'guest-privacy-grid');
       const checks = isEn
@@ -964,7 +1316,7 @@
             ['6 维风险评估', '低风险 (8/100) · 7 天跨空间出口守卫'],
             ['AF_VSOCK 51234/51235', '帧上限 256 KiB · 严格拒绝 host.exec'],
             ['镜像签名校验', 'Ed25519 清单与 SHA-256 核验通过'],
-            ['外设与剪贴板', `麦克风 ${space.mic ? '开' : '关'} · 摄像头 ${space.camera ? '开' : '关'} · 剪贴板 ${space.clipboard ? '同步' : '隔离'}`]
+            ['外设与剪贴板', `麦克风 ${space.mic ? '开' : '关'} · 摄像头 ${space.camera ? '开' : '关'} · 剪贴板 ${space.clipboard ? '净化同步' : '隔离'}`]
           ];
       checks.forEach(([titleText, detailText]) => {
         const item = el('div', 'guest-check-item');
@@ -1005,14 +1357,19 @@
       return;
     }
 
+    if (space.kind === 'tunnel') {
+      renderTunnelView(viewport, space, lang);
+      return;
+    }
+
     if (!space.running) {
       renderStoppedStage(viewport, space, lang);
       return;
     }
 
-    if (activeTabId === 'chrome') {
+    if (activeSandboxTab === 'chrome') {
       renderChromeView(viewport, space, lang);
-    } else if (activeTabId === 'terminal') {
+    } else if (activeSandboxTab === 'terminal') {
       renderTerminalView(viewport, space, lang);
     } else {
       renderClaudeDesktop(viewport, space, lang);
@@ -1020,8 +1377,8 @@
   }
 
   /**
-   * 渲染隔离架构通道的详情检查器面板。
-   * Renders the detail inspector for the selected Host-Guest boundary channel.
+   * 渲染 5 通道隔离架构详情检查器面板。
+   * Renders the detail inspector for the selected Host-Guest/VPS boundary channel.
    *
    * Time: O(R) where R is rule count (3). Space: O(1).
    * @returns {void}
@@ -1055,7 +1412,6 @@
     });
   }
 
-  // 绑定侧栏底部设置按钮 / Bind sidebar footer settings button
   const footerGearBtn = document.getElementById('sim-open-settings-footer');
   if (footerGearBtn) {
     footerGearBtn.addEventListener('click', () => {
@@ -1065,16 +1421,19 @@
     });
   }
 
-  // 绑定隔离架构通道按钮 / Bind architecture channel buttons
-  document.querySelectorAll('[data-arch-channel]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-arch-channel');
-      if (id && CHANNELS[id]) {
-        activeChannelId = id;
-        renderArchInspector();
-      }
+  const archGroup = document.querySelector('.arch-channels');
+  if (archGroup) {
+    bindHorizontalArrowNav(archGroup, '[data-arch-channel]');
+    archGroup.querySelectorAll('[data-arch-channel]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-arch-channel');
+        if (id && CHANNELS[id]) {
+          activeChannelId = id;
+          renderArchInspector();
+        }
+      });
     });
-  });
+  }
 
   window.addEventListener('agentspace:langchange', () => {
     renderSimulator();
