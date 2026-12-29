@@ -43,7 +43,7 @@
       "name": "AgentSpace",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS 15.0 or later (Apple Silicon)",
-      "softwareVersion": "4.0.1",
+      "softwareVersion": "1.0.0",
       "url": "https://qian-lou.github.io/agentspace-site/",
       "description": "A native Apple Silicon macOS workspace providing hardware-isolated Debian 13 ARM64 virtual machines (Sandbox) and zero-upload VPS Tunnel orchestration for Claude Code and Chrome.",
       "offers": {
@@ -69,7 +69,7 @@
       <a class="brand-link" href="#top" aria-label="AgentSpace">
         <img class="brand-mark" src="assets/logo.png" alt="" width="22" height="22" fetchpriority="high" decoding="async">
         <span>AgentSpace</span>
-        <span class="brand-version">4.0.1</span>
+        <span class="brand-version" data-release-version>1.0.0</span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
@@ -109,7 +109,7 @@
 
       <div class="container hero-inner">
         <a class="announce" href="#features">
-          <span class="announce-tag">v4.0.1</span>
+          <span class="announce-tag" data-release-tag>v1.0.0</span>
           <span data-i18n="hero.announce">Sandbox 本地隔离 + VPS Tunnel 远程调度 · 当前免费使用</span>
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
         </a>
@@ -651,7 +651,7 @@
   <dialog id="download-dialog" class="site-dialog" closedby="any" aria-labelledby="download-dialog-title">
     <div class="dialog-head">
       <div>
-        <span class="dialog-kicker" data-i18n="dlg.dl_badge">v4.0.1 · Apple Silicon</span>
+        <span id="dl-version-badge" class="dialog-kicker" data-i18n="dlg.dl_badge">v1.0.0 · Apple Silicon</span>
         <h1 id="download-dialog-title" class="dialog-title" data-i18n="dlg.dl_title">获取 AgentSpace for macOS</h1>
       </div>
       <form method="dialog">
@@ -661,7 +661,25 @@
       </form>
     </div>
     <div class="dialog-body">
-      <p data-i18n="dlg.dl_intro">AgentSpace 当前处于发布前验收与内测分发阶段。独立公共官网与私有研发仓库严格隔离，正式签名版 DMG 将在完成 SEC-01 ~ SEC-12 全项实机安全验证后开放公开下载。</p>
+      <p data-i18n="dlg.dl_intro">AgentSpace v1.0.0 现已开放下载。本官网与私有研发仓库严格隔离，仅分发编译后的 macOS 二进制安装包，客户端源码不公开。</p>
+      <div class="dl-release-card">
+        <div class="dl-release-actions">
+          <a id="dl-dmg-link" class="btn btn-primary" href="https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/AgentSpace-1.0.0-arm64.dmg" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.75 7.25 8 10.5l3.25-3.25M2.5 13h11"/></svg>
+            <span data-i18n="dlg.dl_dmg_btn">下载 DMG 安装包 (Apple Silicon)</span>
+          </a>
+        </div>
+        <div class="dl-release-links">
+          <a id="dl-zip-link" href="https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/AgentSpace-1.0.0-arm64.zip" rel="noopener noreferrer" data-i18n="dlg.dl_zip_btn">下载 ZIP 归档</a>
+          <span aria-hidden="true">·</span>
+          <a id="dl-releases-link" href="https://github.com/qian-lou/agentspace-site/releases" target="_blank" rel="noopener noreferrer" data-i18n="dlg.dl_all_releases">全部版本与校验和</a>
+        </div>
+        <p id="dl-release-meta" class="dl-release-meta" data-i18n="dlg.dl_meta_default">v1.0.0 · Build 100 · macOS 15.0+ · arm64</p>
+        <div id="dl-release-notes-wrap" class="dl-release-notes" hidden>
+          <strong data-i18n="dlg.dl_notes_title">本版更新说明</strong>
+          <p id="dl-release-notes"></p>
+        </div>
+      </div>
       <div>
         <strong data-i18n="dlg.dl_req_title">系统与硬件要求</strong>
         <ul class="list-check list-check--compact">
@@ -678,8 +696,8 @@
             <span data-i18n="dlg.copy_cmd">复制命令</span>
           </button>
         </div>
-        <pre class="code-block" role="region" aria-labelledby="verify-cmd-title" tabindex="0"><code id="verify-cmd-code">spctl -a -t open --context context:primary-signature -v AgentSpace-4.0.1-arm64.dmg
-shasum -a 256 AgentSpace-4.0.1-arm64.dmg</code></pre>
+        <pre class="code-block" role="region" aria-labelledby="verify-cmd-title" tabindex="0"><code id="verify-cmd-code">spctl -a -t open --context context:primary-signature -v AgentSpace-1.0.0-arm64.dmg
+shasum -a 256 AgentSpace-1.0.0-arm64.dmg</code></pre>
         <span id="copy-status" class="sr-only" aria-live="polite"></span>
       </div>
     </div>

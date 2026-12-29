@@ -27,11 +27,29 @@ jobs:
       - name: Checkout isolated site repo
         uses: actions/checkout@v4
 
+      - name: Security leak-guard & manifest check
+        run: |
+          set -euo pipefail
+          FORBIDDEN="$(find . -maxdepth 4 -not -path './.git/*' \( \
+            -name '*.swift' -o -name '*.plist' -o -name '*.pem' -o -name '*.key' -o \
+            -name '*.img' -o -name '*.qcow2' -o -name '*.deb' -o -name '*.c' -o \
+            -name '*.h' -o -name '.firebaserc' -o -name 'wrangler.toml' \
+          \))"
+          if [ -n "$FORBIDDEN" ]; then
+            echo "ERROR: Forbidden private file(s) detected in public site repo:" >&2
+            echo "$FORBIDDEN" >&2
+            exit 1
+          fi
+          if [ -f releases/latest.json ]; then
+            python3 -c 'import json; d = json.load(open("releases/latest.json")); assert d["schemaVersion"] == 1 and d["version"] and int(d["build"]) > 0 and d["downloadURL"].startswith("https://"), "Invalid manifest"'
+          fi
+
       - name: Assemble clean public _site bundle
         run: |
           mkdir -p _site/scripts
           cp index.html privacy.html .nojekyll robots.txt sitemap.xml _site/
           cp -R assets _site/assets
+          if [ -d releases ]; then cp -R releases _site/releases; fi
           cp scripts/theme.js scripts/navigation.js scripts/i18n.js scripts/interactive-demo.js scripts/dialogs.js _site/scripts/
           if [ -f CNAME ]; then cp CNAME _site/CNAME; fi
 

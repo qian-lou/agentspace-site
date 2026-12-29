@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "build": 100,
+  "publishedAt": "2026-12-30T00:00:00Z",
+  "minimumMacOS": "15.0",
+  "architecture": "arm64",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/AgentSpace-1.0.0-arm64.zip",
+  "packageType": "zip",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sizeBytes": 1,
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/AgentSpace-1.0.0-arm64.dmg",
+  "dmgSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dmgSizeBytes": 1,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/SHA256SUMS.txt",
+  "releaseNotes": {
+    "zh-Hans": "AgentSpace v1.0.0 正式发布：双擎工作台（Sandbox 本地硬件隔离 + VPS Tunnel 远程调度），内置侧边栏一键应用内更新与自动重启。",
+    "en": "AgentSpace v1.0.0 initial release: dual-engine workspace (Sandbox VM + VPS Tunnel) with one-click in-app updates and automatic relaunch."
+  },
+  "websiteURL": "https://qian-lou.github.io/agentspace-site/"
+}

@@ -2948,6 +2948,68 @@ dialog.nav-drawer::backdrop {
   border-top: 1px solid var(--line);
 }
 
+.dl-release-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.dl-release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.dl-release-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+
+  a {
+    color: var(--accent-text);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.dl-release-meta {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.dl-release-notes {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-2);
+
+  p {
+    margin: 0.25rem 0 0;
+    white-space: pre-line;
+  }
+}
+
 .code-block-header {
   display: flex;
   align-items: center;

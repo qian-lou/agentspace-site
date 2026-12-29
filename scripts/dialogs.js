@@ -151,4 +151,164 @@
       }, 2200);
     });
   });
+
+  // 5. 动态同步最新官方发布信息（releases/latest.json），严格限制下载链接归属官网仓 Releases
+  // Hydrate latest release metadata and verified download links from releases/latest.json
+  const ALLOWED_RELEASE_PREFIX = 'https://github.com/qian-lou/agentspace-site/releases/';
+  let cachedManifest = null;
+
+  /**
+   * 校验发布链接是否严格归属于官方 agentspace-site Releases 路径。
+   * Validates that a download URL strictly targets the official agentspace-site Releases prefix.
+   *
+   * Time: O(L) Space: O(1)
+   * @param {unknown} rawUrl 待校验地址
+   * @returns {string | null}
+   */
+  function safeReleaseUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') {
+      return null;
+    }
+    const trimmed = rawUrl.trim();
+    return trimmed.startsWith(ALLOWED_RELEASE_PREFIX) ? trimmed : null;
+  }
+
+  /**
+   * 将字节数格式化为紧凑 MB 显示（占位小值 <= 1024 字节时返回空字符串避免误导）。
+   * Formats archive byte size into human-readable MB text.
+   *
+   * Time: O(1) Space: O(1)
+   * @param {unknown} bytes 字节数
+   * @returns {string}
+   */
+  function formatMegabytes(bytes) {
+    if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 1024) {
+      return '';
+    }
+    const mb = bytes / (1024 * 1024);
+    return mb >= 10 ? `${mb.toFixed(1)} MB` : `${mb.toFixed(2)} MB`;
+  }
+
+  /**
+   * 根据当前语言与清单对象刷新下载弹窗中的版本、链接、元信息与更新说明。
+   * Renders hydrated release metadata into the download dialog for the active language.
+   *
+   * Time: O(K) where K is number of version badges. Space: O(1).
+   * @param {Record<string, unknown>} manifest 发布清单对象
+   */
+  function applyReleaseManifest(manifest) {
+    if (!manifest || typeof manifest.version !== 'string' || !manifest.version.trim()) {
+      return;
+    }
+    const version = manifest.version.trim().replace(/^v/i, '');
+    const displayTag = `v${version}`;
+    const build = typeof manifest.build === 'number' && Number.isFinite(manifest.build) ? manifest.build : null;
+    const minOs = typeof manifest.minimumMacOS === 'string' && manifest.minimumMacOS.trim() ? manifest.minimumMacOS.trim() : '15.0';
+    const arch = typeof manifest.architecture === 'string' && manifest.architecture.trim() ? manifest.architecture.trim() : 'arm64';
+
+    document.querySelectorAll('[data-release-version]').forEach((el) => {
+      el.textContent = version;
+    });
+    document.querySelectorAll('[data-release-tag]').forEach((el) => {
+      el.textContent = displayTag;
+    });
+
+    const badgeEl = document.getElementById('dl-version-badge');
+    if (badgeEl) {
+      badgeEl.textContent = `${displayTag} · Apple Silicon`;
+    }
+
+    const dmgLink = document.getElementById('dl-dmg-link');
+    const safeDmgUrl = safeReleaseUrl(manifest.dmgDownloadURL);
+    if (dmgLink && safeDmgUrl) {
+      dmgLink.setAttribute('href', safeDmgUrl);
+    }
+
+    const zipLink = document.getElementById('dl-zip-link');
+    const safeZipUrl = safeReleaseUrl(manifest.downloadURL);
+    if (zipLink && safeZipUrl) {
+      zipLink.setAttribute('href', safeZipUrl);
+    }
+
+    const verifyCodeEl = document.getElementById('verify-cmd-code');
+    if (verifyCodeEl) {
+      const dmgFile = `AgentSpace-${version}-arm64.dmg`;
+      verifyCodeEl.textContent = `spctl -a -t open --context context:primary-signature -v ${dmgFile}\nshasum -a 256 ${dmgFile}`;
+    }
+
+    const metaEl = document.getElementById('dl-release-meta');
+    if (metaEl) {
+      const parts = [displayTag];
+      if (build !== null) {
+        parts.push(`Build ${build}`);
+      }
+      const sizeText = formatMegabytes(manifest.dmgSizeBytes) || formatMegabytes(manifest.sizeBytes);
+      if (sizeText) {
+        parts.push(sizeText);
+      }
+      parts.push(`macOS ${minOs}+`);
+      parts.push(arch);
+      if (typeof manifest.publishedAt === 'string' && /^\d{4}-\d{2}-\d{2}/.test(manifest.publishedAt)) {
+        parts.push(manifest.publishedAt.slice(0, 10));
+      }
+      metaEl.textContent = parts.join(' · ');
+    }
+
+    const notesWrap = document.getElementById('dl-release-notes-wrap');
+    const notesEl = document.getElementById('dl-release-notes');
+    if (notesWrap && notesEl && manifest.releaseNotes && typeof manifest.releaseNotes === 'object') {
+      const isEn = window.AgentSpaceI18n && window.AgentSpaceI18n.getLang() === 'en';
+      const preferred = isEn ? ['en', 'zh-Hans', 'zh'] : ['zh-Hans', 'zh', 'en'];
+      let noteText = '';
+      for (const key of preferred) {
+        const candidate = manifest.releaseNotes[key];
+        if (typeof candidate === 'string' && candidate.trim()) {
+          noteText = candidate.trim();
+          break;
+        }
+      }
+      if (noteText) {
+        notesEl.textContent = noteText;
+        notesWrap.hidden = false;
+      } else {
+        notesWrap.hidden = true;
+      }
+    }
+  }
+
+  /**
+   * 异步拉取官网 releases/latest.json，失败时静默保持静态 HTML 默认值。
+   * Fetches releases/latest.json asynchronously with silent fallback to static HTML defaults.
+   */
+  async function hydrateLatestRelease() {
+    if (typeof window.fetch !== 'function' || window.location.protocol === 'file:') {
+      return;
+    }
+    try {
+      const res = await window.fetch('./releases/latest.json', { cache: 'no-store' });
+      if (!res.ok) {
+        return;
+      }
+      const data = await res.json();
+      if (data && typeof data === 'object') {
+        cachedManifest = data;
+        applyReleaseManifest(data);
+      }
+    } catch (_) {
+      // 网络异常时保留页面内置 v1.0.0 静态降级信息 / Keep static fallback silently
+    }
+  }
+
+  hydrateLatestRelease();
+
+  const langBtn = document.getElementById('lang-toggle-btn');
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      window.setTimeout(() => {
+        if (cachedManifest) {
+          applyReleaseManifest(cachedManifest);
+        }
+      }, 0);
+    });
+  }
 })();
