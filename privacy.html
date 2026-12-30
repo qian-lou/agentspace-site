@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgentSpace — 隐私与安全边界声明</title>
-  <meta name="description" content="AgentSpace 宿主与 Debian Guest 双层隔离信任边界、VPS Tunnel 零整仓上传边界、Secure Enclave 设备授权与白名单空间云备份隐私声明。">
+  <title>AgentSpace — 隐私、安全边界与法律声明</title>
+  <meta name="description" content="AgentSpace 宿主与 Debian Guest 双层隔离信任边界、VPS Tunnel 零整仓上传边界、Secure Enclave 设备授权、白名单云备份隐私声明、免责声明（不保证不封号）与合法合规使用政策。">
   <link rel="canonical" href="https://qian-lou.github.io/agentspace-site/privacy.html">
 
   <meta name="color-scheme" content="light dark">
@@ -74,6 +74,7 @@
           <span class="doc-badge" data-i18n="priv.badge_1">默认零共享</span>
           <span class="doc-badge" data-i18n="priv.badge_2">不上传源码与密钥</span>
           <span class="doc-badge" data-i18n="priv.badge_3">Secure Enclave 硬件校验</span>
+          <span class="doc-badge" data-i18n="priv.badge_4">免责与合规边界</span>
         </div>
       </div>
     </section>
@@ -88,6 +89,9 @@
             <li><a href="#identity" data-i18n="priv.s2_title">账户身份与设备授权</a></li>
             <li><a href="#backup" data-i18n="priv.s3_title">空间云备份白名单</a></li>
             <li><a href="#peripherals" data-i18n="priv.s4_title">外设与诚实边界</a></li>
+            <li><a href="#disclaimer" data-i18n="priv.s5_toc">免责与账号风险声明</a></li>
+            <li><a href="#acceptable-use" data-i18n="priv.s6_toc">合法合规与禁止用途</a></li>
+            <li><a href="#updates-notice" data-i18n="priv.s7_toc">条款确认与更新</a></li>
           </ul>
         </nav>
 
@@ -121,6 +125,35 @@
             <h2 data-i18n="priv.s4_title">外设与诚实的安全边界</h2>
             <p data-i18n="priv.s4_body">Mac 摄像头与麦克风共享默认关闭，需用户在宿主 macOS 权限与对应空间工具栏双重授权后才开启；开启期间，该空间内的应用可读取对应媒体流，关闭仅阻断后续帧传入。请知悉：虚拟机边界旨在防止非预期的宿主数据外泄，但无法阻止 Agent 在你主动授权读写的工作目录与已授权网络上处理其可读内容；在宿主 IDE 打开 Guest 生成的项目时，请始终优先使用「不信任项目模式」完成代码审查。</p>
           </article>
+
+          <article id="disclaimer" class="doc-section" tabindex="-1">
+            <span class="doc-kicker">06 · DISCLAIMER</span>
+            <h2 data-i18n="priv.s5_title">第三方服务与不保证不封号声明</h2>
+            <div class="legal-callout" role="note">
+              <strong data-i18n="priv.s5_callout_title">重要提示：不保证不封号、不限流或不被封禁</strong>
+              <p data-i18n="priv.s5_callout_body">AgentSpace 内置的网络隔离、DNS 防泄漏、出口状态检测与 6 维风险评估功能仅用于本地安全隔离与环境健康诊断，不构成且绝不保证可规避 Anthropic / Claude、Google 或任何第三方平台的风控审核、限流、降权、功能受限、封号或服务终止。一切第三方账号安全与服务可用性风险由用户自行承担。</p>
+            </div>
+            <p data-i18n="priv.s5_body_1">独立定位与无隶属声明：AgentSpace 为独立的本地开发工具，与 Anthropic、Claude、Google、Apple 及任何第三方代理节点或 VPS 云服务商不存在隶属、授权、合作或官方背书关系。页面中提及的相关商标与产品名称均归其各自权利人所有。</p>
+            <p data-i18n="priv.s5_body_2">无担保与责任限制：在适用法律允许的最大范围内，AgentSpace 按「现状（AS IS）」及「可用状态（AS AVAILABLE）」提供，不提供任何明示或默示担保（包括但不限于适销性、特定用途适用性、不侵权、持续可用性或零缺陷担保）。因使用或无法使用本软件、第三方平台封禁/限流/政策变更、网络/代理中断、AI 生成内容或用户自行操作导致的任何直接或间接损失（包括账号、数据、业务或利润损失），AgentSpace 均不承担赔偿责任。请务必定期对重要代码与数据进行独立备份。</p>
+          </article>
+
+          <article id="acceptable-use" class="doc-section" tabindex="-1">
+            <span class="doc-kicker">07 · ACCEPTABLE USE</span>
+            <h2 data-i18n="priv.s6_title">合法合规与禁止用途（AUP）</h2>
+            <p data-i18n="priv.s6_intro">AgentSpace 仅限用于合法的软件研发、学习研究及获得明确授权的安全测试。使用本软件时，您承诺严格遵守所在地及业务所涉地区的法律法规、网络服务条款与第三方平台协议，严禁从事以下任何行为：</p>
+            <ul class="legal-list">
+              <li data-i18n="priv.s6_item_1">违法违规活动：严禁将本软件用于任何违反适用法律法规、公共秩序、监管要求或公序良俗的活动。</li>
+              <li data-i18n="priv.s6_item_2">网络攻击与恶意软件：严禁用于未授权渗透测试、漏洞利用、恶意软件/勒索软件/木马的编写与传播、DDoS 攻击、钓鱼诈骗、撞库或任何破坏信息系统的行为。</li>
+              <li data-i18n="priv.s6_item_3">滥用、欺诈与侵权：严禁用于批量注册/养号刷量、自动化恶意爬虫抓取受保护数据、绕过合法安全审计或第三方合法访问控制、发送垃圾信息、侵犯他人知识产权、商业秘密或个人隐私。</li>
+              <li data-i18n="priv.s6_item_4">合规责任与处置权利：您对虚拟机空间及 VPS Tunnel 中执行的所有命令、自备代理/服务器配置、数据流转及第三方账号操作承担全部法律责任。如发现违法违规或严重滥用行为，AgentSpace 保留在不事先通知的情况下立即中止或吊销相关设备授权，并在法律要求时依法配合有权机关调查的权利。</li>
+            </ul>
+          </article>
+
+          <article id="updates-notice" class="doc-section" tabindex="-1">
+            <span class="doc-kicker">08 · TERMS &amp; UPDATES</span>
+            <h2 data-i18n="priv.s7_title">条款确认与更新说明</h2>
+            <p data-i18n="priv.s7_body">下载、安装、激活或继续使用 AgentSpace（包括通过应用内更新升级至新版本），即表示您已充分阅读、理解并同意本声明中的全部隐私边界、免责条款与合法合规使用政策。如条款发生重大变更，我们将在官网本页面更新并公示生效；在更新生效后继续使用本软件即视为接受修订后的条款。最后更新日期：2026-12-30。</p>
+          </article>
         </div>
       </div>
     </section>
@@ -153,6 +186,8 @@
             <li><a href="#boundary" data-i18n="priv.s1_title">双层隔离与默认零共享</a></li>
             <li><a href="#tunnel" data-i18n="priv.s_tunnel_title">VPS Tunnel 数据边界</a></li>
             <li><a href="#backup" data-i18n="priv.s3_title">空间云备份白名单</a></li>
+            <li><a href="#disclaimer" data-i18n="footer.disclaimer">免责声明</a></li>
+            <li><a href="#acceptable-use" data-i18n="footer.aup">合规与禁止用途</a></li>
           </ul>
         </div>
 

@@ -533,9 +533,26 @@
           </div>
         </div>
 
+        <div class="legal-notice-card reveal" role="note" data-i18n-aria="legal.card_aria" aria-label="免责声明与合法合规提示">
+          <div class="legal-notice-grid">
+            <div class="legal-notice-item">
+              <strong data-i18n="legal.ban_title">免责声明：不保证不封号</strong>
+              <p data-i18n="legal.ban_desc">AgentSpace 为独立本地开发工具，与 Anthropic、Google 或任何第三方平台无隶属关系。内置检测与隔离能力仅用于安全诊断，不构成且绝不保证可避免第三方账号风控、限流、降权或封禁，相关风险由用户自行承担。</p>
+            </div>
+            <div class="legal-notice-item">
+              <strong data-i18n="legal.aup_title">合法合规：严禁非法用途</strong>
+              <p data-i18n="legal.aup_desc">仅限合法开发、学习研究及明确授权的安全测试。严禁用于网络攻击、恶意软件、欺诈钓鱼、批量滥用、侵犯隐私或任何违反适用法律法规与第三方服务条款的活动。</p>
+            </div>
+          </div>
+        </div>
+
         <div class="trust-cta-row">
-          <p class="trust-cta-copy" data-i18n="lic.cta_note">想了解 Sandbox 与 VPS Tunnel 的完整信任边界、加密细节与邮箱脱敏策略？</p>
-          <a class="link-arrow" href="privacy.html"><span data-i18n="lic.privacy_link">阅读完整隐私与安全边界说明</span> <span aria-hidden="true">→</span></a>
+          <p class="trust-cta-copy" data-i18n="lic.cta_note">想了解 Sandbox 与 VPS Tunnel 的完整信任边界、加密细节与免责/合规条款？</p>
+          <div class="trust-cta-links">
+            <a class="link-arrow" href="privacy.html"><span data-i18n="lic.privacy_link">阅读完整隐私与安全边界说明</span> <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="privacy.html#disclaimer"><span data-i18n="footer.disclaimer">免责声明</span> <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="privacy.html#acceptable-use"><span data-i18n="footer.aup">合规与禁止用途</span> <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -569,6 +586,10 @@
           <details class="faq-item" name="faq">
             <summary data-i18n="faq.q6">当前版本可以免费使用吗？</summary>
             <div class="faq-answer" data-i18n="faq.a6">可以。当前版本免费使用，支持 7 天免登录体验；登录后可继续免费使用全部本地功能，到期绝不删除本地空间数据。</div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary data-i18n="faq.q_ban">使用 AgentSpace 能保证 Claude 或其他第三方账号不被封号吗？</summary>
+            <div class="faq-answer" data-i18n="faq.a_ban">不能保证。AgentSpace 是一款独立的本地隔离与远程调度工具，与 Anthropic、Google 或任何第三方平台无隶属或背书关系。内置的环境检测、DNS 防泄漏与风险评分仅用于安全诊断，无法也绝不承诺规避任何第三方平台的风控审核、限流、降权或封号；同时严禁将本软件用于任何违法违规或未授权活动。</div>
           </details>
           <details class="faq-item" name="faq">
             <summary data-i18n="faq.q5">支持 Intel Mac、Windows 或 Linux 宿主吗？</summary>
@@ -625,6 +646,8 @@
           <h3 class="footer-col-title" data-i18n="footer.trust">信任与安全</h3>
           <ul class="footer-links">
             <li><a href="privacy.html" data-i18n="footer.privacy">隐私与安全边界</a></li>
+            <li><a href="privacy.html#disclaimer" data-i18n="footer.disclaimer">免责声明</a></li>
+            <li><a href="privacy.html#acceptable-use" data-i18n="footer.aup">合规与禁止用途</a></li>
             <li><button type="button" command="show-modal" commandfor="security-dialog" data-i18n="footer.sec">安全验收矩阵</button></li>
             <li><a href="#trust" data-i18n="footer.whitelist">云备份白名单</a></li>
           </ul>
@@ -680,6 +703,13 @@
           <p id="dl-release-notes"></p>
         </div>
       </div>
+      <p class="dl-legal-note">
+        <span data-i18n="dlg.dl_legal_prefix">下载、安装或更新即表示您已阅读并同意</span>
+        <a href="privacy.html#disclaimer" data-i18n="dlg.dl_legal_disclaimer">《免责声明（不保证不封号）》</a>
+        <span data-i18n="dlg.dl_legal_and">与</span>
+        <a href="privacy.html#acceptable-use" data-i18n="dlg.dl_legal_aup">《合法合规使用政策（严禁非法用途）》</a>
+        <span data-i18n="dlg.dl_legal_suffix">。</span>
+      </p>
       <div>
         <strong data-i18n="dlg.dl_req_title">系统与硬件要求</strong>
         <ul class="list-check list-check--compact">
