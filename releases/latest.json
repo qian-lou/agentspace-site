@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
-  "build": 100,
-  "publishedAt": "2026-12-29T17:10:59Z",
+  "version": "1.0.1",
+  "build": 101,
+  "publishedAt": "2026-12-30T07:03:11Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/AgentSpace-1.0.0-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.1/AgentSpace-1.0.1-arm64.zip",
   "packageType": "zip",
-  "sha256": "d8163d49ca77ac7c7e70ea1dd49d1dc776462d6cf7953617920019855029695d",
-  "sizeBytes": 13084821,
+  "sha256": "fcf15a77bfc03927110c760cbe559306074fa1097ae1cc22156c6ecc82c16921",
+  "sizeBytes": 13132697,
   "releaseNotes": {
-    "zh-Hans": "AgentSpace v1.0.0 正式发布：双擎工作台、安全性加固与性能优化。",
-    "en": "AgentSpace v1.0.0 release: dual-engine workspace, security hardening, and performance improvements."
+    "zh-Hans": "新增首次启动免责声明与合法合规勾选确认、设置关于页法律声明入口，以及稳定性优化。",
+    "en": "Added first-launch disclaimer & acceptable use consent, About-page legal notice, and stability improvements."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/AgentSpace-1.0.0-arm64.dmg",
-  "dmgSha256": "ee9e141cf90d5de0a01b2b783071b56f35057d5ef3bb922e0fa9c2d1f673f98d",
-  "dmgSizeBytes": 15856719,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.1/AgentSpace-1.0.1-arm64.dmg",
+  "dmgSha256": "493c059699ea4c7137410f4d9fc8b124c8fc32d81c314cabb98683ab39600e9f",
+  "dmgSizeBytes": 15913750,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.1/SHA256SUMS.txt"
 }
