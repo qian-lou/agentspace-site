@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.2",
-  "build": 102,
-  "publishedAt": "2026-12-30T10:09:48Z",
+  "version": "1.0.3",
+  "build": 103,
+  "publishedAt": "2026-12-30T11:55:19Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.2/AgentSpace-1.0.2-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.3/AgentSpace-1.0.3-arm64.zip",
   "packageType": "zip",
-  "sha256": "0bf046710d7c21fbc2bde282628842e0e82a5a1e1d272d73be7db8eaeff19aae",
-  "sizeBytes": 13134967,
+  "sha256": "dbaac9329eb37c3c7a03fe07f82ea3e080bcaf633ecbb2f871e4f0434a7deed5",
+  "sizeBytes": 13260352,
   "releaseNotes": {
     "zh-Hans": "修复 GitHub Releases 签名重定向导致应用内更新报 HTTP 302 的问题；包含首次启动免责声明勾选与设置关于页法律声明。",
     "en": "Fixed HTTP 302 error during in-app updates when following GitHub Releases CDN redirects; includes first-launch disclaimer consent and About-page legal notice."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.2/AgentSpace-1.0.2-arm64.dmg",
-  "dmgSha256": "402be7b8d51f5c9653139e5b75d1a8a6700c6e90aae4c0b1c3c13b622431eb36",
-  "dmgSizeBytes": 15915390,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.2/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.3/AgentSpace-1.0.3-arm64.dmg",
+  "dmgSha256": "16c3980fdeb463b25d68b092f5b3231f80ecadc7fb34a84f413605bc4a07b971",
+  "dmgSizeBytes": 15980214,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.3/SHA256SUMS.txt"
 }
