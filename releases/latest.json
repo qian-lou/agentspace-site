@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.5",
-  "build": 105,
-  "publishedAt": "2026-12-31T07:20:39Z",
+  "version": "1.0.6",
+  "build": 106,
+  "publishedAt": "2026-12-31T19:36:07Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.5/AgentSpace-1.0.5-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.6/AgentSpace-1.0.6-arm64.zip",
   "packageType": "zip",
-  "sha256": "b6fcb1599844a4bfe78b45fb64c52b378961d0fdfa8d281f1a4e50275f4710a7",
-  "sizeBytes": 13265914,
+  "sha256": "418831fa6bd8dd0192b358d4ccb63f87f6d6e015a4dcd03b09d9d43c14449ac8",
+  "sizeBytes": 13280459,
   "releaseNotes": {
-    "zh-Hans": "重写目录安全审计为底层 POSIX 零额外系统调用遍历，将共享目录符号链接审计上限提升 10 倍至 200 万条目并大幅提速；包含强制停止超时修复、更新重启修复与 R2 签名镜像一键下载。",
-    "en": "Rebuilt directory symlink audit with low-overhead POSIX traversal, raising the shared folder limit 10x to 2,000,000 entries with major speedups; includes force-stop timeout fix, update restart fix, and R2 signed image one-click download."
+    "zh-Hans": "全面优化空间设置顶栏分类切换与 Claude/Chrome/终端应用切换流畅度：移除嵌套液态玻璃重绘、固定字重防抖动、懒加载保活设置页、消除桌面与终端切换尺寸重算与主线程磁盘 I/O。",
+    "en": "Dramatically smoothed Space Settings category switching and Claude/Chrome/Terminal app switching: removed nested Liquid Glass stalls, fixed label weights to eliminate layout thrash, kept visited settings tabs alive, prevented 0x0 desktop resize thrash, and moved tab disk I/O off the main thread."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.5/AgentSpace-1.0.5-arm64.dmg",
-  "dmgSha256": "23712dab62687c945048de9877282b90cd42ed6636912f1996c0e213579e2544",
-  "dmgSizeBytes": 15976013,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.5/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.6/AgentSpace-1.0.6-arm64.dmg",
+  "dmgSha256": "639a62c1e1667ec8757bc25c91eb1e0b6f88b8cb99395b5adacf5ea90c11d50b",
+  "dmgSizeBytes": 16081888,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.6/SHA256SUMS.txt"
 }
