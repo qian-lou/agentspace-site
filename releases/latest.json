@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.8",
-  "build": 108,
-  "publishedAt": "2026-12-31T20:32:26Z",
+  "version": "1.0.9",
+  "build": 109,
+  "publishedAt": "2026-12-31T20:47:00Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.8/AgentSpace-1.0.8-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.9/AgentSpace-1.0.9-arm64.zip",
   "packageType": "zip",
-  "sha256": "f40c7dbd4571bb85a4daa4e69ff50f5046dd4dc6ec9bc01f799dca124e901873",
-  "sizeBytes": 13277912,
+  "sha256": "4ca8a9dad7519b093308da8c7f0c0b91cc43f74e5028cfdcdd6386db98298994",
+  "sizeBytes": 13284329,
   "releaseNotes": {
-    "zh-Hans": "修复 v1.0.7 空间设置（尤其是工作区列表页）及侧边栏被原生 List/ScrollView 撑破导致顶部工具栏错位、左侧边栏内容被顶出视口的问题，同时保留全部切换流畅度优化。",
-    "en": "Fixed v1.0.7 layout regression where native List/ScrollView content in Space Settings (especially Workspace) stretched NavigationSplitView past the window, overlapping the top toolbar and pushing sidebar items off-screen, while preserving all switcher smoothness optimizations."
+    "zh-Hans": "优化双顶栏切换即时感：空间设置滑块与标题 0ms 响应并延后一帧挂载重内容（合并连续快点），消除网络与系统配置挂载后二次重绘；修复从终端切向其他桌面应用时滑块中途回弹并即时同步焦点。",
+    "en": "Improved instant response for both top switchers: Space Settings pill and title update on frame 0 with 1-frame deferred content mounting (coalescing rapid clicks) and zero post-mount double redraws in Network/System Profile; fixed desktop switcher pill snap-back when exiting Terminal and synced guest window focus immediately after switch RPC."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.8/AgentSpace-1.0.8-arm64.dmg",
-  "dmgSha256": "cc13cf982174ea83d965be7ccbd13497668c4a13f075c6a8e124e33dfb76b905",
-  "dmgSizeBytes": 15989169,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.8/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.9/AgentSpace-1.0.9-arm64.dmg",
+  "dmgSha256": "6a68ede084bbce0e8e954391a0bb1cc9edace9534ee8d3e4e38550dd3ae408b1",
+  "dmgSizeBytes": 16081173,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.9/SHA256SUMS.txt"
 }
