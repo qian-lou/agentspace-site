@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.4",
-  "build": 104,
-  "publishedAt": "2026-12-30T12:16:35Z",
+  "version": "1.0.5",
+  "build": 105,
+  "publishedAt": "2026-12-31T07:20:39Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.4/AgentSpace-1.0.4-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.5/AgentSpace-1.0.5-arm64.zip",
   "packageType": "zip",
-  "sha256": "bd97d302c6f9dc0ab6935e2e271890adb90bc1d2e3e941bf8d57f6ab1362aaec",
-  "sizeBytes": 13265342,
+  "sha256": "b6fcb1599844a4bfe78b45fb64c52b378961d0fdfa8d281f1a4e50275f4710a7",
+  "sizeBytes": 13265914,
   "releaseNotes": {
-    "zh-Hans": "修复强制停止虚拟机无限卡死与应用内更新重启死锁问题；包含 Cloudflare R2 签名 Debian 13 ARM64 镜像一键自动下载与断点续传。",
-    "en": "Fixed force-stop infinite hang and in-app update restart deadlock with running VMs; includes Cloudflare R2 signed Debian 13 ARM64 runtime image one-click resumable download."
+    "zh-Hans": "重写目录安全审计为底层 POSIX 零额外系统调用遍历，将共享目录符号链接审计上限提升 10 倍至 200 万条目并大幅提速；包含强制停止超时修复、更新重启修复与 R2 签名镜像一键下载。",
+    "en": "Rebuilt directory symlink audit with low-overhead POSIX traversal, raising the shared folder limit 10x to 2,000,000 entries with major speedups; includes force-stop timeout fix, update restart fix, and R2 signed image one-click download."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.4/AgentSpace-1.0.4-arm64.dmg",
-  "dmgSha256": "cbe3b9ec98d040b05e48e6677a4be5f7b6639a9cc1b49cf94b9d67850f88db32",
-  "dmgSizeBytes": 15976768,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.4/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.5/AgentSpace-1.0.5-arm64.dmg",
+  "dmgSha256": "23712dab62687c945048de9877282b90cd42ed6636912f1996c0e213579e2544",
+  "dmgSizeBytes": 15976013,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.5/SHA256SUMS.txt"
 }
