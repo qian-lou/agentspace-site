@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.11",
-  "build": 111,
-  "publishedAt": "2026-12-31T21:26:42Z",
+  "version": "1.0.12",
+  "build": 112,
+  "publishedAt": "2026-12-31T21:48:54Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.11/AgentSpace-1.0.11-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.12/AgentSpace-1.0.12-arm64.zip",
   "packageType": "zip",
-  "sha256": "48a9d13efc52e45d1ecdc608ce393a24bcb81e4c0bccedd00f7500fe311ec70e",
-  "sizeBytes": 13295968,
+  "sha256": "86279b775e4c6a50bdef0db204a9fa99650472e8b31062cc6b310571e170e6ee",
+  "sizeBytes": 13309623,
   "releaseNotes": {
-    "zh-Hans": "架构级根治空间设置 7 Tab 切换卡顿：将 detailTab 彻底移出 AppModel 全局广播（设置内切换零触发侧边栏与顶栏重算），并改用 AppKit NSHostingView 缓存容器实现已访问标签页 O(1) 毫秒级热切换（保留滚动位置，无 NSView 销毁重建）。",
-    "en": "Architectural fix for Space Settings 7-tab switcher lag: isolated detailTab into AppNavigationState so intra-settings switches fire zero AppModel global redraws, and introduced an AppKit NSHostingView tab cache container for O(1) sub-millisecond warm switches preserving scroll position with zero NSView teardown."
+    "zh-Hans": "取消空间设置懒加载：进入空间设置页后自动在空闲帧交错预热并提前排版全部 7 个标签页，连第一次点击任意标签页也直接命中 O(1) 毫秒级瞬切。",
+    "en": "Removed lazy tab loading in Space Settings: automatically prewarms and lays out all 7 tabs across idle frames on entry so even the very first click hits an instant O(1) switch."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.11/AgentSpace-1.0.11-arm64.dmg",
-  "dmgSha256": "681b845a6daf856200dde9e0b152922a9fae21bc6a7050b259aae2367307a8d0",
-  "dmgSizeBytes": 16093867,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.11/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.12/AgentSpace-1.0.12-arm64.dmg",
+  "dmgSha256": "6214e825e3beeff31f8d3f3bd68c57ca65b487af238f913499ec9b29c6d3817f",
+  "dmgSizeBytes": 16109543,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.12/SHA256SUMS.txt"
 }
