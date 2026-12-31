@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.10",
-  "build": 110,
-  "publishedAt": "2026-12-31T21:12:01Z",
+  "version": "1.0.11",
+  "build": 111,
+  "publishedAt": "2026-12-31T21:26:42Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.10/AgentSpace-1.0.10-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.11/AgentSpace-1.0.11-arm64.zip",
   "packageType": "zip",
-  "sha256": "d8f0b447a42654a50360fc37c2948a9953bd454fb613be46e774e1147d48709b",
-  "sizeBytes": 13276736,
+  "sha256": "48a9d13efc52e45d1ecdc608ce393a24bcb81e4c0bccedd00f7500fe311ec70e",
+  "sizeBytes": 13295968,
   "releaseNotes": {
-    "zh-Hans": "根除运行中主线程 85% 常驻占满导致的切换卡顿：将运行中空间与已连接 Tunnel 的 60-120fps 无限呼吸/脉冲动画改为零开销静态柔光状态灯，释放主线程与 WindowServer 同步带宽，大幅提升顶栏与页面切换流畅度。",
-    "en": "Eliminated 85% steady-state main-thread saturation causing switcher lag: replaced 60-120fps repeating pulse/halo animations on running spaces and connected Tunnels with zero-overhead static glow indicators, freeing main-thread and WindowServer sync bandwidth for smooth switching."
+    "zh-Hans": "架构级根治空间设置 7 Tab 切换卡顿：将 detailTab 彻底移出 AppModel 全局广播（设置内切换零触发侧边栏与顶栏重算），并改用 AppKit NSHostingView 缓存容器实现已访问标签页 O(1) 毫秒级热切换（保留滚动位置，无 NSView 销毁重建）。",
+    "en": "Architectural fix for Space Settings 7-tab switcher lag: isolated detailTab into AppNavigationState so intra-settings switches fire zero AppModel global redraws, and introduced an AppKit NSHostingView tab cache container for O(1) sub-millisecond warm switches preserving scroll position with zero NSView teardown."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.10/AgentSpace-1.0.10-arm64.dmg",
-  "dmgSha256": "54a4e772b00537084c360fc9dbff2bb93c44921903906392f56e4e7a82ea7904",
-  "dmgSizeBytes": 15758756,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.10/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.11/AgentSpace-1.0.11-arm64.dmg",
+  "dmgSha256": "681b845a6daf856200dde9e0b152922a9fae21bc6a7050b259aae2367307a8d0",
+  "dmgSizeBytes": 16093867,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.11/SHA256SUMS.txt"
 }
