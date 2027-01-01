@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.13",
-  "build": 113,
-  "publishedAt": "2027-01-01T12:09:31Z",
+  "version": "1.0.14",
+  "build": 114,
+  "publishedAt": "2027-01-01T13:06:34Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.13/AgentSpace-1.0.13-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.14/AgentSpace-1.0.14-arm64.zip",
   "packageType": "zip",
-  "sha256": "b101a9c0e09ef9913c469656d5d750914b0d15ab8724ea174ced1727494e99df",
-  "sizeBytes": 13389332,
+  "sha256": "75557e13f295dcc43e65b88026bffcc26478ad05e65cae6c5a86a5840cc8ad6c",
+  "sizeBytes": 13496628,
   "releaseNotes": {
-    "zh-Hans": "新增双策略工作区忽略路径（支持隔离副本挂载与 Guest FUSE 实时过滤，自动跳过越界符号链接与敏感目录）；修复 v4.13.0 空间「空间下载」出现 Vsock 连接异常中断及 agentspace-ptyd 会话槽位泄漏问题。",
-    "en": "Added dual-strategy workspace ignore paths (isolated copy mount and Guest FUSE live filter to skip out-of-bounds symlinks and sensitive paths); fixed Space Downloads Vsock disconnects on v4.13.0 spaces and agentspace-ptyd session slot leaks."
+    "zh-Hans": "发布 Guest 4.14.0 官方签名镜像并支持旧空间（4.12.x / 4.13.0）一键离线升级至 4.14.0（内置静态链接 agentspace-filterfs 实时 FUSE 过滤与 ptyd 槽位修复）；全新卡片式工作区忽略路径界面与版本门槛校验。",
+    "en": "Published signed Guest 4.14.0 Debian 13 ARM64 runtime image on R2 with one-click offline upgrade from 4.12.x/4.13.0 (static agentspace-filterfs live FUSE filter and ptyd slot-leak fix), plus redesigned card-based Workspace ignore-path UI and runtime version gating."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.13/AgentSpace-1.0.13-arm64.dmg",
-  "dmgSha256": "7c57a34dce94fcce71164521d488b22e7d01e675b21bf2cb07000aefc622e4bd",
-  "dmgSizeBytes": 16203148,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.13/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.14/AgentSpace-1.0.14-arm64.dmg",
+  "dmgSha256": "653e9f57560b4b4f8ba5caa766af6bd69ee38debe520cda8d1739278290ed5c2",
+  "dmgSizeBytes": 16273274,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.14/SHA256SUMS.txt"
 }
