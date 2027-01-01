@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.14",
-  "build": 114,
-  "publishedAt": "2027-01-01T13:06:34Z",
+  "version": "1.0.15",
+  "build": 115,
+  "publishedAt": "2027-01-01T17:14:02Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.14/AgentSpace-1.0.14-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.15/AgentSpace-1.0.15-arm64.zip",
   "packageType": "zip",
-  "sha256": "75557e13f295dcc43e65b88026bffcc26478ad05e65cae6c5a86a5840cc8ad6c",
-  "sizeBytes": 13496628,
+  "sha256": "a3906d81568664c7b2de13028b8c5b6cba31f4bd484f900d90e7686893abafef",
+  "sizeBytes": 13596431,
   "releaseNotes": {
-    "zh-Hans": "发布 Guest 4.14.0 官方签名镜像并支持旧空间（4.12.x / 4.13.0）一键离线升级至 4.14.0（内置静态链接 agentspace-filterfs 实时 FUSE 过滤与 ptyd 槽位修复）；全新卡片式工作区忽略路径界面与版本门槛校验。",
-    "en": "Published signed Guest 4.14.0 Debian 13 ARM64 runtime image on R2 with one-click offline upgrade from 4.12.x/4.13.0 (static agentspace-filterfs live FUSE filter and ptyd slot-leak fix), plus redesigned card-based Workspace ignore-path UI and runtime version gating."
+    "zh-Hans": "新增本地回滚与历史备份清理功能（支持单空间与全局一键清理/保留最新 1 份，严格隔离 Backups 目录）；隔离副本导入新增实时进度、协作式取消并自动清理临时目录，默认忽略 node_modules 与构建产物，且不再阻塞「实时过滤共享」授权。",
+    "en": "Added safe local rollback & legacy backup cleanup (per-space and global clear / keep-latest strictly confined to Backups/); added live progress, cooperative cancellation with automatic .incoming cleanup, smarter default ignore presets (node_modules & build artifacts), and unblocked Live Filtered Share authorization during copy imports."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.14/AgentSpace-1.0.14-arm64.dmg",
-  "dmgSha256": "653e9f57560b4b4f8ba5caa766af6bd69ee38debe520cda8d1739278290ed5c2",
-  "dmgSizeBytes": 16273274,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.14/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.15/AgentSpace-1.0.15-arm64.dmg",
+  "dmgSha256": "a4212a7f1aebd4d8f5b5c5e85e0322cd882930e9529185ae7b2b75ec3d5bd916",
+  "dmgSizeBytes": 16452325,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.15/SHA256SUMS.txt"
 }
