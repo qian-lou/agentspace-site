@@ -43,7 +43,7 @@
       "name": "AgentSpace",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS 15.0 or later (Apple Silicon)",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.0.13",
       "url": "https://qian-lou.github.io/agentspace-site/",
       "description": "A native Apple Silicon macOS workspace providing hardware-isolated Debian 13 ARM64 virtual machines (Sandbox) and zero-upload VPS Tunnel orchestration for Claude Code and Chrome.",
       "offers": {
@@ -282,7 +282,7 @@
           <!-- Tile 3: span-3 PathGuard -->
           <article class="tile span-3 reveal">
             <h3 data-i18n="feat.3.title">PathGuard 敏感路径，永远拒绝。</h3>
-            <p data-i18n="feat.3.desc">默认零目录挂载，仅放行显式授权项目，硬拦截 ~/.ssh、~/.aws、~/.claude、钥匙串与个人目录，并阻断恶意符号链接穿越。</p>
+            <p data-i18n="feat.3.desc">默认零目录挂载，仅放行显式授权项目，硬拦截 ~/.ssh、~/.aws、~/.claude、钥匙串与个人目录，阻断恶意符号链接穿越，并支持按路径忽略规则（隔离副本挂载与 FUSE 实时过滤）。</p>
             <ul class="viz viz-paths" aria-hidden="true">
               <li class="is-blocked"><code>~/.ssh</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
               <li class="is-blocked"><code>~/.aws</code><span class="tag-blocked" data-i18n="viz.blocked">已拦截</span></li>
@@ -684,7 +684,7 @@
       </form>
     </div>
     <div class="dialog-body">
-      <p data-i18n="dlg.dl_intro">AgentSpace v1.0.0 现已开放下载。本官网与私有研发仓库严格隔离，仅分发编译后的 macOS 二进制安装包，客户端源码不公开。</p>
+      <p data-i18n="dlg.dl_intro">AgentSpace 最新正式版现已开放下载。本官网与私有研发仓库严格隔离，仅分发编译后的 macOS 二进制安装包，客户端源码不公开。</p>
       <div class="dl-release-card">
         <div class="dl-release-actions">
           <a id="dl-dmg-link" class="btn btn-primary" href="https://github.com/qian-lou/agentspace-site/releases/download/v1.0.0/AgentSpace-1.0.0-arm64.dmg" rel="noopener noreferrer">
