@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.12",
-  "build": 112,
-  "publishedAt": "2026-12-31T21:48:54Z",
+  "version": "1.0.13",
+  "build": 113,
+  "publishedAt": "2027-01-01T12:09:31Z",
   "minimumMacOS": "15.0",
   "architecture": "arm64",
-  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.12/AgentSpace-1.0.12-arm64.zip",
+  "downloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.13/AgentSpace-1.0.13-arm64.zip",
   "packageType": "zip",
-  "sha256": "86279b775e4c6a50bdef0db204a9fa99650472e8b31062cc6b310571e170e6ee",
-  "sizeBytes": 13309623,
+  "sha256": "b101a9c0e09ef9913c469656d5d750914b0d15ab8724ea174ced1727494e99df",
+  "sizeBytes": 13389332,
   "releaseNotes": {
-    "zh-Hans": "取消空间设置懒加载：进入空间设置页后自动在空闲帧交错预热并提前排版全部 7 个标签页，连第一次点击任意标签页也直接命中 O(1) 毫秒级瞬切。",
-    "en": "Removed lazy tab loading in Space Settings: automatically prewarms and lays out all 7 tabs across idle frames on entry so even the very first click hits an instant O(1) switch."
+    "zh-Hans": "新增双策略工作区忽略路径（支持隔离副本挂载与 Guest FUSE 实时过滤，自动跳过越界符号链接与敏感目录）；修复 v4.13.0 空间「空间下载」出现 Vsock 连接异常中断及 agentspace-ptyd 会话槽位泄漏问题。",
+    "en": "Added dual-strategy workspace ignore paths (isolated copy mount and Guest FUSE live filter to skip out-of-bounds symlinks and sensitive paths); fixed Space Downloads Vsock disconnects on v4.13.0 spaces and agentspace-ptyd session slot leaks."
   },
   "websiteURL": "https://qian-lou.github.io/agentspace-site/",
-  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.12/AgentSpace-1.0.12-arm64.dmg",
-  "dmgSha256": "6214e825e3beeff31f8d3f3bd68c57ca65b487af238f913499ec9b29c6d3817f",
-  "dmgSizeBytes": 16109543,
-  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.12/SHA256SUMS.txt"
+  "dmgDownloadURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.13/AgentSpace-1.0.13-arm64.dmg",
+  "dmgSha256": "7c57a34dce94fcce71164521d488b22e7d01e675b21bf2cb07000aefc622e4bd",
+  "dmgSizeBytes": 16203148,
+  "checksumsURL": "https://github.com/qian-lou/agentspace-site/releases/download/v1.0.13/SHA256SUMS.txt"
 }
